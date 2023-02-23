@@ -1,0 +1,246 @@
+<?xml version="1.0"?><!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+<head>
+	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+	<#if .locale == "zh_CN">
+		<link name="NotoSansCJKsc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKsc_Regular}" src-bold="${nsfont.NotoSansCJKsc_Bold}" bytes="2" />
+	<#elseif .locale == "zh_TW">
+		<link name="NotoSansCJKtc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKtc_Regular}" src-bold="${nsfont.NotoSansCJKtc_Bold}" bytes="2" />
+	<#elseif .locale == "ja_JP">
+		<link name="NotoSansCJKjp" type="font" subtype="opentype" src="${nsfont.NotoSansCJKjp_Regular}" src-bold="${nsfont.NotoSansCJKjp_Bold}" bytes="2" />
+	<#elseif .locale == "ko_KR">
+		<link name="NotoSansCJKkr" type="font" subtype="opentype" src="${nsfont.NotoSansCJKkr_Regular}" src-bold="${nsfont.NotoSansCJKkr_Bold}" bytes="2" />
+	<#elseif .locale == "th_TH">
+		<link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+	</#if>
+    <macrolist>
+        <macro id="nlheader">
+            <table style="width: 100%; font-size: 10pt;"><tr>
+	<td rowspan="3" style="padding: 0px; width: 439px;"><#if companyInformation.logoUrl?length != 0><img src="${companyInformation.logoUrl}" style="float: left; margin: 7px; width: 50%; height: 50%;" /></#if>${record.subsidiary}<br />${subsidiary.custrecord_clu_il21} ${subsidiary.mainaddress_text}</td>
+	<td align="right" style="width: 353px;"><span style="font-size:9px;"><span class="title">${record@title}</span></span></td>
+	</tr>
+	<tr>
+	<td align="right" style="width: 353px;"><span class="number">#${record.tranid}</span></td>
+	</tr>
+	<tr>
+	<td align="right" style="width: 353px;">${record.trandate}</td>
+	</tr></table>
+        </macro>
+        <macro id="nlfooter">
+            <table class="footer" style="width: 100%;"><tr>
+	<td><barcode codetype="code128" showtext="true" value="${record.tranid}"/></td>
+	<td align="right"><pagenumber/> of <totalpages/></td>
+	</tr></table>
+        </macro>
+    </macrolist>
+    <style type="text/css">* {
+		<#if .locale == "zh_CN">
+			font-family: NotoSans, NotoSansCJKsc, sans-serif;
+		<#elseif .locale == "zh_TW">
+			font-family: NotoSans, NotoSansCJKtc, sans-serif;
+		<#elseif .locale == "ja_JP">
+			font-family: NotoSans, NotoSansCJKjp, sans-serif;
+		<#elseif .locale == "ko_KR">
+			font-family: NotoSans, NotoSansCJKkr, sans-serif;
+		<#elseif .locale == "th_TH">
+			font-family: NotoSans, NotoSansThai, sans-serif;
+		<#else>
+			font-family: NotoSans, sans-serif;
+		</#if>
+		}
+		table {
+			font-size: 9pt;
+			table-layout: fixed;
+		}
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+        td {
+            padding: 4px 6px;
+        }
+		td p { align:left }
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+        table.header td {
+            padding: 0px;
+            font-size: 10pt;
+        }
+        table.footer td {
+            padding: 0px;
+            font-size: 8pt;
+        }
+        table.itemtable th {
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+        table.body td {
+            padding-top: 2px;
+        }
+        table.total {
+            page-break-inside: avoid;
+        }
+        tr.totalrow {
+            background-color: #e3e3e3;
+            line-height: 200%;
+        }
+        td.totalboxtop {
+            font-size: 12pt;
+            background-color: #e3e3e3;
+        }
+        td.addressheader {
+            font-size: 8pt;
+            padding-top: 6px;
+            padding-bottom: 2px;
+        }
+        td.address {
+            padding-top: 0px;
+        }
+        td.totalboxmid {
+            font-size: 28pt;
+            padding-top: 20px;
+            background-color: #e3e3e3;
+        }
+        td.totalboxbot {
+            background-color: #e3e3e3;
+            font-weight: bold;
+        }
+        span.title {
+            font-size: 28pt;
+        }
+        span.number {
+            font-size: 16pt;
+        }
+        span.itemname {
+            font-weight: bold;
+            line-height: 150%;
+        }
+        hr {
+            width: 100%;
+            color: #d3d3d3;
+            background-color: #d3d3d3;
+            height: 1px;
+        }
+</style>
+</head>
+<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+    <table style="width: 100%; margin-top: 10px;"><tr>
+	<td class="addressheader" colspan="3"><b>${record.billaddress@label}</b></td>
+	<td class="addressheader" colspan="3">&nbsp;</td>
+	<td class="totalboxtop" colspan="5"><b>${record.total@label?upper_case}</b></td>
+	</tr>
+	<tr>
+	<td class="address" colspan="3" rowspan="2"><br />${record.billaddress}<br />Piva:${record.custbody_clu_il47}</td>
+	<td class="address" colspan="3" rowspan="2">&nbsp;</td>
+	<td align="right" class="totalboxmid" colspan="5">${record.total}</td>
+	</tr>
+	<tr>
+	<td align="right" class="totalboxbot" colspan="5"><b>${record.duedate@label}:</b> ${record.duedate}</td>
+	</tr></table>
+
+<table class="body" style="width: 100%; margin-top: 10px;"><!-- start items -->
+<thead>
+	<tr>
+	<th align="center" colspan="3" style="width: 173px;">${record.terms@label}</th>
+	<th colspan="12" style="width: 102px;">${record.duedate@label}</th>
+	<th style="width: 189px;">${record.otherrefnum@label}</th>
+	<th colspan="3" style="width: 172px;">${record.startdate@label}</th>
+	<th style="width: 91px;">End Date</th>
+	</tr>
+</thead><tr>
+	<td align="center" colspan="3" line-height="150%" style="width: 173px;">${record.terms}</td>
+	<td colspan="12" style="width: 102px;"><span class="itemname">${record.duedate}</span></td>
+	<td style="width: 189px;">${record.otherrefnum}</td>
+	<td colspan="3" style="width: 172px;">${record.startdate}</td>
+	<td style="width: 91px;">${record.enddate}</td>
+	</tr></table>
+<#if record.item?has_content>
+
+<table class="itemtable" style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item as item><#if item_index==0>
+<thead>
+	<tr>
+	<th align="center" colspan="3" style="width: 60px;">${item.quantity@label}</th>
+	<th colspan="12" style="width: 294px;">${item.item@label}</th>
+	<th style="width: 110px;">Subscription Term</th>
+	<th colspan="3" style="width: 62px;">Tax Rate</th>
+	<th style="width: 50px;">Tax</th>
+	<th align="right" colspan="4" style="width: 62px;">${item.rate@label}</th>
+	<th align="right" colspan="4" style="width: 65px;">${item.amount@label}</th>
+	</tr>
+</thead>
+</#if><tr>
+	<td align="center" colspan="3" line-height="150%" style="width: 60px;">${item.quantity}</td>
+	<td colspan="12" style="width: 294px;"><span class="itemname">${item.item}</span><br />${item.description}</td>
+	<td style="width: 110px;">${item.custcoldsk_subterm}</td>
+	<td colspan="3" style="width: 62px;">${item.taxrate1}</td>
+	<td style="width: 50px;">${item.tax1amt}</td>
+	<td colspan="4" style="width: 62px;">${item.rate}</td>
+	<td colspan="4" style="width: 65px;">${item.amount}</td>
+	</tr>
+	</#list><!-- end items --></table>
+</#if><br /><span style="font-size:10px;"><#if record.custbody_clu_il_is_splitpayment == true> <strong> Questa fattura applica lo &quot;Split Payment&quot;, pertanto l&#39;IVA deve essere versata dall&#39;Ente pubblico ai sensi dell&#39;art. 17-ter, DPR n. 633/72.</strong> </#if><br /><#if record.billcountry == 'IT'> Documento privo di valenza fiscale ai sensi dell&#39;art. 21 Dpr 633/72. L&#39;originale &egrave; disponibile all&#39;indirizzo telematico da Lei fornito oppure nella Sua area riservata dell&#39;Agenzia delle Entrate.</#if></span> &nbsp;<br />&nbsp;
+<table border="0" cellpadding="1" cellspacing="1" style="width:100%;"><tr>
+	<td style="width: 398px;">
+	<table border="1" cellpadding="1" cellspacing="1" style="width:100%;"><tr>
+		<td><span style="font-size:11px;">Modalit&agrave; di Pagamento / Payment Method</span></td>
+		<td><span style="font-size:11px;">${record.custbody_nexil_payment_method}</span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">${record.custbody3@label}</span></td>
+		<td><span style="font-size:11px;">${record.custbody3}</span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">Intestatario / Account Holder</span></td>
+		<td><span style="font-size:11px;">${record.subsidiary}</span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">Banca / Bank</span></td>
+		<td><span style="font-size:11px;">${record.custbody1}</span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">${record.custbody4@label}</span></td>
+		<td><span style="font-size:11px;">${record.custbody4}</span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">Filiale / Branch</span></td>
+		<td><span style="font-size:11px;">${record.custbody2}</span></td>
+		</tr></table>
+	</td>
+	</tr></table>
+
+<hr /> <#if .locale=="it_IT"> <#assign lbl_SplitTaxTotal="IVA Vs Carico art. 17-Ter DPR 633.72" /> <#assign lbl_SplitSubTotal="Netto a pagare" /> <#else> <#assign lbl_SplitTaxTotal="Split Tax Total" /> <#assign lbl_SplitSubTotal="Split Sub Total" /> </#if>
+<table class="total" style="width: 100%; margin-top: 10px;"><tr>
+	<td colspan="4">&nbsp;</td>
+	<td align="right"><b>${record.subtotal@label}</b></td>
+	<td align="right">${record.subtotal}</td>
+	</tr>
+	<tr>
+	<td colspan="4">&nbsp;</td>
+	<td align="right"><b>${record.taxtotal@label} (${record.taxrate}%)</b></td>
+	<td align="right">${record.taxtotal}</td>
+	</tr>
+	<tr class="totalrow">
+	<td background-color="#ffffff" colspan="4">&nbsp;</td>
+	<td align="right"><b>${record.total@label}</b></td>
+	<td align="right">${record.total}</td>
+	</tr>
+	<#if record.custbody_clu_il_is_splitpayment == true>
+	<tr class="totalrow">
+	<td background-color="#ffffff" colspan="4">&nbsp;</td>
+	<td align="right"><b><span class="nscke-label">${lbl_SplitTaxTotal}</span></b></td>
+	<td align="right"><span class="nscke-field">- ${record.taxtotal?string[',##0.00']}</span></td>
+	</tr>
+	<tr class="totalrow">
+	<td background-color="#ffffff" colspan="4">&nbsp;</td>
+	<td align="right"><b><span class="nscke-label">${lbl_SplitSubTotal}</span></b></td>
+	<td align="right"><span class="nscke-field">${record.subtotal?string[',##0.00']}</span></td>
+	</tr>
+	</#if></table>
+</body>
+</pdf>

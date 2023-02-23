@@ -1,0 +1,86 @@
+<#macro raggruppa_sconti>
+     <#setting locale="it_IT">
+	 <!-- Set item variables -->
+	 <#local rate_item =0>
+	 <#local amount_item =0>
+	 <#local quantity_item =0>
+	 <#local name_item =''>
+    
+	 
+	 <table style="width: 100%; margin-top: 10px;"><!-- start items -->
+	 <#list record.item as item>
+	 <!-- Testata Tabella -->
+		<#if item_index==0>
+			<thead>
+				<tr>
+				<th align="center" colspan="3" style="padding: 10px 6px;">${item.quantity@label}</th>
+				<th colspan="12" style="padding: 10px 6px;">${item.item@label}</th>
+				<th align="right" colspan="4" style="padding: 10px 6px;">${item.rate@label}</th>
+				<th align="right" colspan="4" style="padding: 10px 6px;">${item.amount@label}</th>
+				</tr>
+			</thead>
+		</#if>
+	<!-- Fine testata -->
+	<!-- Caso 1: item reali ultimo: non sconti e non subtotal
+		nessun calcolo, metto dentro valori semplicemente -->
+	<#if item.itemtype != "Discount" && item.itemtype != "Subtotal" && item?is_last>
+		<tr>
+			<td align="center" colspan="3" line-height="150%">${item.quantity}</td>
+		<!-- Per definire il TIPO DI ITEM ed usarlo come discriminante esisteil campo ${item.itemtype}  -->
+			<td colspan="12"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span><br />${item.description}</td>
+			<td align="right" colspan="4">${item.rate?string.currency}</td>
+			<td align="right" colspan="4">${item.amount?string.currency}</td>
+		</tr>
+		<#local rate_item =0>
+		<#local amount_item =0>
+		<#local quantity_item =0>
+		<#local name_item =''>
+	<!-- Caso 2: item reali non ultimo: non sconti e non subtotal-->
+	<#elseif item.itemtype != "Discount" && item.itemtype != "Subtotal" && !item?is_last>
+		<#local rate_item = item.rate>
+		<#local amount_item = item.amount>
+		<#local quantity_item = item.quantity>
+		<#local name_item = item.item + "<br />" + item.description >
+	<!-- Caso 3: discount ultimo -->
+	<#elseif item.itemtype = "Discount" && item?is_last>
+		<#local rate_item += (rate_item*item.rate) >
+		<#local amount_item += item.amount >
+		<tr>
+			<td align="center" colspan="3" line-height="150%">${quantity_item}</td>
+		<!-- Per definire il TIPO DI ITEM ed usarlo come discriminante esisteil campo ${item.itemtype}  -->
+			<td colspan="12"><span style="font-weight: bold; line-height: 150%; color: #333333;">${name_item}</span></td>
+			<td align="right" colspan="4">${rate_item?string.currency}</td>
+			<td align="right" colspan="4">${amount_item?string.currency}</td>
+		</tr>
+		<#local rate_item =0>
+		<#local amount_item =0>
+		<#local quantity_item =0>
+		<#local name_item =''>
+	<!-- Caso 4: discount non ultimo con Subtotal-->
+	<#elseif item.itemtype = "Discount" && !item?is_last && record.item[item_index+1].itemtype == "Subtotal">
+		<#local rate_item +=(rate_item*item.rate) >
+		<#local amount_item += item.amount >
+	<!-- Caso 5: discount non ultimo senza Subtotal-->
+	<#elseif item.itemtype = "Discount" && !item?is_last && record.item[item_index+1].itemtype != "Subtotal">
+		<#local rate_item +=(rate_item*item.rate) >
+		<#local amount_item += item.amount >
+		<tr>
+			<td align="center" colspan="3" line-height="150%">${quantity_item}</td>
+		<!-- Per definire il TIPO DI ITEM ed usarlo come discriminante esisteil campo ${item.itemtype}  -->
+			<td colspan="12"><span style="font-weight: bold; line-height: 150%; color: #333333;">${name_item}</span></td>
+			<td align="right" colspan="4">${rate_item?string.currency}</td>
+			<td align="right" colspan="4">${amount_item?string.currency}</td>
+		</tr>
+	<!-- Caso 6: subtotal non ultimo -->
+	<#elseif item.itemtype = "Subtotal" && !item?is_last>
+		<#local amount_item = item.amount >
+	</#if>
+
+	</#list><!-- end items -->
+	</table>
+
+</#macro>
+
+
+<!-- <@m_unione_stringhe items='item' groupField='gruppi' /> -->
+<@raggruppa_sconti/>
