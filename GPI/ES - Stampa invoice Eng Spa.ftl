@@ -2,6 +2,7 @@
 <pdf>
 <head>
   <#assign eurAmountLines = 0>
+  <#assign eurAmountLinesNoTax = 0>
     <#if (record.csegxxns_es_cust_zo == "EU" && record.billcountry == "ES") || record.csegxxns_es_cust_zo == "LATIN AMERICA">
 	<!-- start  label standard - gestione custom per clienti Spagna e America Latina -->
 		<#assign l_title = "Factura">
@@ -122,17 +123,23 @@ On behalf of the company we process the information you provide in order to supp
         <#list record.item as item>
             <#if item_index==0>
               <#local tmp = (item.amount * record.exchangerate)>
-                <#local amountRate = ((tmp*100)?round/100)> <!-- TRucco per approssimare la somma, visto che non ci sono funzioni che vadano bene in FreeMarker -->
+              <#local tmpNoTax = (item.grossamt * record.exchangerate)>
+              <#local amountRate = ((tmp*100)?round/100)> <!-- TRucco per approssimare la somma, visto che non ci sono funzioni che vadano bene in FreeMarker -->
+              <#local amountRateNoTax = ((tmpNoTax*100)?round/100)> <!-- TRucco per approssimare la somma, visto che non ci sono funzioni che vadano bene in FreeMarker -->
+
                 <!--${item.amount} - ${amountRate} - recordExchange: ${record.exchangerate}<br />
                 Prodotto: ${item.amount*record.exchangerate}<br  -->
                   <#else>
                     <#local tmp = (item.amount * record.exchangerate)>
+                    <#local tmpNoTax = (item.grossamt * record.exchangerate)>
                     <#local amountRate += ((tmp*100)?round/100)>
+                    <#local amountRateNoTax += ((tmpNoTax*100)?round/100)> <!-- TRucco per approssimare la somma, visto che non ci sono funzioni che vadano bene in FreeMarker -->
                 <!-- ${item.amount} - ${amountRate} - recordExchange: ${record.exchangerate}<br />
                 Prodotto: ${item.amount*record.exchangerate}<br /> -->
             </#if>
         </#list>
         <#assign eurAmountLines = amountRate>
+        <#assign eurAmountLinesNoTax = amountRateNoTax>
 </#macro>
 
     </macrolist>
@@ -623,7 +630,8 @@ En nombre de la empresa tratamos la información que nos facilita con el fin de 
 <table class="total" style="width: 100%; margin-top: 10px; margin-bottom: 20px"><tr>
 	<td colspan="4">&nbsp;</td>
 	<td align="left"><b>${l_subtotal}</b></td>
-	<td align="right">${currencyType} ${(record.subtotal*record.exchangerate)?string(",##0.00")}</td>
+	<td align="right">${currencyType} ${(eurAmountLinesNoTax)?string(",##0.00")}</td>
+    <!-- <td align="right">${currencyType} ${(record.subtotal*record.exchangerate)?string(",##0.00")}</td> -->
 	</tr>
 	<tr>
 	<td colspan="4">&nbsp;</td>
@@ -638,10 +646,10 @@ En nombre de la empresa tratamos la información que nos facilita con el fin de 
 	<tr class="totalrow">
 	<td background-color="#ffffff" colspan="4">&nbsp;</td>
 	<td align="left"><b>${l_total}</b></td>
-	<td align="right">${currencyType} ${(record.total*record.exchangerate)?string(",##0.00")}</td>
+	<td align="right">${currencyType} ${eurAmountLines?string(",##0.00")}</td>
+    <!-- <td align="right">${currencyType} ${(record.total*record.exchangerate)?string(",##0.00")}</td> -->
 	</tr>
 </table>
-  
   <table border="0" cellpadding="1" cellspacing="1" style="width:100%;"><tr>
 	<td style="width: 398px;">
 	<table border="1" cellpadding="1" cellspacing="1" style="width:100%;"><tr>
