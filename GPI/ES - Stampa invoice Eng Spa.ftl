@@ -121,11 +121,13 @@ On behalf of the company we process the information you provide in order to supp
 <#macro getEuro>
         <#list record.item as item>
             <#if item_index==0>
-                <#local amountRate= (item.amount * record.exchangerate)>
+              <#local tmp = (item.amount * record.exchangerate)>
+                <#local amountRate = ((tmp*100)?round/100)> <!-- TRucco per approssimare la somma, visto che non ci sono funzioni che vadano bene in FreeMarker -->
                 <!--${item.amount} - ${amountRate} - recordExchange: ${record.exchangerate}<br />
                 Prodotto: ${item.amount*record.exchangerate}<br  -->
                   <#else>
-                    <#local amountRate= amountRate + (item.amount * record.exchangerate)>
+                    <#local tmp = (item.amount * record.exchangerate)>
+                    <#local amountRate += ((tmp*100)?round/100)>
                 <!-- ${item.amount} - ${amountRate} - recordExchange: ${record.exchangerate}<br />
                 Prodotto: ${item.amount*record.exchangerate}<br /> -->
             </#if>
@@ -232,8 +234,8 @@ On behalf of the company we process the information you provide in order to supp
 </head>
 <body header="nlheader" header-height="15%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
   <@getEuro/>
-  <!-- p>
-   AmountEuro dopo esecuzione macro: ${eurAmountLines}
+  <!-- <p>
+   AmountEuro dopo esecuzione macro: ${(123.2477)?string(",##0.00")}
   </p> -->
     <table style="width: 100%; padding-top: 20;"><tr>
 	<td class="addressheader" colspan="3"><b>${l_billaddress}</b></td>
@@ -243,8 +245,8 @@ On behalf of the company we process the information you provide in order to supp
 	<td class="address" colspan="3" rowspan="2">
       ${record.billaddress} <br/>
       <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''>${l_c_vatnum}: ${record.custbody_nexil_vat_reg_number}<br /><#else> ${l_fis}: ${record.custbody_nexil_fiscal_code}<br /></#if> </td>
-      <td align="right" class="totalboxmid" colspan="5">€ ${eurAmountLines?string["0.##"]}</td>
-	<!--<td align="right" class="totalboxmid" colspan="5">${record.total}</td> -->
+      <!-- <td align="right" class="totalboxmid" colspan="5">€ ${eurAmountLines?string["0.##"]}</td>-->
+	<td align="right" class="totalboxmid" colspan="5">${record.total}</td>
 	</tr></table>
 
 <table class="body" style="width: 100%; margin-top: 10px;"><tr>
@@ -559,7 +561,8 @@ En nombre de la empresa tratamos la información que nos facilita con el fin de 
 	<td class="address" colspan="3" rowspan="2">
       ${record.billaddress} <br/>
       <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''>${l_c_vatnum}: ${record.custbody_nexil_vat_reg_number}<br /><#else> ${l_fis}: ${record.custbody_nexil_fiscal_code}<br /></#if> </td>
-	<td align="right" class="totalboxmid" colspan="5">${currencyType} ${(record.total*record.exchangerate)?string(",##0.00")}</td>
+    <td align="right" class="totalboxmid" colspan="5">€ ${eurAmountLines?string(",##0.00")}</td>
+	<!-- <td align="right" class="totalboxmid" colspan="5">${currencyType} ${(record.total*record.exchangerate)?string(",##0.00")}</td> -->
 	</tr></table>
 
 <table class="body" style="width: 100%; margin-top: 10px;"><tr>
