@@ -201,7 +201,7 @@ tr.totalrow {
 	<tr>
 	<td style="padding-top: 2px;">${record.custbody_nexil_payment_method}</td>
 	<td style="padding-top: 2px;">${record.terms}</td>
-	<td style="padding-top: 2px;">${record.otherrefnum}</td>
+	<td style="padding-top: 2px;">${record.custbody_nexil_yourref}</td>
 	</tr></table>
 
   <#if record.item?has_content>
