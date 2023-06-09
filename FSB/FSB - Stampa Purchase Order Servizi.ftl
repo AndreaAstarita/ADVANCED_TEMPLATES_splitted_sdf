@@ -12,29 +12,28 @@
            <#assign l_text = "<b>Report this <U>Purchase Order Num.</U> on the invoice. <br/>Invoices without reference will not be cleared.</b>">
              <#assign l_sdi= "SDI Code">
 	</#if>
-	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+	<link name="Arial" type="font" subtype="truetype" src="${nsfont.Arial_Regular}" src-bold="${nsfont.Arial_Bold}" src-italic="${nsfont.Arial_Italic}" src-bolditalic="${nsfont.Arial_BoldItalic}" bytes="2" />
 	<#if .locale == "zh_CN">
-		<link name="NotoSansCJKsc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKsc_Regular}" src-bold="${nsfont.NotoSansCJKsc_Bold}" bytes="2" />
+		<link name="ArialCJKsc" type="font" subtype="opentype" src="${nsfont.ArialCJKsc_Regular}" src-bold="${nsfont.ArialCJKsc_Bold}" bytes="2" />
 	<#elseif .locale == "zh_TW">
-		<link name="NotoSansCJKtc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKtc_Regular}" src-bold="${nsfont.NotoSansCJKtc_Bold}" bytes="2" />
+		<link name="ArialCJKtc" type="font" subtype="opentype" src="${nsfont.ArialCJKtc_Regular}" src-bold="${nsfont.ArialCJKtc_Bold}" bytes="2" />
 	<#elseif .locale == "ja_JP">
-		<link name="NotoSansCJKjp" type="font" subtype="opentype" src="${nsfont.NotoSansCJKjp_Regular}" src-bold="${nsfont.NotoSansCJKjp_Bold}" bytes="2" />
+		<link name="ArialCJKjp" type="font" subtype="opentype" src="${nsfont.ArialCJKjp_Regular}" src-bold="${nsfont.ArialCJKjp_Bold}" bytes="2" />
 	<#elseif .locale == "ko_KR">
-		<link name="NotoSansCJKkr" type="font" subtype="opentype" src="${nsfont.NotoSansCJKkr_Regular}" src-bold="${nsfont.NotoSansCJKkr_Bold}" bytes="2" />
+		<link name="ArialCJKkr" type="font" subtype="opentype" src="${nsfont.ArialCJKkr_Regular}" src-bold="${nsfont.ArialCJKkr_Bold}" bytes="2" />
 	<#elseif .locale == "th_TH">
-		<link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+		<link name="ArialThai" type="font" subtype="opentype" src="${nsfont.ArialThai_Regular}" src-bold="${nsfont.ArialThai_Bold}" bytes="2" />
 	</#if>
     <macrolist>
       <macro id="nlheader">
-        <p align="center">
-        <span class="title">PILOT ROOM</span>
+        <p align="center"><img src="http://8490501-sb1.shop.netsuite.com/core/media/media.nl?id=8584&c=8490501_SB1&h=Z4XQzxyB6wXfwZZtHFvSREVCdxJThQ_zld0mlhDeDNyq7J_5" style="width: 30%; height: 30%;"/>
         </p>
-        <table class="header" border="1" style="height: 35px; width: 100%; border-collapse: collapse; background-color: black;">
-          <tbody>
-            <tr style="height: 35px;">
-              <td align="center" style="width: 100%; height: 33px;"><span class="number" style="color: white; font-style: bold;">PURCHASE ORDER</span></td>
-            </tr>
-          </tbody>
+        <table class="header" style="width: 100%; border-collapse: collapse; background-color: black;" cellpadding="5">
+            <tbody>
+                <tr>
+                    <td style="width: 100%;" align='center'><span style="color: white;">PURCHASE ORDER</span></td>
+                </tr>
+            </tbody>
         </table>
         <!--
         <table class="header" style="width: 100%; padding-left: 2em; margin-bottom: 0; margin-right: -5em; " padding="0.05in 0.5in 0.5in 0.5in" top="0">
@@ -85,17 +84,17 @@
     </macrolist>
     <style type="text/css">* {
 		<#if .locale == "zh_CN">
-			font-family: NotoSans, NotoSansCJKsc, sans-serif;
+			font-family: Arial, ArialCJKsc, sans-serif;
 		<#elseif .locale == "zh_TW">
-			font-family: NotoSans, NotoSansCJKtc, sans-serif;
+			font-family: Arial, ArialCJKtc, sans-serif;
 		<#elseif .locale == "ja_JP">
-			font-family: NotoSans, NotoSansCJKjp, sans-serif;
+			font-family: Arial, ArialCJKjp, sans-serif;
 		<#elseif .locale == "ko_KR">
-			font-family: NotoSans, NotoSansCJKkr, sans-serif;
+			font-family: Arial, ArialCJKkr, sans-serif;
 		<#elseif .locale == "th_TH">
-			font-family: NotoSans, NotoSansThai, sans-serif;
+			font-family: Arial, ArialThai, sans-serif;
 		<#else>
-			font-family: NotoSans, sans-serif;
+			font-family: Arial, sans-serif;
 		</#if>
 		}
 		table {
@@ -179,7 +178,7 @@
         }
 </style>
 </head>
-<body header="nlheader"  header-height="10%" footer="nlfooter" footer-height="15%" padding="0.5in 0.5in 0.5in 0.5in" top="100" size="A4"> <!-- size="A4" -->
+<body header="nlheader"  header-height="10%" footer="nlfooter" footer-height="13%" padding="0.5in 0.5in 0.5in 0.5in" top="100" size="A4"> <!-- size="A4" -->
   
   <table class="header" style="width: 100%; padding-left: 0; margin-bottom: 0; margin-right: 0; " padding="0.05in 0in 0in 0in" top="0">
          <tr>
@@ -315,7 +314,8 @@
     <td>${record.terms}</td>
 	<!-- <td>${record.duedate}</td>
 	<td>${record.otherrefnum}</td> -->
-    <td>${record.vatregnum}</td>
+      <td><span style="background-color: yellow; font-size:10px;">! NO VAT INCLUDED IN THIS ORDER !</span></td>
+    <!-- <td>${record.vatregnum}</td> -->
 	</tr></table>
 <br />
 </body>
