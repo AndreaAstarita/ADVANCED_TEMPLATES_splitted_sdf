@@ -1,0 +1,263 @@
+<?xml version="1.0"?><!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+<head>
+<#if .locale == "it_IT">
+        <#assign l_piva = "P.IVA">
+        <#assign l_fis = "C.F.">
+        <#assign l_scap = "Capitale sociale">
+        <#assign l_paym = "Metodo di Pagamento">
+        <#assign l_acch = "Intestario conto">
+        <#assign l_bank = "Banca">
+        <#assign l_branch = "Filiale">
+        <#assign l_c_vatnum = "N.TVA">
+        <#assign l_vat0 = "Per le esportazioni verso Paesi non appartenenti all'Unione Europea: « esenzione IVA, articolo 262 I del Codice Generale delle Imposte » Per gli scambi intracomunitari tra soggetti passivi: per le cessioni di beni: « esenzione IVA, articolo 262 ter I del Codice Generale delle Imposte », per le prestazioni di servizi immateriali: « esenzione IVA, articolo 259 B del Codice Generale delle Imposte» ">
+        <#assign l_rate = "Aliquota">
+   <#elseif .locale == "fr_FR">
+        <#assign l_piva = "N.TVA">
+        <#assign l_fis = "Siret">
+        <#assign l_scap = "SAS au capital de">
+        <#assign l_paym = "Mode de paiement">
+        <#assign l_acch = "Titulaire du compte">
+        <#assign l_bank = "Banque">
+        <#assign l_branch = "Branche">
+        <#assign l_vat0 = "Pour les exportations à destination des pays hors Union Européenne : « exonération de TVA, art 262 I du Code Général des Impôts » Pour les échanges intracommunautaires entre assujettis : pour les livraisons de biens : 									«exonération TVA, article 262 ter I du CGI», pour les prestations de services immatériels : «exonération TVA, article 259B du CGI»">
+        <#assign l_rate = "Taux<br/> d'imposition">
+   <#elseif .locale == "es_ES">
+        <#assign l_piva = "NIF-IVA">
+        <#assign l_fis = "EI NIF">
+        <#assign l_scap = "Capital social">
+        <#assign l_paym = "Forma de pago">
+        <#assign l_acch = "Titular de la cuenta">
+        <#assign l_bank = "Banco">
+        <#assign l_branch = "Sucursal">
+        <#assign l_iban = "IBAN">
+        <#assign l_bic = "BIC">
+        <#assign l_vat0 = "">
+        <#assign l_rate = "Tasa">
+        <#assign l_c_vatnum= "NIF-IVA">
+	<#else>
+        <#assign l_piva = "PARTITA IVA">
+        <#assign l_fis =  "Codice Fiscale">
+        <#assign l_scap = "Share Capital">
+        <#assign l_paym = " Metodo di Pagamento">
+        <#assign l_acch = "Account Holder">
+        <#assign l_bank = "Bank">
+        <#assign l_branch = "Branch">
+        <#assign l_vat0 = "For exports to non-EU countries: « VAT exemption, Article 262 I of the General Tax Code » For intra-EU trade between taxable persons: for supplies of goods: « VAT exemption, Article 262b I of the General Tax Code » , for supplies of intangible services: « VAT exemption, Article 259 B of the General Tax Code »">
+        <#assign l_rate = "Tax rate">
+         <#assign l_c_vatnum = "PARTITA IVA">
+	</#if>
+	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+	<#if .locale == "zh_CN">
+		<link name="NotoSansCJKsc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKsc_Regular}" src-bold="${nsfont.NotoSansCJKsc_Bold}" bytes="2" />
+	<#elseif .locale == "zh_TW">
+		<link name="NotoSansCJKtc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKtc_Regular}" src-bold="${nsfont.NotoSansCJKtc_Bold}" bytes="2" />
+	<#elseif .locale == "ja_JP">
+		<link name="NotoSansCJKjp" type="font" subtype="opentype" src="${nsfont.NotoSansCJKjp_Regular}" src-bold="${nsfont.NotoSansCJKjp_Bold}" bytes="2" />
+	<#elseif .locale == "ko_KR">
+		<link name="NotoSansCJKkr" type="font" subtype="opentype" src="${nsfont.NotoSansCJKkr_Regular}" src-bold="${nsfont.NotoSansCJKkr_Bold}" bytes="2" />
+	<#elseif .locale == "th_TH">
+		<link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+	</#if>
+<macrolist>
+ <macro id="nlheader">
+ <table class="header" style="width: 100%;  margin-bottom: 10px;">
+   <tr>
+	<td rowspan="3"><#if subsidiary.logo?length != 0>${subsidiary.logo}</#if> <span style="font-size:9px;"><br />${subsidiary.mainaddress_text}<br />${l_piva}:&nbsp;${subsidiary.federalidnumber}    <br/>${l_fis}:&nbsp;${subsidiary.custrecord_emea_company_reg_num}<br/>Sales Rep: ${record.salesrep}<br/></span>
+    </td>
+	<td align="right"><span class="title">${record@title}</span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate} validità 3 giorni</td>
+  </tr>
+   <!--
+	<tr>
+		<td align="right"><span class="number">#${record.tranid}</span></td>
+	</tr>
+	<tr>
+		<td align="right">${record.trandate} validità 3 giorni</td>
+	</tr> --></table>
+        </macro>
+        <macro id="nlfooter">
+        <p>
+     <b style="font-size:9px;">Per Accettazione:</b><br />
+      <span style="font-size:7px;">La presente conferma d’ordine dovrà essere
+      Timbrata e firmata in tutte le pagine che la Compongono, comprese le condizioni di vendita Allegate, e trasmessa a Coenergia entro 3 giorni lavorativi data emissione. In caso Contrario la conferma d’ordine sarà ritenuta Nulla Compilare e firmare la “Richiesta di applicazione dell’Iva ad aliquota ridotta” quando dovuto.</span>
+  <br />
+        <!-- ${record.custbodyallegato_pdf} -->
+        <#if record.custbodyallegato_pdf?has_content>
+        <!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! -->
+         <a href="${record.custbodyallegato_pdf@url}" target="_blank">Visualizza Allegato</a>
+        </#if>
+      </p>
+            <table style="width: 100%; font-size: 8pt;"><tr>
+	<td style="padding: 0;"><barcode codetype="code128" showtext="true" value="${record.tranid}"/></td>
+	<td align="right" style="padding: 0;"><pagenumber/> of <totalpages/></td>
+	</tr></table>
+        </macro>
+    </macrolist>
+    <style type="text/css">* {
+		<#if .locale == "zh_CN">
+			font-family: NotoSans, NotoSansCJKsc, sans-serif;
+		<#elseif .locale == "zh_TW">
+			font-family: NotoSans, NotoSansCJKtc, sans-serif;
+		<#elseif .locale == "ja_JP">
+			font-family: NotoSans, NotoSansCJKjp, sans-serif;
+		<#elseif .locale == "ko_KR">
+			font-family: NotoSans, NotoSansCJKkr, sans-serif;
+		<#elseif .locale == "th_TH">
+			font-family: NotoSans, NotoSansThai, sans-serif;
+		<#else>
+			font-family: NotoSans, sans-serif;
+		</#if>
+		}
+		table {
+			font-size: 9pt;
+			table-layout: fixed;
+		}
+        span.title {
+            font-size: 28pt;
+        }
+        span.number {
+            font-size: 16pt;
+        }
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+        td {
+            padding: 4px 6px;
+        }
+		td p { align:left }
+</style>
+</head>
+<body header="nlheader" header-height="18%" footer="nlfooter" footer-height="70pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+    <table style="width: 100%; padding-top: 40;"><tr>
+	<td colspan="3" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.billaddress@label}</td>
+    <td colspan="3" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.shipaddress@label}</td>
+	<td colspan="5" style="font-size: 12pt; background-color: #e3e3e3; font-weight: bold;">${record.total@label?upper_case}</td>
+	</tr>
+	<tr>
+	<td colspan="3" style="padding: 0;">
+      	${record.entity} <br/>
+        ${record.billaddress} <br/>
+      <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''
+           && record.custbody_nexil_fiscal_code ==''>${l_c_vatnum}: ${record.custbody_nexil_vat_reg_number}<br />
+        <#elseif ((record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!='' && record.custbody_nexil_fiscal_code !='')>${l_c_vatnum}: ${record.custbody_nexil_vat_reg_number} <br /> ${l_fis}: ${record.custbody_nexil_fiscal_code}<br />
+          <#elseif (record.custbody_nexil_vat_reg_number=='' && record.custbody_nexil_fiscal_code !='')>${l_fis}: ${record.custbody_nexil_fiscal_code}<br /></#if> </td>
+    <td colspan="3" style="padding: 0;">${record.shipaddress}</td>
+	<td align="right" colspan="5" style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;">${record.total}</td>
+	</tr></table>
+
+<table style="width: 100%; margin-top: 10px;"><tr>
+      <th>${record.terms@label}</th>
+      <th>Scadenza</th>
+      <th>Corriere</th>
+      <th>Metodo di Spedizione</th>
+   	  <th>Note Ordine</th>
+	</tr>
+	<tr>
+	<td style="padding-top: 2px;">${record.terms}</td>
+      <td style="padding-top: 2px;">${record.shipdate}</td>
+      <td style="padding-top: 2px;">${record.shipmethod}</td>
+      <td style="padding-top: 2px;">${record.shipmethod}</td>
+      <td style="padding-top: 2px;">${record.otherrefnum}</td>
+	</tr></table>
+<#if record.item?has_content>
+
+<table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item as item><#if item_index==0>
+<thead>
+	<tr>
+    <th align="center" colspan="5" style="padding: 10px 6px;">Img</th>
+	<th align="center" colspan="3" style="padding: 10px 6px;">Qty</th>
+    <th align="center" colspan="3" style="padding: 10px 6px;">${item.units@label}</th>
+	<th colspan="9" style="padding: 10px 6px;">${item.item@label}</th>
+    <th colspan="9" style="padding: 10px 6px;">${item.description@label}</th>
+	<th align="right" colspan="6" style="padding: 10px 6px;">${item.rate@label}</th>
+    <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th>
+	<th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
+    <th align="right" colspan="4" style="padding: 10px 6px;">Aliquota IVA</th>
+	</tr>
+</thead>
+</#if><tr>
+  <td align="center" colspan="5" style="height: 10px;">${item.item.custitem_atlas_item_image}<!-- <img src="${item.item.custitem_atlas_item_image}" ></img> --></td>
+  <td align="center" colspan="3" line-height="150%">${item.quantity}</td>
+  <td align="center" colspan="3" line-height="150%">${item.units}</td>
+  <td colspan="9"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
+  <td colspan="9">${item.description}</td>
+  <td align="right" colspan="6">${item.rate}</td>
+  <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td>
+  <td align="right" colspan="6">${item.amount}</td>
+  <td align="right" colspan="4"><#if item.taxcode!=''>${item.taxcode} (${item.taxrate1})</#if></td>
+	</tr>
+	</#list><!-- end items --></table>
+
+<hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if>
+<table style="page-break-inside: avoid; width: 100%; margin-top: 10px;"><tr>
+	<td colspan="4">&nbsp;</td>
+	<td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
+	<td align="right">${record.subtotal}</td>
+	</tr>
+	<tr>
+	<td colspan="4">&nbsp;</td>
+      <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label} (${record.taxrate}%)</p></td>
+	<td align="right">${record.taxtotal}</td>
+	</tr>
+	<tr style="background-color: #e3e3e3; line-height: 200%;">
+	<td background-color="#ffffff" colspan="4">&nbsp;</td>
+	<td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
+	<td align="right">${record.total}</td>
+	</tr>
+      </table>
+<#if record.taxtotal==0>
+<span style="font-size:10px;">${l_vat0}&nbsp;</span>
+</#if>
+  <table border="0" cellpadding="1" cellspacing="1" style="width:100%;">
+            <tr>
+                <td style="width: 398px;">
+                    <table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
+                        <tr>
+                            <td><span style="font-size:11px;">Modalit&agrave; di Pagamento / Payment Method</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.custbody_nexil_payment_method}
+                                </span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="font-size:11px;">IBAN</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.custbodyxxns_iban}
+                                </span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="font-size:11px;">Intestatario / Account Holder</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.subsidiary}
+                                </span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="font-size:11px;">Banca / Bank</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.custbody_nexil_ep_sale_companybank}
+                                </span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="font-size:11px;">
+                                    ${record.custbody4@label}
+                                </span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.custbody4}
+                                </span></td>
+                        </tr>
+                        <tr>
+                            <td><span style="font-size:11px;">Filiale / Branch</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.custbodyxxns_filiale}
+                                </span></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+</body>
+</pdf>

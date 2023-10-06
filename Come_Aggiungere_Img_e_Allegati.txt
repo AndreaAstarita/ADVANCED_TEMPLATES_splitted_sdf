@@ -1,0 +1,8 @@
+Quando devo aggiungere un allegato o una immagine devo aggiungere una @ alla fine del campo.
+
+Per gli allegati:
+<a href="${record.custbodyallegato_pdf@url}" target="_blank">Allegato PDF</a>
+In questo caso il campo custbodyallegato_pdf deve essere di tipo Document
+
+Per le immagini:
+<img src="${record.custitem_atlas_item_image@url}" style="height: 20px; width: 30px;"></img>
