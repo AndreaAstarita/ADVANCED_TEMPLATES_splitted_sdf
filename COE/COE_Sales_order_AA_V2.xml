@@ -81,11 +81,6 @@
       <span style="font-size:7px;">La presente conferma d’ordine dovrà essere
       Timbrata e firmata in tutte le pagine che la Compongono, comprese le condizioni di vendita Allegate, e trasmessa a Coenergia entro 3 giorni lavorativi data emissione. In caso Contrario la conferma d’ordine sarà ritenuta Nulla Compilare e firmare la “Richiesta di applicazione dell’Iva ad aliquota ridotta” quando dovuto.</span>
   <br />
-        <!-- ${record.custbodyallegato_pdf} -->
-        <#if record.custbodyallegato_pdf?has_content>
-        <!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! -->
-         <a href="${record.custbodyallegato_pdf@url}" target="_blank">Visualizza Allegato</a>
-        </#if>
       </p>
             <table style="width: 100%; font-size: 8pt;"><tr>
 	<td style="padding: 0;"><barcode codetype="code128" showtext="true" value="${record.tranid}"/></td>
@@ -132,7 +127,7 @@
 		td p { align:left }
 </style>
 </head>
-<body header="nlheader" header-height="18%" footer="nlfooter" footer-height="70pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="18%" footer="nlfooter" footer-height="70pt" padding="0.5in 0.9in 0.5in 0.5in" size="Letter">
     <table style="width: 100%; padding-top: 40;"><tr>
 	<td colspan="3" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.billaddress@label}</td>
     <td colspan="3" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.shipaddress@label}</td>
@@ -166,7 +161,7 @@
 	</tr></table>
 <#if record.item?has_content>
 
-<table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item as item><#if item_index==0>
+<table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item@list as item><#if item_index==0>
 <thead>
 	<tr>
     <th align="center" colspan="5" style="padding: 10px 6px;">Img</th>
@@ -180,8 +175,17 @@
     <th align="right" colspan="4" style="padding: 10px 6px;">Aliquota IVA</th>
 	</tr>
 </thead>
-</#if><tr>
-  <td align="center" colspan="5" style="height: 10px;">${item.item.custitem_atlas_item_image}<!-- <img src="${item.item.custitem_atlas_item_image}" ></img> --></td>
+</#if>
+  <tr>
+  <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
+  <td align="center" colspan="5">
+   <!-- <#if (item.item.custitem_atlas_item_image)?? && (item.item.custitem_atlas_item_image)!=''>
+   ${item_index} - ${item.item.vendorname}<img src="${item.item.custitem_atlas_item_image@url}" style="height: 20px; width: 30px;"></img>
+  </#if> -->
+    <#if item.custcol_xxns_immagine1?starts_with("http")>
+	<img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
+</#if>
+  </td>
   <td align="center" colspan="3" line-height="150%">${item.quantity}</td>
   <td align="center" colspan="3" line-height="150%">${item.units}</td>
   <td colspan="9"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
@@ -254,6 +258,22 @@
                             <td><span style="font-size:11px;">
                                     ${record.custbodyxxns_filiale}
                                 </span></td>
+                        </tr>
+                        <tr>
+                        	<td>
+                              <!-- ${record.custbodyallegato_pdf} -->
+                              <#if record.custbodyallegato_pdf?has_content>
+                              <!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! -->
+                               		<a href="${record.custbodyallegato_pdf@url}" target="_blank">Allegato PDF</a>
+                              </#if>
+                        	</td>
+                        	<td>
+                              <!-- ${record.custbodyallegato_pdf} -->
+                              <#if record.custbodyxxns_allegato_condizioni?has_content>
+                              <!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! -->
+                               		<a href="${record.custbodyxxns_allegato_condizioni@url}" target="_blank">Allegato Condizioni di Vendita</a>
+                              </#if>
+                        	</td>
                         </tr>
                     </table>
                 </td>
