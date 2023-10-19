@@ -20,7 +20,7 @@
         <#assign l_rate = "Aliquota">
 	<#else>
         <#assign l_piva = "VAT NUMBER">
-        <#assign l_piva_testata = "VAT NUMBER">
+        <#assign l_piva_testata = "VAT">
         <#assign l_piva_LINEA = "VAT NUMBER">
         <#assign l_fis =  "Fiscal Code">
         <#assign l_scap = "Share Capital">
