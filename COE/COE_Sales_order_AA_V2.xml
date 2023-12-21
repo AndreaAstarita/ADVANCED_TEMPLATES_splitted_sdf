@@ -52,7 +52,6 @@
                     <#assign l_price = "Unit Price">
                       <#assign l_taxtot = "Tax Total">
 	</#if>
-          
      <!-- Condizione sul cliente italiano o straniero -->
      <#if record.entity.language == 'Italian'>
      	<#assign l_piva = "IVA">
@@ -199,6 +198,7 @@
   <!-- <p>
     Lingua cliente: ${record.entity.language}
   </p> -->
+
   <#setting number_format="##0.00 €">
     <table style="width: 100%; padding-top: 40;"><tr>
 	<td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.billaddress@label}</td>
@@ -249,6 +249,7 @@
     <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
 	<th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
     <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
+    <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
 	</tr>
 </thead>
 </#if>
@@ -267,6 +268,7 @@
   <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
   <td align="right" colspan="6">${item.amount}</td>
   <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
+  <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
 	</tr>
   <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
 	</#list><!-- end items --></table>
@@ -276,6 +278,7 @@
     <#local sum=0>
     <#local amount_sum=0>
     <#local q_sum=0>
+    <#local tax_sum=0>
         <table style="page-break-inside: avoid; width: 100%;">
            <#local sortedItems=items?sort_by(groupField)>
            <#local groupStart=0>
@@ -286,12 +289,15 @@
                <#local sum +=item.amount>
                <#local q_sum +=item.quantity>
                <#local amount_sum=q_sum*item.rate>
+               <#local tax_sum+=item.tax1amt>
+               <#local tax_perc=tax_sum*100/sum>
                      <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                        <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                          ${l_tot}: ${item.custcoldescrizione_tax_code_line}
+                         <!-- ATTENZIONE: per motivi che ignoro la funzione round non va. Bisogna settare per forza il formato custom del numero che vale solo per la variabile successiva (spero) -->
+                         ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
-                       <td align="right" colspan="3">
-                         ${sum}
+                       <td align="right" colspan="8">
+                         ${sum} di cui ${tax_sum} di IVA
                        </td>
                      </tr>
                      <!-- Se cambio gruppo e non è l'ultimo -->
@@ -299,17 +305,20 @@
                        <#local sum +=item.amount>
                        <#local q_sum +=item.quantity>
                        <#local amount_sum=q_sum*item.rate>
+                       <#local tax_sum+=item.tax1amt>
+                       <!--  <#local tax_perc=tax_sum*100/sum> -->
                              <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                               <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                                 ${l_tot}: ${item.custcoldescrizione_tax_code_line}
+                                 ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
-                               <td align="right" colspan="3">
-                                 ${sum}
+                               <td align="right" colspan="8">
+                                 ${sum} di cui ${tax_sum} di IVA
                                </td>
                              </tr>
                              <#local sum=0>
                              <#local q_sum=0>
                              <#local amount_sum=0>
+                             <#local tax_sum=0>
                                <!-- Se non cambio gruppo e non è l'ultimo -->
                                <#elseif !item?is_last && sortedItems[item_index+1].custcoldescrizione_tax_code_line==item.custcoldescrizione_tax_code_line>
                                  <#local sum +=item.amount>
@@ -320,12 +329,14 @@
                                          <#local sum +=item.amount>
                                          <#local q_sum +=item.quantity>
                                          <#local amount_sum=q_sum*item.rate>
+                                         <#local tax_sum+=item.tax1amt>
+                                         <!--  <#local tax_perc=tax_sum*100/sum> -->
                                          <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                                            <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                                              ${l_tot}: ${item.custcoldescrizione_tax_code_line}
+                                              ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
-                                           <td align="right" colspan="3">
-                                             ${sum}
+                                           <td align="right" colspan="8">
+                                             ${sum} di cui ${tax_sum} di IVA
                                            </td>
                                          </tr>
                                            <!-- Se cambio gruppo ed è l'ultimo -->
@@ -333,12 +344,13 @@
                                              <#local sum=item.amount>
                                              <#local q_sum=item.quantity>
                                              <#local amount_sum=q_sum*item.rate>
+                                             <#local tax_sum=item.tax1amt>
                                                    <tr style="background-color: #e3e3e3; line-height: 100%;  font-size: 9px;">
                                                      <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                                                        ${l_tot}: ${item.custcoldescrizione_tax_code_line}
+                                                        ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
-                                                     <td align="right" colspan="3">
-                                                       ${sum}
+                                                     <td align="right" colspan="8">
+                                                       ${sum} di cui ${tax_sum} di IVA
                                                      </td>
                                                    </tr>
                             </#if>
