@@ -18,6 +18,14 @@
         <#assign l_c_vatnum = "N.TVA">
         <#assign l_vat0 = "Per le esportazioni verso Paesi non appartenenti all'Unione Europea: « esenzione IVA, articolo 262 I del Codice Generale delle Imposte » Per gli scambi intracomunitari tra soggetti passivi: per le cessioni di beni: « esenzione IVA, articolo 262 ter I del Codice Generale delle Imposte », per le prestazioni di servizi immateriali: « esenzione IVA, articolo 259 B del Codice Generale delle Imposte» ">
         <#assign l_rate = "Aliquota">
+           <#assign l_qty = "Quantità">
+            <#assign l_amount = "Importo">
+              <#assign l_tot = "Totale">
+                <#assign l_subtot = "Totale Parziale">
+                <#assign l_unit =  "Unità">
+                  <#assign l_item = "Articoli">
+                    <#assign l_price = "Prezzo Unitario">
+                      <#assign l_taxtot = "Totale Tasse">
 	<#else>
         <#assign l_piva = "VAT NUMBER">
         <#assign l_piva_testata = "VAT">
@@ -35,6 +43,14 @@
         <#assign l_vat0 = "For exports to non-EU countries: « VAT exemption, Article 262 I of the General Tax Code » For intra-EU trade between taxable persons: for supplies of goods: « VAT exemption, Article 262b I of the General Tax Code » , for supplies of intangible services: « VAT exemption, Article 259 B of the General Tax Code »">
         <#assign l_rate = "Tax rate">
          <#assign l_c_vatnum = "VAT NUMBER">
+            <#assign l_qty = "Qty">
+            <#assign l_amount = "Amount">
+              <#assign l_tot = "Total">
+                <#assign l_subtot = "Subtotal">
+                <#assign l_unit =  "Units">
+                  <#assign l_item = "Item">
+                    <#assign l_price = "Unit Price">
+                      <#assign l_taxtot = "Tax Total">
 	</#if>
 	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
 	<#if .locale == "zh_CN">
@@ -70,6 +86,23 @@
         </macro>
         <macro id="nlfooter">
             <table class="footer" style="width: 100%;">
+              <tr>
+              <td colspan="2" style="font-size:7px;">I prezzi potrebbero subire variazioni successivamente alla
+sottoscrizione del contratto, sulla base dell’andamento prezzi
+mercato materie prime. In caso di aumenti il cliente avrà sempre
+facoltà di non accettare gli stessi e di annullare l’ordine senza
+alcun addebito. Le date di consegna potrebbero variare anche senza
+preavviso in funzione delle diminuite disponibilità ovvero ritardi
+di consegna causati dal produttore. Riserva di Proprietà: è inteso che le merci rimarranno di proprietà del venditore fino a che non saranno interamente pagate. In caso di mancato o parziale
+pagamento anche di una sola scadenza la Vostra Ditta si intenderà decaduta dal beneficio del termine sulla dilazione di pagamento che Vi è stata accordata.
+Coenergia Srl a Socio Unico: Sede Operativa Strada Pavesa, 13 Bondeno di Gonzaga (MN) Italy | Sede Legale Foro Bonaparte, 55 Milano (MI) Italy
+Tel. +39 0376 598512 | Fax. +39 0376 19. 999.91 |
+www.coenergia.com
+| info@coenergia.com | P.Iva 02199360203 | R.E.A. : MI - 2640157
+Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulatori: IT17030P00004387 || Eco-Contributo CONAI, RAEE e RiPA assolto ove dovuto.
+</td>
+              </tr>
+              <tr>&nbsp;</tr>
               <tr>
 	<td><barcode codetype="code128" showtext="true" value="${record.tranid}"/></td>
 	<td align="right"><pagenumber/> of <totalpages/></td>
@@ -172,17 +205,17 @@
         }
 </style>
 </head>
-<body header="nlheader" header-height="12%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="12%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
   <#setting number_format="##0.00 €">
     <table style="width: 100%; margin-top: 10px;"><tr>
 	<td class="addressheader" colspan="3"><b>${record.billaddress@label}</b></td>
 	<td class="addressheader" colspan="3"><b>${record.shipaddress@label}</b></td>
-	<td class="totalboxtop" colspan="5"><b>${record.total@label?upper_case}</b></td>
+	<!-- <td class="totalboxtop" colspan="5"><b>${record.total@label?upper_case}</b></td> -->
 	</tr>
 	<tr>
 	<td class="address" colspan="3" rowspan="2">${record.billaddress}</td>
 	<td class="address" colspan="3" rowspan="2">${record.shipaddress}</td>
-	<td align="right" class="totalboxmid" colspan="5">${record.total}</td>
+	<!-- <td align="right" class="totalboxmid" colspan="5">${record.total}</td> -->
 	</tr>
 	<tr>
 	<td align="right" class="totalboxbot" colspan="5"><b>${record.duedate@label}:</b> ${record.duedate}</td>
@@ -208,58 +241,7 @@
         <td>${record.shipmethod}</td>
         <td>${record.partner}</td>
 	</tr></table>
-<#if record.item?has_content>
-
-<#assign x = 0>
-<table class="itemtable" style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item as item><#if item_index==0>
-<thead>
-	<tr>
-	<th align="center" colspan="3">${item.quantity@label}</th>
-	<th colspan="12">${item.item@label}</th>
-	<th colspan="3">${item.options@label}</th>
-	<th align="right" colspan="4">${item.rate@label}</th>
-	<th align="right" colspan="4">${item.amount@label}</th>
-	</tr>
-</thead>
-</#if><tr>
-	<td align="center" colspan="3" line-height="150%">${item.quantity}</td>
-	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
-	<td colspan="3">${item.options}</td>
-	<td align="right" colspan="4">${item.rate}</td>
-	<td align="right" colspan="4">${item.amount}</td>
-	</tr>
-  <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
-	</#list><!-- end items --></table>
-
-<hr /></#if>
-<table class="total" style="width: 100%; margin-top: 10px;"><tr>
-        <td colspan="4">&nbsp;</td>
-        <td align="right"><b>${record.subtotal@label}</b></td>
-        <td align="right">${record.subtotal}</td>
-	</tr>
-  	<tr>
-        <td colspan="4">&nbsp;</td>
-        <td align="right"><b>Acconto</b></td>
-        <td align="right">${x?string}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
-	</tr>
-	<tr>
-	<td colspan="4" style="font-size:9px;">I prezzi potrebbero subire variazioni successivamente alla
-sottoscrizione del contratto, sulla base dell’andamento prezzi
-mercato materie prime. In caso di aumenti il cliente avrà sempre
-facoltà di non accettare gli stessi e di annullare l’ordine senza
-alcun addebito. Le date di consegna potrebbero variare anche senza
-preavviso in funzione delle diminuite disponibilità ovvero ritardi
-di consegna causati dal produttore.</td>
-	<td align="right"><b>${record.taxtotal@label} (${record.taxrate}%)</b></td>
-	<td align="right">${record.taxtotal}</td>
-	</tr>
-	<tr class="totalrow">
-	<td background-color="#ffffff" colspan="4">&nbsp;</td>
-	<td align="right"><b>${record.total@label}</b></td>
-	<td align="right">${record.total}</td>
-	</tr></table>
-  <br />&nbsp;
-        <table style="width: 100%; margin-top: 10px;">
+    <table style="width: 100%; margin-top: 8px;">
             <tr>
               	<th>${record.custbodystampa@label}</th>
                 <th>
@@ -279,6 +261,175 @@ di consegna causati dal produttore.</td>
                 </td>
             </tr>
         </table>
+<#if record.item?has_content>
+
+<#assign x = 0>
+<table class="itemtable" style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item as item><#if item_index==0>
+<thead>
+	<tr>
+	<th align="center" colspan="3">${item.quantity@label}</th>
+	<th colspan="12">${item.item@label}</th>
+	<th colspan="3">${item.options@label}</th>
+	<th align="right" colspan="4">${item.rate@label}</th>
+	<th align="right" colspan="4">${item.amount@label}</th>
+    <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
+	</tr>
+</thead>
+</#if><tr>
+	<td align="center" colspan="3" line-height="150%">${item.quantity}</td>
+	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
+	<td colspan="3">${item.options}</td>
+	<td align="right" colspan="4">${item.rate}</td>
+	<td align="right" colspan="4">${item.amount}</td>
+    <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
+	</tr>
+  <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
+	</#list><!-- end items --></table>
+
+<hr /></#if>
+<#macro m_somma_per_tax_code items groupField>
+    <#local sum=0>
+    <#local amount_sum=0>
+    <#local q_sum=0>
+    <#local tax_sum=0>
+        <table style="page-break-inside: avoid; width: 100%;">
+           <#local sortedItems=items?sort_by(groupField)>
+           <#local groupStart=0>
+           <#list sortedItems as item>
+             <#if item.taxcode!=''>
+               <!-- Se ha un solo elemento -->
+             <#if item?is_first && item?is_last>
+               <#local sum +=item.amount>
+               <#local q_sum +=item.quantity>
+               <#local amount_sum=q_sum*item.rate>
+               <#local tax_sum+=item.tax1amt>
+               <#local tax_perc=tax_sum*100/sum>
+                     <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
+                       <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
+                         <!-- ATTENZIONE: per motivi che ignoro la funzione round non va. Bisogna settare per forza il formato custom del numero che vale solo per la variabile successiva (spero) -->
+                         ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
+                       </td>
+                       <td align="right" colspan="8">
+                         <#setting number_format="##0.00 €">
+                         IMPORTO: ${sum}<br />IVA: ${tax_sum}
+                       </td>
+                     </tr>
+                     <!-- Se cambio gruppo e non è l'ultimo -->
+                     <#elseif !item?is_last && sortedItems[item_index+1].custcoldescrizione_tax_code_line !=item.custcoldescrizione_tax_code_line>
+                       <#local sum +=item.amount>
+                       <#local q_sum +=item.quantity>
+                       <#local amount_sum=q_sum*item.rate>
+                       <#local tax_sum+=item.tax1amt>
+                       <!--  <#local tax_perc=tax_sum*100/sum> -->
+                             <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
+                              <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
+                                 ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
+                               </td>
+                               <td align="right" colspan="8">
+                                 <#setting number_format="##0.00 €">
+                                 IMPORTO: ${sum}<br />IVA: ${tax_sum}
+                               </td>
+                             </tr>
+                             <#local sum=0>
+                             <#local q_sum=0>
+                             <#local amount_sum=0>
+                             <#local tax_sum=0>
+                               <!-- Se non cambio gruppo e non è l'ultimo -->
+                               <#elseif !item?is_last && sortedItems[item_index+1].custcoldescrizione_tax_code_line==item.custcoldescrizione_tax_code_line>
+                                 <#local sum +=item.amount>
+                                   <#if q_sum??><#local q_sum +=item.quantity></#if>
+                                     <#local amount_sum=q_sum*item.rate>
+                                       <!--Se non cambio gruppo ed è l'ultimo -->
+                                       <#elseif item?is_last && sortedItems[item_index-1].custcoldescrizione_tax_code_line==item.custcoldescrizione_tax_code_line>
+                                         <#local sum +=item.amount>
+                                         <#local q_sum +=item.quantity>
+                                         <#local amount_sum=q_sum*item.rate>
+                                         <#local tax_sum+=item.tax1amt>
+                                         <!--  <#local tax_perc=tax_sum*100/sum> -->
+                                         <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
+                                           <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
+                                              ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
+                                           </td>
+                                           <td align="right" colspan="8">
+                                             <#setting number_format="##0.00 €">
+                                             IMPORTO: ${sum}<br />IVA: ${tax_sum}
+                                           </td>
+                                         </tr>
+                                           <!-- Se cambio gruppo ed è l'ultimo -->
+                                           <#elseif item?is_last && sortedItems[item_index-1].custcoldescrizione_tax_code_line !=item.custcoldescrizione_tax_code_line>
+                                             <#local sum=item.amount>
+                                             <#local q_sum=item.quantity>
+                                             <#local amount_sum=q_sum*item.rate>
+                                             <#local tax_sum=item.tax1amt>
+                                                   <tr style="background-color: #e3e3e3; line-height: 100%;  font-size: 9px;">
+                                                     <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
+                                                        ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
+                                                     </td>
+                                                     <td align="right" colspan="8">
+                                                       <#setting number_format="##0.00 €">
+                                                       IMPORTO: ${sum}<br />IVA: ${tax_sum}
+                                                     </td>
+                                                   </tr>
+                            </#if>
+             </#if>
+            </#list>
+            </table>
+</#macro>
+<table class="total" style="width: 100%; margin-top: 10px;">
+  <tr>
+        <td colspan="2">
+           <@m_somma_per_tax_code record.item 'custcoldescrizione_tax_code_line';/>
+         </td>
+    <td colspan="2">
+           <table  align="right" style="page-break-inside: avoid; width: 70%; margin-top: 10px;"><tr>
+             <!-- <td colspan="4">&nbsp;</td> -->
+             <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
+             <td align="right">${record.subtotal}</td>
+             </tr>
+             
+             <tr>
+               <!-- <td colspan="4">&nbsp;</td> -->
+               <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
+               <td align="right">${record.taxtotal}</td>
+             </tr>
+             <tr>
+                  <td align="right"><b>Acconto</b></td>
+                  <td align="right">${x?string}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+             </tr>
+             <tr style="background-color: #e3e3e3; line-height: 200%;">
+               <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
+               <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
+               <td align="right">${record.total}</td>
+             </tr>
+           </table>
+         </td>
+    <!--
+        <td align="right"><b>${record.subtotal@label}</b></td>
+        <td align="right">${record.subtotal}</td>
+	</tr>
+  	<tr>
+        <td colspan="4">&nbsp;</td>
+        <td align="right"><b>Acconto</b></td>
+        <td align="right">${x?string}</td> 
+	</tr>
+	<tr>
+	<td colspan="4" style="font-size:9px;">I prezzi potrebbero subire variazioni successivamente alla
+sottoscrizione del contratto, sulla base dell’andamento prezzi
+mercato materie prime. In caso di aumenti il cliente avrà sempre
+facoltà di non accettare gli stessi e di annullare l’ordine senza
+alcun addebito. Le date di consegna potrebbero variare anche senza
+preavviso in funzione delle diminuite disponibilità ovvero ritardi
+di consegna causati dal produttore.</td>
+	<td align="right"><b>${record.taxtotal@label} (${record.taxrate}%)</b></td>
+	<td align="right">${record.taxtotal}</td>
+	</tr>
+	<tr class="totalrow">
+	<td background-color="#ffffff" colspan="4">&nbsp;</td>
+	<td align="right"><b>${record.total@label}</b></td>
+	<td align="right">${record.total}</td> -->
+	</tr>
+</table>
+        
         &nbsp;
         <table border="0" cellpadding="1" cellspacing="1" style="width:100%;">
             <tr>
@@ -300,6 +451,12 @@ di consegna causati dal produttore.</td>
                             <td><span style="font-size:11px;">Modalit&agrave; di Pagamento / Payment Method</span></td>
                             <td><span style="font-size:11px;">
                                     ${record.custbody_nexil_payment_method}
+                                </span></td>
+                        </tr>
+                       <tr>
+                            <td><span style="font-size:11px;">Terms / Termini di pagamento</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.terms}
                                 </span></td>
                         </tr>
                         <tr>
@@ -344,7 +501,7 @@ di consegna causati dal produttore.</td>
                 </td>
             </tr>
         </table>
-  <p style="font-size:8px;">
+ <!--  <p style="font-size:8px;">
     Riserva di Proprietà: è inteso che le merci rimarranno di proprietà del venditore fino a che non saranno interamente pagate. In caso di mancato o parziale
 pagamento anche di una sola scadenza la Vostra Ditta si intenderà decaduta dal beneficio del termine sulla dilazione di pagamento che Vi è stata accordata.
 Coenergia Srl a Socio Unico: Sede Operativa Strada Pavesa, 13 Bondeno di Gonzaga (MN) Italy | Sede Legale Foro Bonaparte, 55 Milano (MI) Italy
@@ -352,6 +509,6 @@ Tel. +39 0376 598512 | Fax. +39 0376 19. 999.91 |
 www.coenergia.com
 | info@coenergia.com | P.Iva 02199360203 | R.E.A. : MI - 2640157
 Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulatori: IT17030P00004387 || Eco-Contributo CONAI, RAEE e RiPA assolto ove dovuto.      
-  </p>
+  </p> -->
 </body>
 </pdf>

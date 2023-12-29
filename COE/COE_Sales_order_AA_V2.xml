@@ -194,7 +194,7 @@
 		td p { align:left }
 </style>
 </head>
-<body header="nlheader" header-height="18%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.9in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="12%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.9in 0.5in 0.5in" size="Letter">
   <!-- <p>
     Lingua cliente: ${record.entity.language}
   </p> -->
@@ -237,6 +237,9 @@
 	</tr></table>
 <#if record.item?has_content>
 <#assign x = 0>
+<#assign y = 0>
+<#assign accIva = 0>
+<#assign depIva = 0>
 <table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item@list as item><#if item_index==0>
 <thead>
 	<tr>
@@ -267,12 +270,14 @@
   <td align="right" colspan="6">${item.rate}</td>
   <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
   <td align="right" colspan="6">${item.amount}</td>
-  <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
+  
+  <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} (${item.taxrate1}) </#if></td>
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td> -->
 	</tr>
-  <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
+  <#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
+  <#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
 	</#list><!-- end items --></table>
-
+accIVA = ${accIva}
 <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if>
 <#macro m_somma_per_tax_code items groupField>
     <#local sum=0>
@@ -380,10 +385,18 @@
                <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
                <td align="right">${record.taxtotal}</td>
              </tr>
-             <tr>
-                  <td align="right"><b>Acconto</b></td>
-                  <td align="right">${x?string}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
-             </tr>
+               <#if x != 0>
+                 <tr>
+                        <td align="right"><b>Acconto: <br />IVA Acconto:</b></td>
+                        <td align="right">${x?string}<br />${x*accIva/100}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+                 </tr>
+               </#if>
+               <#if y != 0>
+                   <tr>
+               		<td align="right"><b>Deposito:<br />Deposito IVA:</b></td>
+                  	<td align="right">${y?string}<br />${y*depIVA/100} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+             	   </tr>
+               </#if>
              <tr style="background-color: #e3e3e3; line-height: 200%;">
                <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
                <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
@@ -402,13 +415,13 @@
                 <td style="width: 398px;">
                     <table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
                         <tr>
-                            <td><span style="font-size:11px;">${l_paym}</span></td>
+                            <td><span style="font-size:11px;">Modalit&agrave; di Pagamento / Payment Method</span></td>
                             <td><span style="font-size:11px;">
                                     ${record.custbody_nexil_payment_method}
                                 </span></td>
                         </tr>
                       <tr>
-                            <td><span style="font-size:11px;">${record.terms@label}</span></td>
+                            <td><span style="font-size:11px;">Terms / Termini di pagamento</span></td>
                             <td><span style="font-size:11px;">
                                     ${record.terms}
                                 </span></td>
@@ -420,13 +433,13 @@
                                 </span></td>
                         </tr>
                         <tr>
-                            <td><span style="font-size:11px;">${l_acch}</span></td>
+                            <td><span style="font-size:11px;">Intestatario / Account Holder</span></td>
                             <td><span style="font-size:11px;">
                                     ${record.subsidiary}
                                 </span></td>
                         </tr>
                         <tr>
-                            <td><span style="font-size:11px;">${l_bank}</span></td>
+                            <td><span style="font-size:11px;">Banca / Bank</span></td>
                             <td><span style="font-size:11px;">
                                     ${record.custbody_nexil_ep_sale_companybank}
                                 </span></td>
@@ -440,7 +453,7 @@
                                 </span></td>
                         </tr>
                         <tr>
-                            <td><span style="font-size:11px;">${l_branch}</span></td>
+                            <td><span style="font-size:11px;">Filiale / Branch</span></td>
                             <td><span style="font-size:11px;">
                                     ${record.custbodyxxns_filiale}
                                 </span></td>
