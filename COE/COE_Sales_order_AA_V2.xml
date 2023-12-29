@@ -249,7 +249,7 @@
     <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
 	<th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
     <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
-    <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
+    <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th> -->
 	</tr>
 </thead>
 </#if>
@@ -268,7 +268,7 @@
   <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
   <td align="right" colspan="6">${item.amount}</td>
   <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
-  <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
+  <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td> -->
 	</tr>
   <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
 	</#list><!-- end items --></table>
@@ -297,7 +297,8 @@
                          ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
                        <td align="right" colspan="8">
-                         ${sum} di cui ${tax_sum} di IVA
+                         <#setting number_format="##0.00 €">
+                         IMPORTO: ${sum}<br />IVA: ${tax_sum}
                        </td>
                      </tr>
                      <!-- Se cambio gruppo e non è l'ultimo -->
@@ -312,7 +313,8 @@
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
                                <td align="right" colspan="8">
-                                 ${sum} di cui ${tax_sum} di IVA
+                                 <#setting number_format="##0.00 €">
+                                 IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                </td>
                              </tr>
                              <#local sum=0>
@@ -336,7 +338,8 @@
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
                                            <td align="right" colspan="8">
-                                             ${sum} di cui ${tax_sum} di IVA
+                                             <#setting number_format="##0.00 €">
+                                             IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                            </td>
                                          </tr>
                                            <!-- Se cambio gruppo ed è l'ultimo -->
@@ -350,7 +353,8 @@
                                                         ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
                                                      <td align="right" colspan="8">
-                                                       ${sum} di cui ${tax_sum} di IVA
+                                                       <#setting number_format="##0.00 €">
+                                                       IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                                      </td>
                                                    </tr>
                             </#if>
