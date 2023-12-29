@@ -269,15 +269,14 @@
   <!-- <td colspan="9">${item.description}</td> -->
   <td align="right" colspan="6">${item.rate}</td>
   <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
-  <td align="right" colspan="6">${item.amount}</td>
+  <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
   
-  <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} (${item.taxrate1}) </#if></td>
+  <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td> -->
 	</tr>
   <#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
   <#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
 	</#list><!-- end items --></table>
-accIVA = ${accIva}
 <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if>
 <#macro m_somma_per_tax_code items groupField>
     <#local sum=0>
