@@ -194,7 +194,7 @@
 		td p { align:left }
 </style>
 </head>
-<body header="nlheader" header-height="12%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.9in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="18%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.9in 0.5in 0.5in" size="Letter">
   <!-- <p>
     Lingua cliente: ${record.entity.language}
   </p> -->
@@ -252,7 +252,8 @@
     <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
 	<th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
     <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
-    <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th> -->
+    <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
+      <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
 	</tr>
 </thead>
 </#if>
@@ -272,11 +273,16 @@
   <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
   
   <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
-  <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td> -->
+  <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
+    <td align="right" colspan="6">${item.tax1amt}</td> -->
 	</tr>
   <#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
   <#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
 	</#list><!-- end items --></table>
+   <!-- <p>
+      x = ${x}
+      accIva = ${accIva}
+    </p> -->
 <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if>
 <#macro m_somma_per_tax_code items groupField>
     <#local sum=0>
@@ -326,12 +332,13 @@
                              <#local amount_sum=0>
                              <#local tax_sum=0>
                                <!-- Se non cambio gruppo e non è l'ultimo -->
-                               <#elseif !item?is_last && sortedItems[item_index+1].custcoldescrizione_tax_code_line==item.custcoldescrizione_tax_code_line>
+                    <#elseif !item?is_last && sortedItems[item_index+1].custcoldescrizione_tax_code_line==item.custcoldescrizione_tax_code_line>
                                  <#local sum +=item.amount>
-                                   <#if q_sum??><#local q_sum +=item.quantity></#if>
-                                     <#local amount_sum=q_sum*item.rate>
+                                 <#local tax_sum+=item.tax1amt>
+                                 <#if q_sum??><#local q_sum +=item.quantity></#if>
+                                 <#local amount_sum=q_sum*item.rate>
                                        <!--Se non cambio gruppo ed è l'ultimo -->
-                                       <#elseif item?is_last && sortedItems[item_index-1].custcoldescrizione_tax_code_line==item.custcoldescrizione_tax_code_line>
+                    <#elseif item?is_last && sortedItems[item_index-1].custcoldescrizione_tax_code_line==item.custcoldescrizione_tax_code_line>
                                          <#local sum +=item.amount>
                                          <#local q_sum +=item.quantity>
                                          <#local amount_sum=q_sum*item.rate>
@@ -347,7 +354,7 @@
                                            </td>
                                          </tr>
                                            <!-- Se cambio gruppo ed è l'ultimo -->
-                                           <#elseif item?is_last && sortedItems[item_index-1].custcoldescrizione_tax_code_line !=item.custcoldescrizione_tax_code_line>
+                   <#elseif item?is_last && sortedItems[item_index-1].custcoldescrizione_tax_code_line !=item.custcoldescrizione_tax_code_line>
                                              <#local sum=item.amount>
                                              <#local q_sum=item.quantity>
                                              <#local amount_sum=q_sum*item.rate>
@@ -378,7 +385,6 @@
              <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
              <td align="right">${record.subtotal}</td>
              </tr>
-             
              <tr>
                <!-- <td colspan="4">&nbsp;</td> -->
                <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
