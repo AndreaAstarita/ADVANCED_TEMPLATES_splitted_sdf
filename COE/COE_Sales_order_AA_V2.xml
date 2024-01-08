@@ -52,8 +52,10 @@
                     <#assign l_price = "Unit Price">
                       <#assign l_taxtot = "Tax Total">
 	</#if>
-     <!-- Condizione sul cliente italiano o straniero -->
-     <#if record.entity.language == 'Italian'>
+     <!-- Condizione sul cliente italiano o straniero: 
+     ATTENZIONE: questa è la lingua del cliente, non la lingua del sistema NetSuite.
+     Questa condizione è diversa da:  .locale == "it_IT" che invece si riferisce alla lingua del sistema. -->
+     <#if record.entity.language == 'Italiano'> <!-- Se il cliente ha come lingua di sistema l'italiano, allora questa condizione deve essere fatta su "Italiano" e non su "Italian" come faremmo sul nostro sistema settato invece in inglese. -->
      	<#assign l_piva = "IVA">
         <#assign l_piva_testata = "PARTITA IVA">
         <#assign l_piva_LINEA = "IVA">
