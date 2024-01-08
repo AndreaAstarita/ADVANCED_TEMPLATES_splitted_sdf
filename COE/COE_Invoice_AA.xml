@@ -526,7 +526,7 @@ di consegna causati dal produttore.</td>
                         <tr>
                             <td><span style="font-size:11px;">IBAN</span></td>
                             <td><span style="font-size:11px;">
-                                    ${record.custbodyxxns_iban}
+                                    ${record.custbodycustbodyxxns_iban}
                                 </span></td>
                         </tr>
                         <tr>
