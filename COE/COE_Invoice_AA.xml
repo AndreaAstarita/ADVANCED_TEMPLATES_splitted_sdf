@@ -52,61 +52,6 @@
                     <#assign l_price = "Unit Price">
                       <#assign l_taxtot = "Tax Total">
 	</#if>
-   <!-- Condizione sul cliente italiano o straniero: 
-     ATTENZIONE: questa è la lingua del cliente, non la lingua del sistema NetSuite.
-     Questa condizione è diversa da:  .locale == "it_IT" che invece si riferisce alla lingua del sistema. -->
-     <#if record.entity.language == 'Italiano'> <!-- Se il cliente ha come lingua di sistema l'italiano, allora questa condizione deve essere fatta su "Italiano" e non su "Italian" come faremmo sul nostro sistema settato invece in inglese. -->
-     	<#assign l_piva = "IVA">
-        <#assign l_piva_testata = "PARTITA IVA">
-        <#assign l_piva_LINEA = "IVA">
-        <#assign l_fis = "C.F.">
-        <#assign l_scap = "Capitale sociale">
-        <#assign l_paym = "Metodo di Pagamento">
-        <#assign l_acch = "Intestario conto">
-        <#assign l_bank = "Banca">
-        <#assign l_ordernote = "Note Ordine">
-        <#assign l_scadenza = "Scadenza">
-        <#assign l_corriere = "Corriere">
-        <#assign l_metodospediz = "Metodo di spedizione">
-        <#assign l_branch = "Filiale">
-        <#assign l_c_vatnum = "N.TVA">
-        <#assign l_vat0 = "Per le esportazioni verso Paesi non appartenenti all'Unione Europea: « esenzione IVA, articolo 262 I del Codice Generale delle Imposte » Per gli scambi intracomunitari tra soggetti passivi: per le cessioni di beni: « esenzione IVA, articolo 262 ter I del Codice Generale delle Imposte », per le prestazioni di servizi immateriali: « esenzione IVA, articolo 259 B del Codice Generale delle Imposte» ">
-        <#assign l_rate = "Aliquota">
-          <!-- Campi aggiuntivi -->
-          <#assign l_qty = "Quantità">
-            <#assign l_amount = "Importo">
-              <#assign l_tot = "Totale">
-                <#assign l_subtot = "Totale Parziale">
-                <#assign l_unit =  "Unità">
-                  <#assign l_item = "Articoli">
-                    <#assign l_price = "Prezzo Unitario">
-                      <#assign l_taxtot = "Totale Tasse">
-<#else>
-          <!-- Campi aggiuntivi -->
-          <#assign l_qty = "Qty">
-            <#assign l_amount = "Amount">
-              <#assign l_tot = "Total">
-                <#assign l_subtot = "Subtotal">
-                <#assign l_unit =  "Units">
-                  <#assign l_item = "Item">
-                    <#assign l_price = "Unit Price">
-                      <#assign l_taxtot = "Tax Total">
-                        <#assign l_piva = "VAT NUMBER">
-        <#assign l_piva_testata = "VAT">
-        <#assign l_piva_LINEA = "VAT NUMBER">
-        <#assign l_fis =  "Fiscal Code">
-        <#assign l_scap = "Share Capital">
-        <#assign l_paym = "Payment Method">
-        <#assign l_acch = "Account Holder">
-        <#assign l_scadenza = "Due Date">
-        <#assign l_corriere = "Courier">
-        <#assign l_metodospediz = "Shipping Method">
-        <#assign l_ordernote = "Order Note">
-        <#assign l_bank = "Bank">
-        <#assign l_branch = "Branch">
-        <#assign l_vat0 = "For exports to non-EU countries: « VAT exemption, Article 262 I of the General Tax Code » For intra-EU trade between taxable persons: for supplies of goods: « VAT exemption, Article 262b I of the General Tax Code » , for supplies of intangible services: « VAT exemption, Article 259 B of the General Tax Code »">
-        <#assign l_rate = "Tax rate">
-    </#if>
 	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
 	<#if .locale == "zh_CN">
 		<link name="NotoSansCJKsc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKsc_Regular}" src-bold="${nsfont.NotoSansCJKsc_Bold}" bytes="2" />
@@ -302,6 +247,9 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                 <th>
                     ${record.custbodynote_stampa@label}
                 </th>
+              	<th>
+                    Rif. Order Note
+                </th>
                 <th>
                     ${record.custbody_10184_customer_entity_bank@label}
                 </th>
@@ -310,6 +258,23 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
               	<td>${record.custbodystampa}</td>
                 <td style="padding-top: 2px;">
                     ${record.custbodynote_stampa}
+                </td>
+              	<td style="padding-top: 2px;">
+                  <!-- RIMUOVO TUTTI I TAG HTML DA UNA STRINGA: il terzo argomento 'r' indica che si tratta di una espressione regolare. -->
+                  <#assign testoSenzaTagHTML = record.createdfrom.memo?trim?replace("(<[^>]+>)", "", "r")>
+						<!-- ${testoSenzaTagHTML} -->
+                    <!-- PER SUDDIVIDERE UN CAMPO IN BASE AL NUMERO DI CARATTERI: al posto della SUBSTRING.
+ 						Splitto per un carattere vuoto che equivale a dividere i singoli caratteri della stringa. Poi raggruppo i caratteri che mi servono 
+					-->
+                    <#assign extId = record.createdfrom.externalid?split("")>
+                     <#assign i = 0>
+                     <#assign subExternalId =''>
+                       <!-- Creo la substring -->
+                     <#list extId as carattere>
+                       <#if i gt 4><#assign subExternalId = subExternalId + carattere></#if>
+                       <#assign i +=1>
+                     </#list>
+                    <#if testoSenzaTagHTML?trim?split("/")[0]=='OC1'>${subExternalId}</#if>
                 </td>
                 <td style="padding-top: 2px;">
                     ${record.custbody_10184_customer_entity_bank}
@@ -526,7 +491,7 @@ di consegna causati dal produttore.</td>
                         <tr>
                             <td><span style="font-size:11px;">IBAN</span></td>
                             <td><span style="font-size:11px;">
-                                    ${record.custbodycustbodyxxns_iban}
+                                    ${record.custbodyxxns_iban}
                                 </span></td>
                         </tr>
                         <tr>

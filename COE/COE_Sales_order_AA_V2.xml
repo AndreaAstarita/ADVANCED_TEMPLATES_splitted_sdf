@@ -52,10 +52,8 @@
                     <#assign l_price = "Unit Price">
                       <#assign l_taxtot = "Tax Total">
 	</#if>
-     <!-- Condizione sul cliente italiano o straniero: 
-     ATTENZIONE: questa è la lingua del cliente, non la lingua del sistema NetSuite.
-     Questa condizione è diversa da:  .locale == "it_IT" che invece si riferisce alla lingua del sistema. -->
-     <#if record.entity.language == 'Italiano'> <!-- Se il cliente ha come lingua di sistema l'italiano, allora questa condizione deve essere fatta su "Italiano" e non su "Italian" come faremmo sul nostro sistema settato invece in inglese. -->
+     <!-- Condizione sul cliente italiano o straniero -->
+     <#if record.entity.language == 'Italiano'>
      	<#assign l_piva = "IVA">
         <#assign l_piva_testata = "PARTITA IVA">
         <#assign l_piva_LINEA = "IVA">
@@ -222,7 +220,6 @@
     <td colspan="6" style="padding: 0; font-size: 9pt;">${record.shipaddress}</td>
 	<!-- <td align="right" colspan="5" style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;">${record.total}</td> -->
 	</tr></table>
-
 <table style="width: 100%; margin-top: 10px;"><tr>
       <!-- <th>${record.terms@label}</th> -->
       <!-- <th>${l_scadenza}</th> -->
@@ -256,6 +253,7 @@
     <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
     <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
       <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
+     <th align="right" colspan="5" style="padding: 10px 6px;">${item.expectedshipdate@label}</th> 
 	</tr>
 </thead>
 </#if>
@@ -275,6 +273,7 @@
   <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
   
   <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
+  <td align="right" colspan="5">${item.expectedshipdate}</td>  
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
     <td align="right" colspan="6">${item.tax1amt}</td> -->
 	</tr>
