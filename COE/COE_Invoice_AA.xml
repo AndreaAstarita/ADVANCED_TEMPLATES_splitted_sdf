@@ -289,16 +289,18 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 	<tr>
 	<th align="center" colspan="3">${item.quantity@label}</th>
 	<th colspan="12">${item.item@label}</th>
-	<th colspan="3">${item.options@label}</th>
+	<!-- <th colspan="3">${item.options@label}</th> -->
+    <th colspan="3">${item.units@label}</th>
 	<th align="right" colspan="4">${item.rate@label}</th>
 	<th align="right" colspan="4">${item.amount@label}</th>
     <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
 	</tr>
 </thead>
 </#if><tr>
-	<td align="center" colspan="3" line-height="150%">${item.quantity}</td>
+	<td align="center" colspan="3" line-height="150%">${item.quantity?string.number}</td>
 	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
-	<td colspan="3">${item.options}</td>
+	<!-- <td colspan="3">${item.options}</td> -->
+  	<td colspan="3">${item.units}</td>
 	<td align="right" colspan="4">${item.rate}</td>
 	<td align="right" colspan="4">${item.amount}</td>
     <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
@@ -307,6 +309,31 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 	</#list><!-- end items --></table>
 
 <hr /></#if>
+      &nbsp;
+        <table border="0" cellpadding="1" cellspacing="1" style="width:100%;">
+            <tr>
+                <td style="width: 398px;">
+                    <table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
+                      <#if record.custpage_delivery_terms?? && record.custpage_delivery_terms?has_content>
+                      	<tr>
+                            <td><span style="font-size:11px;">Delivery Terms:</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.custpage_delivery_terms}
+                                </span></td>
+                        </tr>
+                        </#if>
+                      <#if record.custbody5?? &&  record.custbody5?has_content>
+                      	<tr>
+                            <td><span style="font-size:11px;">Rif:</span></td>
+                            <td><span style="font-size:11px;">
+                                    ${record.custbody5}
+                                </span></td>
+                        </tr>
+                        </#if>
+                    </table>
+                </td>
+            </tr>
+        </table>
 <#macro m_somma_per_tax_code items groupField>
     <#local sum=0>
     <#local amount_sum=0>
