@@ -59,6 +59,7 @@
         <#assign l_piva_testata = "PARTITA IVA">
         <#assign l_piva_LINEA = "IVA">
         <#assign l_fis = "C.F.">
+          <#assign l_prezzo = "Prezzo">
         <#assign l_scap = "Capitale sociale">
         <#assign l_paym = "Metodo di Pagamento">
         <#assign l_acch = "Intestario conto">
@@ -82,6 +83,7 @@
                       <#assign l_taxtot = "Totale Tasse">
 <#else>
           <!-- Campi aggiuntivi -->
+  <#assign l_prezzo = "Rate">
   		<#assign l_title = "Estimate">
           <#assign l_qty = "Qty">
             <#assign l_amount = "Amount">
@@ -125,7 +127,7 @@
    <tr>
 		<td rowspan="3"><#if subsidiary.logo?length != 0>${subsidiary.logo}</#if> <span style="font-size:10px;"><br />${subsidiary.mainaddress_text}<br/>${l_piva_testata}:&nbsp;${subsidiary.federalidnumber}    <br/>${l_fis}:&nbsp;${subsidiary.custrecord_emea_company_reg_num}<br/>Sales Rep: ${record.salesrep}<br/></span>
     	</td>
-		<td align="right"><span class="title">${l_title} <!--${record@title}--></span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate} validità 3 giorni*<br/>
+     <td align="right"><span class="title"> <#if record.custbody4 == '100% Preordine'>Pre-ordine<#else>${l_title}</#if> <!--${record@title}--></span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate} validità 3 giorni*<br/>
      		<span style="font-size:6px;">*da restituire timbrata e firmata + versamento eventuale acconto da mettere sotto validità 3 giorni</span>
      	</td>
   </tr>
@@ -143,6 +145,15 @@
              <td colspan="4" style="font-size: 8pt; padding: 6px 0 2px; color: #333333;"><span style="font-size:7px;">Secondo le condizioni generali di vendita e fornitura a tergo (versione 01-2011 e successive modifiche) le classi di potenza dei moduli fotovoltaici potrebbero subire variazioni in funzione della disponibilità del produttore contemplando un margine di tolleranza di +/- 10 W<br /><b>Coenergia S.r.l. a Socio Unico: Sede Operativa Strada Pavesa, 13 Bondeno di Gonzaga (MN) Italy | Sede Legale Foro Bonaparte, 55 Milano (MI) Italy Tel. +39 0376 598512 | Fax. +39 0376 19. 999.91 | www.coenergia.com | info@coenergia.com P.Iva 02199360203 | R.E.A. : MI-2640157 Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulatori: IT17030P00004387 Eco-Contributo CONAI, RAEE e RiPA assolto ove dovuto</b></span></td>
               <td colspan="2" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;"><b style="font-size:9px;">Per Accettazione:</b><br /><span style="font-size:7px;">La presente conferma d’ordine dovrà essere Timbrata e firmata in tutte le pagine che la Compongono, comprese le condizioni di vendita Allegate, e trasmessa a Coenergia entro 3 giorni lavorativi data emissione. In caso Contrario la conferma d’ordine sarà ritenuta Nulla Compilare e firmare la “Richiesta di applicazione dell’Iva ad aliquota ridotta” quando dovuto.</span></td>
             </tr>
+          <#if record.custbody4 == '100% Preordine'>
+             <tr>
+         <td colspan="6" style="font-size: 6pt; padding: 6px 0 2px; color: #333333;"> le parti convengono e stipulano quanto segue: l'accettazione da parte dell'acquirente della proposta contenuta nel pre-order di Coenergia s.r.l., dovrà ritenersi definitiva ed irrevocabile e verrà ritenuta, ad ogni effetto di legge, alla stregua di accettazione della proposta contrattuale. Con la comunicazione della suddetta accettazione, il pre-order diverrà definitivo e il contratto si riterrà perfezionato ad ogni effetto, ai sensi dell'art. 1326  e ss. c.c.
+Le parti convengono, altresì, che una volta pervenuta a Coenergia l'accettazione da parte dell'acquirente del pre-order, quest'ultimo non potrà piu' essere modificato successivamente dall'acquirente che lo abbia accettato.
+In particolare, l'indicazione della tipologia di merce ordinata, la quantità di merce, il numero di prodotti acquistati, il prezzo pattuito, l'eventuale data di consegna ed il luogo di consegna della merce, inseriti nel pre-order, dovranno ritenersi definitivi ed immodificabili, da parte dell'acquirente che abbia inviato l'accettazione del medesimo pre-ordier e verranno pedissequamente recepiti nell'order finale
+           ha il menu contestuale </td>
+          </tr>
+         </#if>
+         
     	</table>
         <table class="footer" style="width: 100%;"><tr>
             <td><barcode codetype="code128" showtext="true" value="${record.tranid}"/></td>
@@ -247,7 +258,7 @@
         }
 </style>
 </head>
-<body header="nlheader" header-height="20%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="20%" footer="nlfooter" footer-height="130pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
  
     <#setting number_format="##0.00 €">
     <table style="width: 100%; padding-top: 40;"><tr>
@@ -294,16 +305,16 @@
 <thead>
 	<tr>
     <!-- <th align="center" colspan="5" style="padding: 10px 6px;"></th> -->
-	<th align="center" colspan="5" style="padding: 10px 6px;">${item.quantity@label}</th>
+    <th colspan="20" style="padding: 10px 6px;">${item.item@label}</th>
     <th align="center" colspan="4" style="padding: 10px 6px;">${item.units@label}</th>
-	<th colspan="20" style="padding: 10px 6px;">${item.item@label}</th>
+    <th align="center" colspan="5" style="padding: 10px 6px;">${item.quantity@label}</th>
     <!-- <th colspan="9" style="padding: 10px 6px;">${item.description@label}</th> -->
-	<th align="right" colspan="6" style="padding: 10px 6px;">${item.rate@label}</th>
+	<th align="right" colspan="6" style="padding: 10px 6px;">${l_prezzo}</th>
     <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
 	<th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
-    <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
+      <th align="right" colspan="3" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>IVA<#else>${item.taxcode@label}</#if></th>
     <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th> -->
-    <th align="right" colspan="5" style="padding: 10px 6px;">${item.expectedshipdate@label}</th>
+    <th align="right" colspan="7" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>Data evasione indicativa<#else>${item.expectedshipdate@label}</#if></th>
 	</tr>
 </thead>
 </#if>
@@ -314,17 +325,18 @@
 	<img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
 </#if>
   </td> -->
-  <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
-  <td align="center" colspan="4" line-height="150%">${item.units}</td>
+    
   <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
+  <td align="center" colspan="4" line-height="150%">${item.units}</td>
+  <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
   <!-- <td colspan="9">${item.description}</td> -->
   <td align="right" colspan="6">${item.rate}</td>
   <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
   <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
   
-  <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
+  <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td> -->
-  <td align="right" colspan="5">${item.expectedshipdate}</td>
+  <td align="right" colspan="7">${item.expectedshipdate}</td>
   
 	</tr>
   <#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
@@ -509,10 +521,10 @@
                         </tr>
                         <tr>
                             <td><span style="font-size:11px;">
-                                    ${record.custbody4@label}
+                                    #PO
                                 </span></td>
                             <td><span style="font-size:11px;">
-                                    ${record.custbody4}
+                                    ${record.otherrefnum}
                                 </span></td>
                         </tr>
                         <tr>
