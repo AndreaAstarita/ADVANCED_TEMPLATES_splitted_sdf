@@ -55,6 +55,7 @@
      <!-- Condizione sul cliente italiano o straniero -->
      <#if record.entity.language == 'Italiano'>
      	<#assign l_piva = "IVA">
+          <#assign l_item = "Articolo">
         <#assign l_piva_testata = "PARTITA IVA">
         <#assign l_piva_LINEA = "IVA">
         <#assign l_fis = "C.F.">
@@ -82,6 +83,7 @@
 <#else>
           <!-- Campi aggiuntivi -->
           <#assign l_qty = "Qty">
+            <#assign l_item = "Item">
             <#assign l_amount = "Amount">
               <#assign l_tot = "Total">
                 <#assign l_subtot = "Subtotal">
@@ -121,11 +123,24 @@
  <macro id="nlheader">
  <table class="header" style="width: 100%;  margin-bottom: 10px;">
    <tr>
-		<td rowspan="3"><#if subsidiary.logo?length != 0>${subsidiary.logo}</#if> <span style="font-size:10px;"><br />${subsidiary.mainaddress_text}<br/>${l_piva_testata}:&nbsp;${subsidiary.federalidnumber}    <br/>${l_fis}:&nbsp;${subsidiary.custrecord_emea_company_reg_num}<br/>Sales Rep:  ${record.salesteammember}<br/></span>
+		<td rowspan="3"><#if subsidiary.logo?length != 0>${subsidiary.logo}</#if> <span style="font-size:10px;"><br />${subsidiary.mainaddress_text}<br/>${l_piva_testata}:&nbsp;${subsidiary.federalidnumber}    <br/>${l_fis}:&nbsp;${subsidiary.custrecord_emea_company_reg_num}<br/>Sales Rep:
+          <#if record.salesteam?has_content>
+           salesteam esiste
+            <#list record.salesteam@list as salesteam>
+              -	${salesteam.employee} -
+            </#list>
+            <#else>
+          salesteam non esiste
+          </#if>
+          </span>
     	</td>
-		<td align="right"><span class="title">${record@title}</span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate} validità 3 giorni*<br/>
+          <#if !record.custbodyxxns_fattura_proforma>
+            <td align="right"><span class="title">${record@title}</span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate} validità 3 giorni*<br/>
      		<span style="font-size:6px;">*da restituire timbrata e firmata + versamento eventuale acconto da mettere sotto validità 3 giorni</span>
      	</td>
+<#else>
+		<td align="right"><span class="title"><br/><br/>                Fattura Proforma</span><br/><br/></td>
+        </#if>    
   </tr>
    <!--
 	<tr>
@@ -230,9 +245,9 @@
 	<tr>
 	  <!-- <td style="padding-top: 2px;">${record.terms}</td> -->
      <!-- <td style="padding-top: 2px;">${record.custbodyxxns_scadenza}</td> -->
-      <td style="padding-top: 2px;">${record.shipmethod}</td>
-      <td style="padding-top: 2px;">${record.shipmethod}</td>
-      <td style="padding-top: 2px; font-size:4px;">${record.custbodystampa}</td>
+      <td style="padding-top: 2px;">${record.custbodyxxns_schipping_carrier}</td>
+      <td style="padding-top: 2px;">${record.custbodycustbody1}</td>
+      <td style="padding-top: 2px; font-size:10px;">${record.custbodystampa}</td>
 	</tr></table>
 <#if record.item?has_content>
 <#assign x = 0>
@@ -243,18 +258,21 @@
 <thead>
 	<tr>
     <!-- <th align="center" colspan="5" style="padding: 10px 6px;"></th> -->
-      <th colspan="20" style="padding: 10px 6px;">${item.item@label}</th>
+      <th colspan="20" style="padding: 10px 6px;">${l_item}</th>
       
     <th align="center" colspan="4" style="padding: 10px 6px;">${item.units@label}</th>
 	<th align="center" colspan="5" style="padding: 10px 6px;">${item.quantity@label}</th>
 	
     <!-- <th colspan="9" style="padding: 10px 6px;">${item.description@label}</th> -->
-	<th align="right" colspan="6" style="padding: 10px 6px;">${l_price}</th>
-    <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
-	<th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
-    <th align="right" colspan="3" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>IVA<#else>${item.taxcode@label}</#if></th>
-    <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
-      <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
+      <#if record.custbodystamp_senza_prezzi == false>
+              <th align="right" colspan="6" style="padding: 10px 6px;">${l_price}</th>
+          <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
+          <th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
+          <th align="right" colspan="3" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>IVA<#else>${item.taxcode@label}</#if></th>
+          <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
+            <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
+        </#if>
+	
      <th align="right" colspan="7" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>Data evasione indicativa<#else>${item.expectedshipdate@label}</#if></th> 
 	</tr>
 </thead>
@@ -271,11 +289,13 @@
   <td align="center" colspan="4" line-height="150%">${item.units}</td>
   <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
   <!-- <td colspan="9">${item.description}</td> -->
-  <td align="right" colspan="6">${item.rate}</td>
-  <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
-  <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
-  
-  <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
+    <#if record.custbodystamp_senza_prezzi == false>
+          <td align="right" colspan="6">${item.rate}</td>
+          <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
+          <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
+
+          <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
+     </#if>
   <td align="right" colspan="7">${item.expectedshipdate}</td>  
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
     <td align="right" colspan="6">${item.tax1amt}</td> -->
@@ -377,7 +397,7 @@
             </#list>
             </table>
 </#macro>
-
+ <#if record.custbodystamp_senza_prezzi == false>
      <table style="width: 100%;">
        <tr>
          <td colspan="2">
@@ -414,8 +434,8 @@
            </table>
          </td>
        </tr>
-</table>           
-
+</table>
+   </#if>
 <#if record.taxtotal==0>
 <span style="font-size:10px;">${l_vat0}&nbsp;</span>
 </#if>
