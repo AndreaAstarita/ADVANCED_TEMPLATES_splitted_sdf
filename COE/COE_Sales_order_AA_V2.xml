@@ -140,7 +140,7 @@
      	</td>
 <#else>
 		<td align="right"><span class="title"><br/><br/>                Fattura Proforma</span><br/><br/></td>
-        </#if>    
+        </#if>
   </tr>
    <!--
 	<tr>
@@ -277,6 +277,10 @@
 	</tr>
 </thead>
 </#if>
+  <!-- <tr><td>${item.item}</td></tr> -->
+  <#if record.custbodyfatt_stampa_solo_acconto == false ||
+         (record.custbodyfatt_stampa_solo_acconto == true &&
+         		(item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'))>
   <tr>
   <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
   <!-- <td align="center" colspan="5">
@@ -292,16 +296,17 @@
     <#if record.custbodystamp_senza_prezzi == false>
           <td align="right" colspan="6">${item.rate}</td>
           <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
-          <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
+          <td align="right" colspan="6"><#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
 
           <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
      </#if>
-  <td align="right" colspan="7">${item.expectedshipdate}</td>  
+  <td align="right" colspan="7">${item.expectedshipdate}</td>
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
     <td align="right" colspan="6">${item.tax1amt}</td> -->
 	</tr>
-  <#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
-  <#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
+    </#if>
+  <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
+  <#if item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
 	</#list><!-- end items --></table>
    <!-- <p>
       x = ${x}
@@ -401,36 +406,44 @@
      <table style="width: 100%;">
        <tr>
          <td colspan="2">
-           <@m_somma_per_tax_code record.item 'custcoldescrizione_tax_code_line';/>
+           <#if record.custbodyfatt_stampa_solo_acconto == false>
+             <@m_somma_per_tax_code record.item 'custcoldescrizione_tax_code_line';/>
+           </#if>
          </td>
        	 <td colspan="2">
-           <table  align="right" style="page-break-inside: avoid; width: 70%; margin-top: 10px;"><tr>
-             <!-- <td colspan="4">&nbsp;</td> -->
-             <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
-             <td align="right">${record.subtotal}</td>
-             </tr>
-             <tr>
-               <!-- <td colspan="4">&nbsp;</td> -->
-               <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
-               <td align="right">${record.taxtotal}</td>
-             </tr>
+           <table  align="right" style="page-break-inside: avoid; width: 70%; margin-top: 10px;">
+             <#if record.custbodyfatt_stampa_solo_acconto == false>
+                     <tr>
+                   <!-- <td colspan="4">&nbsp;</td> -->
+                   <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
+                   <td align="right">${record.subtotal}</td>
+                   </tr>
+                   <tr>
+                     <!-- <td colspan="4">&nbsp;</td> -->
+                     <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
+                     <td align="right">${record.taxtotal}</td>
+                   </tr>
+             </#if>
+             
                <#if x != 0>
                  <tr>
                         <td align="right"><b>Acconto: <br />IVA Acconto:</b></td>
-                        <td align="right">${x?string}<br />${x*accIva/100}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+                        <td align="right">${x?string}<br />${x*accIva}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
                  </tr>
                </#if>
                <#if y != 0>
                    <tr>
                		<td align="right"><b>Deposito:<br />Deposito IVA:</b></td>
-                  	<td align="right">${y?string}<br />${y*depIVA/100} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+                  	<td align="right">${y?string}<br />${y*depIVA} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
              	   </tr>
                </#if>
-             <tr style="background-color: #e3e3e3; line-height: 200%;">
-               <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
-               <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
-               <td align="right">${record.total}</td>
-             </tr>
+             <#if record.custbodyfatt_stampa_solo_acconto == false>
+                 <tr style="background-color: #e3e3e3; line-height: 200%;">
+                   <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
+                   <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
+                   <td align="right">${record.total}</td>
+                 </tr>
+             </#if>
            </table>
          </td>
        </tr>
