@@ -26,6 +26,8 @@
                   <#assign l_item = "Articoli">
                     <#assign l_price = "Prezzo Unitario">
                       <#assign l_taxtot = "Totale Tasse">
+                        <#assign l_sp = "N">
+                        
 	<#else>
         <#assign l_piva = "VAT NUMBER">
         <#assign l_piva_testata = "VAT">
@@ -51,7 +53,69 @@
                   <#assign l_item = "Item">
                     <#assign l_price = "Unit Price">
                       <#assign l_taxtot = "Tax Total">
+                        <#assign l_sp = "N">
 	</#if>
+     <!-- Condizione sul cliente italiano o straniero -->
+     <#if record.entity.language == 'Italiano'>
+       <#assign l_amountDue = "Importo">
+            <#assign l_amountPaid = "Importo Pagato">
+            <#assign l_dataSpedizione = "Data Spedizione">
+     	<#assign l_piva = "IVA">
+          <#assign l_item = "Articolo">
+        <#assign l_piva_testata = "PARTITA IVA">
+        <#assign l_piva_LINEA = "IVA">
+        <#assign l_fis = "C.F.">
+        <#assign l_scap = "Capitale sociale">
+        <#assign l_paym = "Metodo di Pagamento">
+        <#assign l_acch = "Intestario conto">
+        <#assign l_bank = "Banca">
+        <#assign l_ordernote = "Note Ordine">
+        <#assign l_scadenza = "Scadenza">
+        <#assign l_corriere = "Corriere">
+        <#assign l_metodospediz = "Metodo di spedizione">
+        <#assign l_branch = "Filiale">
+        <#assign l_c_vatnum = "N.TVA">
+        <#assign l_vat0 = "Per le esportazioni verso Paesi non appartenenti all'Unione Europea: « esenzione IVA, articolo 262 I del Codice Generale delle Imposte » Per gli scambi intracomunitari tra soggetti passivi: per le cessioni di beni: « esenzione IVA, articolo 262 ter I del Codice Generale delle Imposte », per le prestazioni di servizi immateriali: « esenzione IVA, articolo 259 B del Codice Generale delle Imposte» ">
+        <#assign l_rate = "Aliquota">
+          <!-- Campi aggiuntivi -->
+          <#assign l_qty = "Quantità">
+            <#assign l_amount = "Importo">
+              <#assign l_tot = "Totale">
+                <#assign l_subtot = "Totale Parziale">
+                <#assign l_unit =  "Unità">
+                  <#assign l_item = "Articoli">
+                    <#assign l_price = "Prezzo">
+                      <#assign l_taxtot = "Totale Tasse">
+<#else>
+          <!-- Campi aggiuntivi -->
+   			<#assign l_amountDue = "Amount Due">
+            <#assign l_amountPaid = "Amount">
+            <#assign l_dataSpedizione = "Due Date">
+          <#assign l_qty = "Qty">
+            <#assign l_item = "Item">
+            <#assign l_amount = "Amount">
+              <#assign l_tot = "Total">
+                <#assign l_subtot = "Subtotal">
+                <#assign l_unit =  "Units">
+                  <#assign l_item = "Item">
+                    <#assign l_price = "Rate">
+                      <#assign l_taxtot = "Tax Total">
+                        <#assign l_piva = "VAT NUMBER">
+        <#assign l_piva_testata = "VAT">
+        <#assign l_piva_LINEA = "VAT NUMBER">
+        <#assign l_fis =  "Fiscal Code">
+        <#assign l_scap = "Share Capital">
+        <#assign l_paym = "Payment Method">
+        <#assign l_acch = "Account Holder">
+        <#assign l_scadenza = "Due Date">
+        <#assign l_corriere = "Courier">
+        <#assign l_metodospediz = "Shipping Method">
+        <#assign l_ordernote = "Order Note">
+        <#assign l_bank = "Bank">
+        <#assign l_branch = "Branch">
+        <#assign l_vat0 = "For exports to non-EU countries: « VAT exemption, Article 262 I of the General Tax Code » For intra-EU trade between taxable persons: for supplies of goods: « VAT exemption, Article 262b I of the General Tax Code » , for supplies of intangible services: « VAT exemption, Article 259 B of the General Tax Code »">
+        <#assign l_rate = "Tax rate">
+    </#if>
 	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
 	<#if .locale == "zh_CN">
 		<link name="NotoSansCJKsc" type="font" subtype="opentype" src="${nsfont.NotoSansCJKsc_Regular}" src-bold="${nsfont.NotoSansCJKsc_Bold}" bytes="2" />
@@ -71,8 +135,8 @@
    <tr>
 		<td rowspan="3"><#if subsidiary.logo?length != 0>${subsidiary.logo}</#if> <!-- <span style="font-size:10px;"><br />${subsidiary.mainaddress_text}<br/>${l_piva_testata}:&nbsp;${subsidiary.federalidnumber}    <br/>${l_fis}:&nbsp;${subsidiary.custrecord_emea_company_reg_num}<br/>Sales Rep: ${record.salesrep}<br/></span> -->
     	</td>
-		<td align="right"><span class="title">${record@title}</span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate} validità 3 giorni*<br/>
-     		<span style="font-size:6px;">*da restituire timbrata e firmata + versamento eventuale acconto da mettere sotto validità 3 giorni</span>
+		<td align="right"><span class="title">${record@title}</span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate}<br/>
+     		<span style="font-size:6px;"></span>
      	</td>
   </tr>
    <!--
@@ -80,7 +144,7 @@
 		<td align="right"><span class="number">#${record.tranid}</span></td>
 	</tr>
 	<tr>
-		<td align="right">${record.trandate} validità 3 giorni</td>
+		<td align="right">${record.trandate}</td>
 	</tr> --></table>
         </macro>
         </macro>
@@ -290,20 +354,21 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 <#if record.item?has_content>
 
 <#assign x = 0>
-<table class="itemtable" style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item as item><#if item_index==0>
+<table class="itemtable" style="width: 100%; margin-top: 10px; font-size: 10px"><!-- start items --><#list record.item as item><#if item_index==0>
 <thead>
 	<tr>
-	<th align="center" colspan="3">${item.quantity@label}</th>
+	<th align="center" colspan="4">${item.quantity@label}</th>
 	<th colspan="12">${item.item@label}</th>
 	<!-- <th colspan="3">${item.options@label}</th> -->
     <th colspan="3">${item.units@label}</th>
 	<th align="right" colspan="6">${item.rate@label}</th>
 	<th align="right" colspan="6">${item.amount@label}</th>
     <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
+    <th align="right" colspan="4" style="padding: 10px 6px;">DDT</th>
 	</tr>
 </thead>
 </#if><tr>
-	<td align="center" colspan="3" line-height="150%"><#setting number_format="0">${item.quantity}</td>
+	<td align="center" colspan="4" line-height="150%"><#setting number_format="0">${item.quantity}</td>
 	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
 	<!-- <td colspan="3">${item.options}</td> -->
   	<td colspan="3">${item.units}</td>
@@ -318,12 +383,12 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 	<td align="right" colspan="4"><#setting number_format="##0.00 €">${item.amount}</td>
       -->
     <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
+    <td align="right" colspan="4"><#if item.taxcode!=''>${item.custcol_nexil_if_connected} <!-- (${item.taxrate1}) --></#if></td>
 	</tr>
   <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
 	</#list><!-- end items --></table>
 
 <hr /></#if>
-      &nbsp;
         <table border="0" cellpadding="1" cellspacing="1" style="width:100%;">
             <tr>
                 <td style="width: 398px;">
@@ -456,7 +521,6 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
              <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
              <td align="right">${record.subtotal}</td>
              </tr>
-             
              <tr>
                <!-- <td colspan="4">&nbsp;</td> -->
                <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
@@ -498,6 +562,27 @@ di consegna causati dal produttore.</td>
 	<td align="right"><b>${record.total@label}</b></td>
 	<td align="right">${record.total}</td> -->
 	</tr>
+   <tr>
+    <td colspan="2">
+      	<!-- INSTALLMENT-->
+        <#if record.installment?has_content>
+        <table class="itemtable" style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.installment as installment><#if installment_index==0>
+        <thead>
+            <tr>
+              <th align="center" colspan="6">${l_dataSpedizione}</th>
+              <th align="center" colspan="8">${l_amountPaid}</th>
+              <th align="center" colspan="8">${l_amountDue}</th>
+            </tr>
+        </thead>
+        </#if><tr>
+              <td align="center" colspan="6" line-height="150%"><#setting number_format="0"><#setting number_format="##0.00 €">${installment.duedate}</td>
+              <td align="center" colspan="8" line-height="150%"><#setting number_format="0"><#setting number_format="##0.00 €">${installment.amount}</td>
+              <td align="center" colspan="8" line-height="150%"><#setting number_format="0"><#setting number_format="##0.00 €">${installment.amountdue}</td>
+        </tr></#list></table>
+        </#if>
+        <!-- FINE INSTALLMENT -->
+    </td>
+  </tr>
 </table>
         
         &nbsp;
