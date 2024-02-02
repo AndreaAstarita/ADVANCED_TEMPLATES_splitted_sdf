@@ -213,8 +213,8 @@
   <!-- <p>
     Lingua cliente: ${record.entity.language}
   </p> -->
-
-  <#setting number_format="##0.00 €">
+  
+	<#setting number_format=",##0.00 €"><#setting locale="it_IT">
     <table style="width: 100%; padding-top: 40;"><tr>
 	<td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.billaddress@label}</td>
     <td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.shipaddress@label}</td>
@@ -272,8 +272,7 @@
         <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
             <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
 
-	
-     <th align="right" colspan="7" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>Data evasione indicativa<#else>${item.expectedshipdate@label}</#if></th> 
+     <th align="right" colspan="7" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>Data sped/rit indicativa<#else>${item.expectedshipdate@label}</#if></th> 
 	</tr>
 </thead>
 </#if>
@@ -298,10 +297,11 @@
     <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
     <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>
       <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if>
-        </#if></td>
+        </#if>
+    </td>
 
     <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
-     
+
   <td align="right" colspan="7">${item.expectedshipdate}</td>
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
     <td align="right" colspan="6">${item.tax1amt}</td> -->
@@ -338,7 +338,7 @@
                          ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
                        <td align="right" colspan="8">
-                         <#setting number_format="##0.00 €">
+                         <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                          IMPORTO: ${sum}<br />IVA: ${tax_sum}
                        </td>
                      </tr>
@@ -354,7 +354,7 @@
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
                                <td align="right" colspan="8">
-                                 <#setting number_format="##0.00 €">
+                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                  IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                </td>
                              </tr>
@@ -380,7 +380,7 @@
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
                                            <td align="right" colspan="8">
-                                             <#setting number_format="##0.00 €">
+                                             <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                              IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                            </td>
                                          </tr>
@@ -395,7 +395,7 @@
                                                         ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
                                                      <td align="right" colspan="8">
-                                                       <#setting number_format="##0.00 €">
+                                                       <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                                        IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                                      </td>
                                                    </tr>
@@ -425,17 +425,16 @@
                      <td align="right">${record.taxtotal}</td>
                    </tr>
              </#if>
-             
                <#if x != 0>
                  <tr>
-                        <td align="right"><b>Acconto: <br />IVA Acconto:</b></td>
-                        <td align="right">${x?string}<br />${x*accIva}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+                        <td align="right"> <b><!--Acconto: <br />IVA Acconto:<br />-->Acconto da versare (I.C):</b></td>
+                        <td align="right"><!-- ${x?string}<br />${x*accIva}<br /> -->${(x*accIva)+x}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
                  </tr>
                </#if>
                <#if y != 0>
                    <tr>
-               		<td align="right"><b>Deposito:<br />Deposito IVA:</b></td>
-                  	<td align="right">${y?string}<br />${y*depIVA} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+               		<td align="right"> <b><!--Deposito:<br />IVA Deposito:<br />-->Deposito da versare (I.C):</b></td>
+                  	<td align="right"><!-- ${y?string}<br />${y*depIVA}<br /> -->${(y*depIVA)+y} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
              	   </tr>
                </#if>
              <#if record.custbodyfatt_stampa_solo_acconto == false>

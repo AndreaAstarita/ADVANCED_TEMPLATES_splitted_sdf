@@ -270,7 +270,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 </style>
 </head>
 <body header="nlheader" header-height="12%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
-  <#setting number_format="##0.00 €">
+  <#setting number_format=",##0.00 €"><#setting locale="it_IT">
     <table style="width: 100%; margin-top: 10px;"><tr>
 	<td class="addressheader" colspan="3"><b>${record.billaddress@label}</b></td>
 	<td class="addressheader" colspan="3"><b>${record.shipaddress@label}</b></td>
@@ -438,7 +438,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                          ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
                        <td align="right" colspan="8">
-                         <#setting number_format="##0.00 €">
+                         <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                          IMPORTO: ${sum}<br />IVA: ${tax_sum}
                        </td>
                      </tr>
@@ -456,7 +456,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
                                <td align="right" colspan="8">
-                                 <#setting number_format="##0.00 €">
+                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                  IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                </td>
                              </tr>
@@ -484,7 +484,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
                                            <td align="right" colspan="8">
-                                             <#setting number_format="##0.00 €">
+                                             <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                              IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                            </td>
                                          </tr>
@@ -501,7 +501,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                                                         ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
                                                      <td align="right" colspan="8">
-                                                       <#setting number_format="##0.00 €">
+                                                       <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                                        IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                                      </td>
                                                    </tr>

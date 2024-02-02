@@ -260,7 +260,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
 </head>
 <body header="nlheader" header-height="20%" footer="nlfooter" footer-height="130pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
  
-    <#setting number_format="##0.00 €">
+    <#setting number_format=",##0.00 €"><#setting locale="it_IT">
     <table style="width: 100%; padding-top: 40;"><tr>
 	<td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.billaddress@label}</td>
     <td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.shipaddress@label}</td>
@@ -292,8 +292,8 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
 	<tr>
 	  <!-- <td style="padding-top: 2px;">${record.terms}</td> -->
      <!-- <td style="padding-top: 2px;">${record.custbodyxxns_scadenza}</td> -->
-      <td style="padding-top: 2px;">${record.shipmethod}</td>
-      <td style="padding-top: 2px;">${record.shipmethod}</td>
+      <td style="padding-top: 2px;">${record.custbodyxxns_schipping_carrier}</td>
+      <td style="padding-top: 2px;">${record.record.custbodycustbody1}</td>
       <td style="padding-top: 2px; font-size:4px;">${record.custbodystampa}</td>
 	</tr></table>
 <#if record.item?has_content>
@@ -318,29 +318,34 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
 	</tr>
 </thead>
 </#if>
-  <tr>
-  <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
-  <!-- <td align="center" colspan="5">
-    <#if item.custcol_xxns_immagine1?starts_with("http")>
-	<img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
-</#if>
-  </td> -->
-    
-  <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
-  <td align="center" colspan="4" line-height="150%">${item.units}</td>
-  <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
-  <!-- <td colspan="9">${item.description}</td> -->
-  <td align="right" colspan="6">${item.rate}</td>
-  <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
-  <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
-  
-  <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
-  <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td> -->
-  <td align="right" colspan="7">${item.expectedshipdate}</td>
-  
-	</tr>
-  <#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
-  <#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
+     <#if record.custbodyfatt_stampa_solo_acconto == false ||
+         (record.custbodyfatt_stampa_solo_acconto == true &&
+         		(item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'))>
+        <tr>
+            <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
+            <!-- <td align="center" colspan="5">
+              <#if item.custcol_xxns_immagine1?starts_with("http")>
+              <img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
+          </#if>
+            </td> -->
+
+            <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
+            <td align="center" colspan="4" line-height="150%">${item.units}</td>
+            <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
+            <!-- <td colspan="9">${item.description}</td> -->
+            <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
+            <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
+            <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>
+              <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if>
+                </#if>
+            </td>
+            <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
+            <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td> -->
+            <td align="right" colspan="7">${item.expectedshipdate}</td>
+        </tr>
+  </#if>
+	<#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
+    <#if item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
 	</#list><!-- end items --></table>
 <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if>
 <#macro m_somma_per_tax_code items groupField>
@@ -368,7 +373,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                          ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
                        <td align="right" colspan="8">
-                         <#setting number_format="##0.00 €">
+                         <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                          IMPORTO: ${sum}<br />IVA: ${tax_sum}
                        </td>
                      </tr>
@@ -386,7 +391,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
                                <td align="right" colspan="8">
-                                 <#setting number_format="##0.00 €">
+                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                  IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                </td>
                              </tr>
@@ -414,7 +419,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
                                            <td align="right" colspan="8">
-                                             <#setting number_format="##0.00 €">
+                                             <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                              IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                            </td>
                                          </tr>
@@ -431,7 +436,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                                                         ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
                                                      <td align="right" colspan="8">
-                                                       <#setting number_format="##0.00 €">
+                                                       <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                                        IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                                      </td>
                                                    </tr>
@@ -446,37 +451,44 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
   <table style="width: 100%;">
        <tr>
          <td colspan="2">
-           <@m_somma_per_tax_code record.item 'custcoldescrizione_tax_code_line';/>
+           <#if record.custbodyfatt_stampa_solo_acconto == false>
+           	<@m_somma_per_tax_code record.item 'custcoldescrizione_tax_code_line';/>
+           </#if>
          </td>
        	 <td colspan="2">
-           <table  align="right" style="page-break-inside: avoid; width: 70%; margin-top: 10px;"><tr>
-             <!-- <td colspan="4">&nbsp;</td> -->
-             <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
-             <td align="right">${record.subtotal}</td>
-             </tr>
-             
-             <tr>
-               <!-- <td colspan="4">&nbsp;</td> -->
-               <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
-               <td align="right">${record.taxtotal}</td>
-             </tr>
+           <table  align="right" style="page-break-inside: avoid; width: 70%; margin-top: 10px;">
+             <#if record.custbodyfatt_stampa_solo_acconto == false>
+                 <tr>
+                 <!-- <td colspan="4">&nbsp;</td> -->
+                 <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
+                 <td align="right">${record.subtotal}</td>
+                 </tr>
+
+                 <tr>
+                   <!-- <td colspan="4">&nbsp;</td> -->
+                   <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
+                   <td align="right">${record.taxtotal}</td>
+                 </tr>
+             </#if>
                <#if x != 0>
                  <tr>
-                        <td align="right"><b>Acconto: <br />IVA Acconto:</b></td>
-                        <td align="right">${x?string}<br />${x*accIva/100}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+                        <td align="right"> <b><!--Acconto: <br />IVA Acconto:<br />-->Acconto da versare (I.C):</b></td>
+                        <td align="right"><!-- ${x?string}<br />${x*accIva}<br /> -->${(x*accIva)+x}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
                  </tr>
                </#if>
                <#if y != 0>
                    <tr>
-               		<td align="right"><b>Deposito:<br />Deposito IVA:</b></td>
-                  	<td align="right">${y?string}<br />${y*depIVA/100} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+               		<td align="right"> <b><!--Deposito:<br />IVA Deposito:<br />-->Deposito da versare (I.C):</b></td>
+                  	<td align="right"><!-- ${y?string}<br />${y*depIVA}<br /> -->${(y*depIVA)+y} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
              	   </tr>
                </#if>
-             <tr style="background-color: #e3e3e3; line-height: 200%;">
-               <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
-               <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
-               <td align="right">${record.total}</td>
-             </tr>
+             <#if record.custbodyfatt_stampa_solo_acconto == false>
+                 <tr style="background-color: #e3e3e3; line-height: 200%;">
+                   <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
+                   <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
+                   <td align="right">${record.total}</td>
+                 </tr>
+             </#if>
            </table>
          </td>
        </tr>

@@ -119,15 +119,11 @@
 	</#if>
     <macrolist>
         <macro id="nlheader">
-          <table class="header" style="width: 100%;  margin-bottom: 10px;">
-   <tr>
-		<td rowspan="3"><#if subsidiary.logo?length != 0>${subsidiary.logo}</#if> <span style="font-size:10px;"><br />${subsidiary.mainaddress_text}<br/>${l_piva_testata}:&nbsp;${subsidiary.federalidnumber}    <br/>${l_fis}:&nbsp;${subsidiary.custrecord_emea_company_reg_num}<br/>Sales Rep: ${record.salesrep}<br/></span>
-    	</td>
-		<td align="right"><span class="title">${record@title}</span><br/><br/><span class="number">#${record.tranid}</span><br/><br/>${record.trandate} validità 3 giorni*<br/>
-     		<span style="font-size:6px;">*da restituire timbrata e firmata + versamento eventuale acconto da mettere sotto validità 3 giorni</span>
-     	</td>
-  </tr>
-   <!--
+            <table class="header" style="width: 100%;  margin-bottom: 10px;"><tr>
+	<td rowspan="3"><#if subsidiary.logo?length != 0>${subsidiary.logo}</#if><br /><span style="font-size:10px;">${subsidiary.mainaddress_text}<br />${l_piva_testata}:&nbsp;${subsidiary.federalidnumber}<br />${l_fis}:&nbsp;${subsidiary.custrecord_emea_company_reg_num}<br />Sales Rep: ${record.salesrep}</span></td>
+	<td align="right"><span class="title">${record@title}</span><br /><br /><span class="number">#${record.tranid}</span><br /><br />${record.trandate} validit&agrave; 3 giorni*<br /><span style="font-size:6px;">*da restituire timbrata e firmata + versamento eventuale acconto da mettere sotto validit&agrave; 3 giorni</span></td>
+	</tr>
+	<!--
 	<tr>
 		<td align="right"><span class="number">#${record.tranid}</span></td>
 	</tr>
@@ -136,20 +132,19 @@
 	</tr> --></table>
         </macro>
         <macro id="nlfooter">
-            <table style="width: 100%; padding-top: 40;">
-          	<tr>
-             <td colspan="4" style="font-size: 8pt; padding: 6px 0 2px; color: #333333;"><span style="font-size:7px;">Secondo le condizioni generali di vendita e fornitura a tergo (versione 01-2011 e successive modifiche) le classi di potenza dei moduli fotovoltaici potrebbero subire variazioni in funzione della disponibilità del produttore contemplando un margine di tolleranza di +/- 10 W<br /><b>Coenergia S.r.l. a Socio Unico: Sede Operativa Strada Pavesa, 13 Bondeno di Gonzaga (MN) Italy | Sede Legale Foro Bonaparte, 55 Milano (MI) Italy Tel. +39 0376 598512 | Fax. +39 0376 19. 999.91 | www.coenergia.com | info@coenergia.com P.Iva 02199360203 | R.E.A. : MI-2640157 Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulatori: IT17030P00004387 Eco-Contributo CONAI, RAEE e RiPA assolto ove dovuto</b></span></td>
-              <td colspan="2" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;"><b style="font-size:9px;">Per Accettazione:</b><br /><span style="font-size:7px;">La presente conferma d’ordine dovrà essere Timbrata e firmata in tutte le pagine che la Compongono, comprese le condizioni di vendita Allegate, e trasmessa a Coenergia entro 3 giorni lavorativi data emissione. In caso Contrario la conferma d’ordine sarà ritenuta Nulla Compilare e firmare la “Richiesta di applicazione dell’Iva ad aliquota ridotta” quando dovuto.</span></td>
-            </tr>
-    	</table>
-        <!--
+            <table style="width: 100%; padding-top: 40;"><tr>
+	<td colspan="4" style="font-size: 8pt; padding: 6px 0 2px; color: #333333;"><span style="font-size:7px;">Secondo le condizioni generali di vendita e fornitura a tergo (versione 01-2011 e successive modifiche) le classi di potenza dei moduli fotovoltaici potrebbero subire variazioni in funzione della disponibilit&agrave; del produttore contemplando un margine di tolleranza di +/- 10 W<br /><b>Coenergia S.r.l. a Socio Unico: Sede Operativa Strada Pavesa, 13 Bondeno di Gonzaga (MN) Italy | Sede Legale Foro Bonaparte, 55 Milano (MI) Italy Tel. +39 0376 598512 | Fax. +39 0376 19. 999.91 | www.coenergia.com | info@coenergia.com P.Iva 02199360203 | R.E.A. : MI-2640157 Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulatori: IT17030P00004387 Eco-Contributo CONAI, RAEE e RiPA assolto ove dovuto</b></span></td>
+	<td colspan="2" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;"><b style="font-size:9px;">Per Accettazione:</b><br /><span style="font-size:7px;">La presente conferma d&rsquo;ordine dovr&agrave; essere Timbrata e firmata in tutte le pagine che la Compongono, comprese le condizioni di vendita Allegate, e trasmessa a Coenergia entro 3 giorni lavorativi data emissione. In caso Contrario la conferma d&rsquo;ordine sar&agrave; ritenuta Nulla Compilare e firmare la &ldquo;Richiesta di applicazione dell&rsquo;Iva ad aliquota ridotta&rdquo; quando dovuto.</span></td>
+	</tr></table>
+<!--
           <p>
      <b style="font-size:9px;">Per Accettazione:</b><br />
       <span style="font-size:7px;">La presente conferma d’ordine dovrà essere
       Timbrata e firmata in tutte le pagine che la Compongono, comprese le condizioni di vendita Allegate, e trasmessa a Coenergia entro 3 giorni lavorativi data emissione. In caso Contrario la conferma d’ordine sarà ritenuta Nulla Compilare e firmare la “Richiesta di applicazione dell’Iva ad aliquota ridotta” quando dovuto.</span>
   <br />
       </p>-->
-            <table style="width: 100%; font-size: 8pt;"><tr>
+
+<table style="width: 100%; font-size: 8pt;"><tr>
 	<td style="padding: 0;"><barcode codetype="code128" showtext="true" value="${record.tranid}"/></td>
 	<td align="right" style="padding: 0;"><pagenumber/> of <totalpages/></td>
 	</tr></table>
@@ -248,11 +243,10 @@
 </style>
 </head>
 <body header="nlheader" header-height="18%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.9in 0.5in 0.5in" size="Letter">
-  <!-- <p>
+    <!-- <p>
     Lingua cliente: ${record.entity.language}
   </p> -->
-
-  <#setting number_format="##0.00 €">
+  <#setting number_format=",##0.00 €"><#setting locale="it_IT">
     <!--
     <table style="width: 100%; margin-top: 10px;"><tr>
 	<td class="addressheader" colspan="6"><b>${record.billaddress@label}</b></td>
@@ -263,28 +257,30 @@
 	<td align="right" class="totalboxmid" colspan="5">${record.total}</td>
 	</tr></table>
     -->
-     <table style="width: 100%; padding-top: 40;"><tr>
+<table style="width: 100%; padding-top: 40;"><tr>
 	<td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.billaddress@label}</td>
-    <td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.shipaddress@label}</td>
-	<!-- <td colspan="5" style="font-size: 12pt; background-color: #e3e3e3; font-weight: bold;">${record.total@label?upper_case}</td> -->
-	</tr>
+	<td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.shipaddress@label}</td>
+	<!-- <td colspan="5" style="font-size: 12pt; background-color: #e3e3e3; font-weight: bold;">${record.total@label?upper_case}</td> --></tr>
 	<tr>
-	<td colspan="6" style="padding: 0; font-size: 9pt;">
-      	${record.entity} <br/>
-      <!-- ${record.billaddress}<br/> -->
-      <#assign billaddress_lines = record.billaddress?split("<br />")>
-      <#list billaddress_lines as line>
-        <#if line_index gt 1>${line}<br/></#if>
-      </#list>
-      <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''
-           && record.custbody_nexil_fiscal_code ==''>${l_c_vatnum}: ${record.custbody_nexil_vat_reg_number}<br />
-        <#elseif ((record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!='' && record.custbody_nexil_fiscal_code !='')>${l_piva_testata}: ${record.custbody_nexil_vat_reg_number} <br /> ${l_fis}: ${record.custbody_nexil_fiscal_code}<br />
-          <#elseif (record.custbody_nexil_vat_reg_number=='' && record.custbody_nexil_fiscal_code !='')>${l_fis}: ${record.custbody_nexil_fiscal_code}<br /></#if> </td>
-    <td colspan="6" style="padding: 0; font-size: 9pt;">${record.shipaddress}</td>
-	<!-- <td align="right" colspan="5" style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;">${record.total}</td> -->
-	</tr></table>
-      
+	<td colspan="6" style="padding: 0; font-size: 9pt;">${record.entity}<br /><!-- ${record.billaddress}<br/> --> <#assign billaddress_lines = record.billaddress?split("<br />")> <#list billaddress_lines as line> <#if line_index gt 1>${line}<br /></#if> </#list> <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''
+           && record.custbody_nexil_fiscal_code ==''>${l_c_vatnum}: ${record.custbody_nexil_vat_reg_number}<br /><#elseif ((record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!='' && record.custbody_nexil_fiscal_code !='')>${l_piva_testata}: ${record.custbody_nexil_vat_reg_number}<br />${l_fis}: ${record.custbody_nexil_fiscal_code}<br /><#elseif (record.custbody_nexil_vat_reg_number=='' && record.custbody_nexil_fiscal_code !='')>${l_fis}: ${record.custbody_nexil_fiscal_code}<br /></#if></td>
+	<td colspan="6" style="padding: 0; font-size: 9pt;">${record.shipaddress}</td>
+	<!-- <td align="right" colspan="5" style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;">${record.total}</td> --></tr></table>
 
+<table border="0" cellpadding="1" cellspacing="1" style="width:100%;"><tr>
+	<td style="width: 398px;">
+	<table border="1" cellpadding="1" cellspacing="1" style="width:100%;"><#if record.custpage_delivery_terms?? && record.custpage_delivery_terms?has_content><tr>
+		<td><span style="font-size:11px;">Delivery Terms:</span></td>
+		<td><span style="font-size:11px;">${record.custpage_delivery_terms} </span></td>
+		</tr>
+		</#if><#if record.custbody5?? &&  record.custbody5?has_content>
+		<tr>
+		<td><span style="font-size:11px;">Rif:</span></td>
+		<td><span style="font-size:11px;">${record.custbody5} </span></td>
+		</tr>
+		</#if></table>
+	</td>
+	</tr></table>
 <!-- <table class="body" style="width: 100%; margin-top: 10px;"><tr>
 	<th>${record.otherrefnum@label}</th>
 	<th>${record.job@label}</th>
@@ -295,21 +291,22 @@
 	<td>${record.job}</td>
 	<td>${record.shipmethod}</td>
 	</tr></table>
-   -->   
-      <table style="width: 100%; margin-top: 10px;"><tr>
-      <!-- <th>${record.terms@label}</th> -->
-      <!-- <th>${l_scadenza}</th> -->
-      <th>${l_corriere}</th>
-      <th>${l_metodospediz}</th>
-   	  <th>${l_ordernote}</th>
-	</tr>
-	<tr>
-	  <!-- <td style="padding-top: 2px;">${record.terms}</td> -->
-     <!-- <td style="padding-top: 2px;">${record.custbodyxxns_scadenza}</td> -->
-      <td style="padding-top: 2px;">${record.shipmethod}</td>
-      <td style="padding-top: 2px;">${record.shipmethod}</td>
-      <td style="padding-top: 2px; font-size:4px;">${record.custbodystampa}</td>
-	</tr></table>
+   -->
+
+<table style="width: 100%; margin-top: 10px;"><tr><!-- <th>${record.terms@label}</th> --><!-- <th>${l_scadenza}</th> -->
+	<th>${l_corriere}</th>
+	<th>${l_metodospediz}</th>
+	<th>${l_ordernote}</th>
+	<#if record.custbodyxxns_fattura_assicurata>
+	<th>Categoria Stat.</th>
+	</#if></tr>
+	<tr><!-- <td style="padding-top: 2px;">${record.terms}</td> --><!-- <td style="padding-top: 2px;">${record.custbodyxxns_scadenza}</td> -->
+	<td style="padding-top: 2px;">${record.custbodyxxns_schipping_carrier}</td>
+	<td style="padding-top: 2px;">${record.record.custbodycustbody1}</td>
+	<td style="padding-top: 2px; font-size:10px;"><span>${record.custbodystampa}</span></td>
+	<#if record.custbodyxxns_fattura_assicurata>
+	<td>11</td>
+	</#if></tr></table>
 <!--
 <#if record.item?has_content>
 
@@ -333,57 +330,45 @@
 	</#list></table>
 
 <hr /></#if>
-      -->
- <#if record.item?has_content>
-<#assign x = 0>
-<#assign y = 0>
-<#assign accIva = 0>
-<#assign depIva = 0>
+      --><#if record.item?has_content><#assign x = 0><#assign y = 0><#assign accIva = 0><#assign depIva = 0>
+
 <table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item@list as item><#if item_index==0>
 <thead>
-	<tr>
-    <!-- <th align="center" colspan="5" style="padding: 10px 6px;"></th> -->
+	<tr><!-- <th align="center" colspan="5" style="padding: 10px 6px;"></th> -->
 	<th align="center" colspan="5" style="padding: 10px 6px;">${item.quantity@label}</th>
-    <th align="center" colspan="4" style="padding: 10px 6px;">${item.units@label}</th>
+	<th align="center" colspan="4" style="padding: 10px 6px;">${item.units@label}</th>
 	<th colspan="20" style="padding: 10px 6px;">${item.item@label}</th>
-    <!-- <th colspan="9" style="padding: 10px 6px;">${item.description@label}</th> -->
+	<!-- <th colspan="9" style="padding: 10px 6px;">${item.description@label}</th> -->
 	<th align="right" colspan="6" style="padding: 10px 6px;">${item.rate@label}</th>
-    <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
+	<!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
 	<th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
-    <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
-    <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
-      <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
-	</tr>
+	<th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
+	<!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
+      <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> --></tr>
 </thead>
-</#if>
-  <tr>
-  <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
-  <!-- <td align="center" colspan="5">
+</#if><tr><!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! --><!-- <td align="center" colspan="5">
     <#if item.custcol_xxns_immagine1?starts_with("http")>
 	<img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
 </#if>
   </td> -->
-  <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
-  <td align="center" colspan="4" line-height="150%">${item.units}</td>
-  <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
-  <!-- <td colspan="9">${item.description}</td> -->
-  <td align="right" colspan="6">${item.rate}</td>
-  <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
-  <td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
-  
-  <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
-  <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
-    <td align="right" colspan="6">${item.tax1amt}</td> -->
-	</tr>
-  <#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
-  <#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
-	</#list><!-- end items --></table>
-   <!-- <p>
+	<td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td>
+	<!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
+	<td align="center" colspan="4" line-height="150%">${item.units}</td>
+	<td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
+	<!-- <td colspan="9">${item.description}</td> -->
+	<td align="right" colspan="6">${item.rate}</td>
+	<!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split('(')[1]?split(')')[0]}</#if></td> -->
+	<td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
+	<td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(':')[1]}</#if></td>
+	<!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
+    <td align="right" colspan="6">${item.tax1amt}</td> --></tr>
+	<#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if><#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if></#list><!-- end items --></table>
+<!-- <p>
       x = ${x}
       accIva = ${accIva}
     </p> -->
-<hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if>
-<#macro m_somma_per_tax_code items groupField>
+
+<hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if><#macro m_somma_per_tax_code items groupField>
     <#local sum=0>
     <#local amount_sum=0>
     <#local q_sum=0>
@@ -406,7 +391,7 @@
                          ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
                        <td align="right" colspan="8">
-                         <#setting number_format="##0.00 €">
+                        <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                          IMPORTO: ${sum}<br />IVA: ${tax_sum}
                        </td>
                      </tr>
@@ -422,7 +407,7 @@
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
                                <td align="right" colspan="8">
-                                 <#setting number_format="##0.00 €">
+                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                  IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                </td>
                              </tr>
@@ -448,7 +433,7 @@
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
                                            <td align="right" colspan="8">
-                                             <#setting number_format="##0.00 €">
+                                             <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                              IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                            </td>
                                          </tr>
@@ -463,7 +448,7 @@
                                                         ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
                                                      <td align="right" colspan="8">
-                                                       <#setting number_format="##0.00 €">
+                                                       <#setting number_format=",##0.00 €"><#setting locale="it_IT">
                                                        IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                                      </td>
                                                    </tr>
@@ -472,119 +457,78 @@
             </#list>
             </table>
 </#macro>
-<table style="width: 100%;">
-       <tr>
-         <td colspan="2">
-           <@m_somma_per_tax_code record.item 'custcoldescrizione_tax_code_line';/>
-         </td>
-       	 <td colspan="2">
-           <table  align="right" style="page-break-inside: avoid; width: 70%; margin-top: 10px;"><tr>
-             <!-- <td colspan="4">&nbsp;</td> -->
-             <td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
-             <td align="right">${record.subtotal}</td>
-             </tr>
-             <tr>
-               <!-- <td colspan="4">&nbsp;</td> -->
-               <td align="right" style="font-weight: bold; color: #333333;"><p style="text-align: right;">${record.taxtotal@label}</p></td>
-               <td align="right">${record.taxtotal}</td>
-             </tr>
-               <#if x != 0>
-                 <tr>
-                        <td align="right"><b>Acconto: <br />IVA Acconto:</b></td>
-                        <td align="right">${x?string}<br />${x*accIva/100}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
-                 </tr>
-               </#if>
-               <#if y != 0>
-                   <tr>
-               		<td align="right"><b>Deposito:<br />Deposito IVA:</b></td>
-                  	<td align="right">${y?string}<br />${y*depIVA/100} </td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
-             	   </tr>
-               </#if>
-             <tr style="background-color: #e3e3e3; line-height: 200%;">
-               <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
-               <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
-               <td align="right">${record.total}</td>
-             </tr>
-           </table>
-         </td>
-       </tr>
-</table>
+<table style="width: 100%;"><tr>
+	<td colspan="2"><@m_somma_per_tax_code record.item 'custcoldescrizione_tax_code_line';/></td>
+	<td colspan="2">
+	<table align="right" style="page-break-inside: avoid; width: 70%; margin-top: 10px;"><tr><!-- <td colspan="4">&nbsp;</td> -->
+		<td align="right" style="font-weight: bold; color: #333333;">${record.subtotal@label}</td>
+		<td align="right">${record.subtotal}</td>
+		</tr>
+		<tr><!-- <td colspan="4">&nbsp;</td> -->
+		<td align="right" style="font-weight: bold; color: #333333;">
+		<p style="text-align: right;">${record.taxtotal@label}</p>
+		</td>
+		<td align="right">${record.taxtotal}</td>
+		</tr>
+		<#if x != 0>
+		<tr>
+		<td align="right"><b>Acconto:<br />IVA Acconto:</b></td>
+		<td align="right">${x?string}<br />${x*accIva/100}</td>
+		<!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! --></tr>
+		</#if><#if y != 0>
+		<tr>
+		<td align="right"><b>Deposito:<br />Deposito IVA:</b></td>
+		<td align="right">${y?string}<br />${y*depIVA/100}</td>
+		<!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! --></tr>
+		</#if>
+		<tr style="background-color: #e3e3e3; line-height: 200%;"><!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
+		<td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
+		<td align="right">${record.total}</td>
+		</tr></table>
+	</td>
+	</tr></table>
 <!-- <table class="total" style="width: 100%; margin-top: 10px;"><tr class="totalrow">
 	<td background-color="#ffffff" colspan="4">&nbsp;</td>
 	<td align="right"><b>${record.total@label}</b></td>
 	<td align="right">${record.total}</td>
 	</tr></table>
--->
-<#if record.taxtotal==0>
-<span style="font-size:10px;">${l_vat0}&nbsp;</span>
-</#if>
-  <table border="0" cellpadding="1" cellspacing="1" style="width:100%;">
-            <tr>
-                <td style="width: 398px;">
-                    <table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
-                        <tr>
-                            <td><span style="font-size:11px;">Modalit&agrave; di Pagamento / Payment Method</span></td>
-                            <td><span style="font-size:11px;">
-                                    ${record.custbody_nexil_payment_method}
-                                </span></td>
-                        </tr>
-                      <tr>
-                            <td><span style="font-size:11px;">Terms / Termini di pagamento</span></td>
-                            <td><span style="font-size:11px;">
-                                    ${record.terms}
-                                </span></td>
-                        </tr>
-                        <tr>
-                            <td><span style="font-size:11px;">IBAN</span></td>
-                            <td><span style="font-size:11px;">
-                                    ${record.custbodycustbodyxxns_iban}
-                                </span></td>
-                        </tr>
-                        <tr>
-                            <td><span style="font-size:11px;">Intestatario / Account Holder</span></td>
-                            <td><span style="font-size:11px;">
-                                    ${record.subsidiary}
-                                </span></td>
-                        </tr>
-                        <tr>
-                            <td><span style="font-size:11px;">Banca / Bank</span></td>
-                            <td><span style="font-size:11px;">
-                                    ${record.custbody_nexil_ep_sale_companybank}
-                                </span></td>
-                        </tr>
-                        <tr>
-                            <td><span style="font-size:11px;">
-                                    ${record.custbody4@label}
-                                </span></td>
-                            <td><span style="font-size:11px;">
-                                    ${record.custbody4}
-                                </span></td>
-                        </tr>
-                        <tr>
-                            <td><span style="font-size:11px;">Filiale / Branch</span></td>
-                            <td><span style="font-size:11px;">
-                                    ${record.custbodyxxns_filiale}
-                                </span></td>
-                        </tr>
-                        <tr>
-                        	<td>
-                              <!-- ${record.custbodyallegato_pdf} -->
-                              <#if record.custbodyallegato_pdf?has_content>
-                              <!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! -->
-                               		<a href="${record.custbodyallegato_pdf@url}" target="_blank">Allegato PDF</a>
-                              </#if>
-                        	</td>
-                        	<td>
-                              <!-- ${record.custbodyallegato_pdf} -->
-                              <#if record.custbodyxxns_allegato_condizioni?has_content>
-                              <!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! -->
-                               		<a href="${record.custbodyxxns_allegato_condizioni@url}" target="_blank">Allegato Condizioni di Vendita</a>
-                              </#if>
-                        	</td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-        </table>
+--><#if record.taxtotal==0><span style="font-size:10px;">${l_vat0}&nbsp;</span> </#if>
+
+<table border="0" cellpadding="1" cellspacing="1" style="width:100%;"><tr>
+	<td style="width: 398px;">
+	<table border="1" cellpadding="1" cellspacing="1" style="width:100%;"><tr>
+		<td><span style="font-size:11px;">Modalit&agrave; di Pagamento / Payment Method</span></td>
+		<td><span style="font-size:11px;">${record.custbody_nexil_payment_method} </span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">Terms / Termini di pagamento</span></td>
+		<td><span style="font-size:11px;">${record.terms} </span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">IBAN</span></td>
+		<td><span style="font-size:11px;">${record.custbodycustbodyxxns_iban} </span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">Intestatario / Account Holder</span></td>
+		<td><span style="font-size:11px;">${record.subsidiary} </span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">Banca / Bank</span></td>
+		<td><span style="font-size:11px;">${record.custbody_nexil_ep_sale_companybank} </span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">${record.custbody4@label} </span></td>
+		<td><span style="font-size:11px;">${record.custbody4} </span></td>
+		</tr>
+		<tr>
+		<td><span style="font-size:11px;">Filiale / Branch</span></td>
+		<td><span style="font-size:11px;">${record.custbodyxxns_filiale} </span></td>
+		</tr>
+		<tr>
+		<td><!-- ${record.custbodyallegato_pdf} --><#if record.custbodyallegato_pdf?has_content><!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! --><a href="${record.custbodyallegato_pdf@url}" target="_blank">Allegato PDF</a> </#if></td>
+		<td><!-- ${record.custbodyallegato_pdf} --><#if record.custbodyxxns_allegato_condizioni?has_content><!-- RICORDA: DEVI INSERIRE @url DOPO IL NOME DEL CAMPO, ALTRIMENTI TI DA ERRORE!!!!! --><a href="${record.custbodyxxns_allegato_condizioni@url}" target="_blank">Allegato Condizioni di Vendita</a> </#if></td>
+		</tr></table>
+	</td>
+	</tr></table>
 </body>
 </pdf>
