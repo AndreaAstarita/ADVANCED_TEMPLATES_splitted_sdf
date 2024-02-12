@@ -372,9 +372,9 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
 	<!-- <td colspan="3">${item.options}</td> -->
   	<td colspan="3">${item.units}</td>
-   <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
+   <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
     <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
-    <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>
+    <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false>
       <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if>
         </#if>
     </td>
