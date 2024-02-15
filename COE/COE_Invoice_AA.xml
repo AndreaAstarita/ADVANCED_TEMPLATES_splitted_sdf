@@ -27,8 +27,7 @@
                     <#assign l_price = "Prezzo Unitario">
                       <#assign l_taxtot = "Totale Tasse">
                         <#assign l_sp = "N">
-                        
-	<#else>
+   <#else>
         <#assign l_piva = "VAT NUMBER">
         <#assign l_piva_testata = "VAT">
         <#assign l_piva_LINEA = "VAT NUMBER">
@@ -86,6 +85,7 @@
                   <#assign l_item = "Articoli">
                     <#assign l_price = "Prezzo">
                       <#assign l_taxtot = "Totale Tasse">
+                     <#assign l_rifSO = "Rif. Ordine">   
 <#else>
           <!-- Campi aggiuntivi -->
    			<#assign l_amountDue = "Amount Due">
@@ -115,6 +115,7 @@
         <#assign l_branch = "Branch">
         <#assign l_vat0 = "For exports to non-EU countries: « VAT exemption, Article 262 I of the General Tax Code » For intra-EU trade between taxable persons: for supplies of goods: « VAT exemption, Article 262b I of the General Tax Code » , for supplies of intangible services: « VAT exemption, Article 259 B of the General Tax Code »">
         <#assign l_rate = "Tax rate">
+          <#assign l_rifSO = "Rif. SO">
     </#if>
 	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
 	<#if .locale == "zh_CN">
@@ -318,6 +319,9 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                     ${record.custbodynote_stampa@label}
                 </th>
               	<th>
+                    ${l_rifSO}
+                </th>
+              	<th>
                     Rif. Order Note
                 </th>
                 <th>
@@ -329,6 +333,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                 <td style="padding-top: 2px;">
                     ${record.custbodynote_stampa}
                 </td>
+                <td><#if record.createdfrom?split("#")[1]??>${record.createdfrom?split("#")[1]}</#if></td>
               	<td style="padding-top: 2px;">
                   <!-- RIMUOVO TUTTI I TAG HTML DA UNA STRINGA: il terzo argomento 'r' indica che si tratta di una espressione regolare. -->
                   <#assign testoSenzaTagHTML = record.createdfrom.memo?trim?replace("(<[^>]+>)", "", "r")>
@@ -346,6 +351,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                      </#list>
                     <#if testoSenzaTagHTML?trim?split("/")[0]=='OC1'>${subExternalId}</#if>
                 </td>
+                
                 <td style="padding-top: 2px;">
                     ${record.custbody_10184_customer_entity_bank}
                 </td>
