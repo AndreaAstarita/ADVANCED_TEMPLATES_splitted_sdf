@@ -364,11 +364,10 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                <#local q_sum +=item.quantity>
                <#local amount_sum=q_sum*item.rate>
                <#local tax_sum+=item.tax1amt>
-               <#local tax_perc=tax_sum*100/sum>
+               
                      <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                        <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                         <!-- taxam1 = ${item.tax1amt} - amount = ${item.amount}<br />
-                                             tax_sum = ${tax_sum} - sum = ${sum}<br /> -->
+                        
                          <!-- ATTENZIONE: per motivi che ignoro la funzione round non va. Bisogna settare per forza il formato custom del numero che vale solo per la variabile successiva (spero) -->
                          ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
@@ -383,11 +382,10 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                        <#local q_sum +=item.quantity>
                        <#local amount_sum=q_sum*item.rate>
                        <#local tax_sum+=item.tax1amt>
-                       <!--  <#local tax_perc=tax_sum*100/sum> -->
+                       
                              <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                               <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                                <!-- taxam1 = ${item.tax1amt} - amount = ${item.amount}<br />
-                                             tax_sum = ${tax_sum} - sum = ${sum}<br /> -->
+                                
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
                                <td align="right" colspan="8">
@@ -411,11 +409,10 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                                          <#local q_sum +=item.quantity>
                                          <#local amount_sum=q_sum*item.rate>
                                          <#local tax_sum+=item.tax1amt>
-                                         <!--  <#local tax_perc=tax_sum*100/sum> -->
+                                         
                                          <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                                            <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                                            <!--  taxam1 = ${item.tax1amt} - amount = ${item.amount}<br />
-                                             tax_sum = ${tax_sum} - sum = ${sum}<br /> -->
+                                            
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
                                            <td align="right" colspan="8">
@@ -431,8 +428,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
                                              <#local tax_sum=item.tax1amt>
                                                    <tr style="background-color: #e3e3e3; line-height: 100%;  font-size: 9px;">
                                                      <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
-                                                     <!--  taxam1 = ${item.tax1amt} - amount = ${item.amount}<br />
-                                             tax_sum = ${tax_sum} - sum = ${sum}<br /> -->
+                                                     
                                                         ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
                                                      <td align="right" colspan="8">

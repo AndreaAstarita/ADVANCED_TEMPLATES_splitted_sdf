@@ -429,7 +429,6 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
                <#local q_sum +=item.quantity>
                <#local amount_sum=q_sum*item.rate>
                <#local tax_sum+=item.tax1amt>
-               <#local tax_perc=tax_sum*100/sum>
                      <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                        <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
                          

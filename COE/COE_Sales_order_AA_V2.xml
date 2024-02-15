@@ -331,7 +331,6 @@
                <#local q_sum +=item.quantity>
                <#local amount_sum=q_sum*item.rate>
                <#local tax_sum+=item.tax1amt>
-               <#local tax_perc=tax_sum*100/sum>
                      <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                        <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
                          <!-- ATTENZIONE: per motivi che ignoro la funzione round non va. Bisogna settare per forza il formato custom del numero che vale solo per la variabile successiva (spero) -->
@@ -348,7 +347,6 @@
                        <#local q_sum +=item.quantity>
                        <#local amount_sum=q_sum*item.rate>
                        <#local tax_sum+=item.tax1amt>
-                       <!--  <#local tax_perc=tax_sum*100/sum> -->
                              <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                               <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
@@ -374,7 +372,6 @@
                                          <#local q_sum +=item.quantity>
                                          <#local amount_sum=q_sum*item.rate>
                                          <#local tax_sum+=item.tax1amt>
-                                         <!--  <#local tax_perc=tax_sum*100/sum> -->
                                          <tr style="background-color: #e3e3e3; line-height: 100%; font-size: 9px;">
                                            <td align="left" colspan="12" style="font-weight: bold; color: #333333;">
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
