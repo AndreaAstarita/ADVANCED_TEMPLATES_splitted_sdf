@@ -355,7 +355,9 @@
 	<!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
 	<td align="center" colspan="4" line-height="150%">${item.units}</td>
 	<td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
-      <#if item.item == 'Vendite - prodotti Finiti'>${item.custcolxxns_articolo_linea_fat_antic}<#else>${item.item}</#if>
+      <#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>
+        <#if item.item == 'Vendite - prodotti Finiti'>${item.custcolxxns_articolo_linea_fat_antic}<#else>${item.item}</#if>
+      </#if>
       </span>
   </td>
 	<!-- <td colspan="9">${item.description}</td> -->

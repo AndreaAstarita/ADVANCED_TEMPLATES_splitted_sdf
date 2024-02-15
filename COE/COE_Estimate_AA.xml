@@ -329,7 +329,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
           </#if>
             </td> -->
 
-            <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>
+            <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if></span></td>
             <td align="center" colspan="4" line-height="150%">${item.units}</td>
             <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
             <!-- <td colspan="9">${item.description}</td> -->

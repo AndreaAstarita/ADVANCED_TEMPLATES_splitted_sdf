@@ -375,7 +375,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 </thead>
 </#if><tr>
 	<td align="center" colspan="4" line-height="150%"><#setting number_format="0">${item.quantity}</td>
-	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
+  <td colspan="12"><span class="itemname"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if></span></td>
 	<!-- <td colspan="3">${item.options}</td> -->
   	<td colspan="3">${item.units}</td>
    <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
