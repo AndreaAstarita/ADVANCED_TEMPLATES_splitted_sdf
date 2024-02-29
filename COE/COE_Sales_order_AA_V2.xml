@@ -283,8 +283,8 @@
   <tr>
   <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
   <!-- <td align="center" colspan="5">
-    <#if item.custcol_xxns_immagine1?starts_with("http")>
-	<img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
+    <#if item.custcol_xxns_immagine1@url?starts_with("http")>
+	<img src="${item.custcol_xxns_immagine1@url}" style="height: 20px; width: 30px;"></img>
 </#if>
   </td> -->
     
