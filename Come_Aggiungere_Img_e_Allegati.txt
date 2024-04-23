@@ -6,3 +6,9 @@ In questo caso il campo custbodyallegato_pdf deve essere di tipo Document. Anche
 
 Per le immagini:
 <img src="${record.custitem_atlas_item_image@url}" style="height: 20px; width: 30px;"></img>
+
+Se vuoi inserire una immagine con una URL diretta:
+<img src="https://7255407-sb1.app.netsuite.com/core/media/media.nl?id=12171&c=7255407_SB1&h=8SIAiDSIabkSeMrCA9fm7fEMOxZCtUAJ8O8ZFJUQMVrNHCKP" ></img>
+
+L'immagine DEVE TROVARSI NEL FILE CABINET nella folder "Images".
+ALTRIMENTI L'IMMAGINE NON VIENE VISUALIZZATA!!

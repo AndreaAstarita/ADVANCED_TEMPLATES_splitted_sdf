@@ -1,0 +1,16 @@
+Nel contesto degli Advanced Templates di NetSuite, i caratteri speciali come “&” possono causare problemi perché possono essere interpretati come parte del codice HTML o XML12.
+
+Per gestire correttamente i caratteri speciali, è possibile utilizzare le entità HTML, che sono stringhe di testo che iniziano con un “&” e terminano con un ";"12. Ecco alcune delle entità HTML più comuni:
+
+&amp; per “&”
+&lt; per “<”
+&gt; per “>”
+&quot; per “"”
+&apos; per “'”
+Quindi, se vuoi includere un carattere “&” nel tuo template, dovresti scrivere &amp;12.
+
+Ecco un esempio:
+
+HTML
+
+<p>Questo è un esempio di come utilizzare l'entità HTML per "&": &amp;</p>
