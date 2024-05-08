@@ -330,7 +330,7 @@
 	</#list></table>
 
 <hr /></#if>
-      --><#if record.item?has_content><#assign x = 0><#assign y = 0><#assign accIva = 0><#assign depIva = 0>
+      --><#if record.item?has_content><#assign amtAcconto = 0><#assign amtDeposito = 0><#assign accIva = 0><#assign depIva = 0>
 
 <table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item@list as item><#if item_index==0>
 <thead>
@@ -367,9 +367,11 @@
 	<td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(':')[1]}</#if></td>
 	<!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
     <td align="right" colspan="6">${item.tax1amt}</td> --></tr>
-	<#if item.item == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if><#if item.item == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if></#list><!-- end items --></table>
+	<#if item.item?starts_with("ACCONTO -")><#assign amtAcconto = amtAcconto + item.custcolacconto><#assign accIva = item.taxrate1></#if>
+    <#if item.item?starts_with("DEPOSITO -")><#assign amtDeposito = amtDeposito + item.custcolacconto><#assign depIva = item.taxrate1></#if>
+  </#list><!-- end items --></table>
 <!-- <p>
-      x = ${x}
+      amtAcconto = ${amtAcconto}
       accIva = ${accIva}
     </p> -->
 
@@ -475,15 +477,15 @@
 		</td>
 		<td align="right">${record.taxtotal}</td>
 		</tr>
-		<#if x != 0>
+		<#if amtAcconto != 0>
 		<tr>
 		<td align="right"><b>Acconto:<br />IVA Acconto:</b></td>
-		<td align="right">${x?string}<br />${x*accIva/100}</td>
+		<td align="right">${amtAcconto?string}<br />${amtAcconto*accIva/100}</td>
 		<!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! --></tr>
-		</#if><#if y != 0>
+		</#if><#if amtDeposito != 0>
 		<tr>
 		<td align="right"><b>Deposito:<br />Deposito IVA:</b></td>
-		<td align="right">${y?string}<br />${y*depIVA/100}</td>
+		<td align="right">${amtDeposito?string}<br />${amtDeposito*depIVA/100}</td>
 		<!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! --></tr>
 		</#if>
 		<tr style="background-color: #e3e3e3; line-height: 200%;"><!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->

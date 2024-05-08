@@ -359,7 +359,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
         </table>
 <#if record.item?has_content>
 
-<#assign x = 0>
+<#assign amtAcconto = 0>
 <table class="itemtable" style="width: 100%; margin-top: 10px; font-size: 10px"><!-- start items --><#list record.item as item><#if item_index==0>
 <thead>
 	<tr>
@@ -391,7 +391,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
     <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
     <td align="right" colspan="4"><#if item.taxcode!=''>${item.custcol_nexil_if_connected}</#if></td>
 	</tr>
-  <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
+  <#if item.item?starts_with("ACCONTO -")><#assign amtAcconto = amtAcconto + item.amount></#if>
 	</#list><!-- end items --></table>
 
 <hr /></#if>
@@ -529,7 +529,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
              </tr>
              <tr>
                   <td align="right"><b>Acconto</b></td>
-                  <td align="right">${x?string}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+                  <td align="right">${amtAcconto?string}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
              </tr>
              <tr style="background-color: #e3e3e3; line-height: 200%;">
                <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
@@ -545,7 +545,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
   	<tr>
         <td colspan="4">&nbsp;</td>
         <td align="right"><b>Acconto</b></td>
-        <td align="right">${x?string}</td> 
+        <td align="right">${amtAcconto?string}</td> 
 	</tr>
 	<tr>
 	<td colspan="4" style="font-size:9px;">I prezzi potrebbero subire variazioni successivamente alla
