@@ -361,7 +361,7 @@
       </span>
   </td>
 	<!-- <td colspan="9">${item.description}</td> -->
-	<td align="right" colspan="6">${item.rate}</td>
+	<td align="right" colspan="6"><#if item.custcolrate_con_sconto?? && item.custcolrate_con_sconto !=0>${item.custcolrate_con_sconto}<#else>${item.rate}</#if></td>
 	<!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split('(')[1]?split(')')[0]}</#if></td> -->
 	<td align="right" colspan="6"><#if item.item == 'ACCONTO' || item.item == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if></td>
 	<td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(':')[1]}</#if></td>

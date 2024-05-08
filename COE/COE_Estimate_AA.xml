@@ -294,7 +294,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
      <!-- <td style="padding-top: 2px;">${record.custbodyxxns_scadenza}</td> -->
       <td style="padding-top: 2px;">${record.custbodyxxns_schipping_carrier}</td>
       <td style="padding-top: 2px;">${record.record.custbodycustbody1}</td>
-      <td style="padding-top: 2px; font-size:4px;">${record.custbodystampa}</td>
+      <td style="padding-top: 2px; font-size:10px;">${record.custbodystampa}</td>
 	</tr></table>
 <#if record.item?has_content>
   <#assign x = 0>
@@ -333,7 +333,7 @@ In particolare, l'indicazione della tipologia di merce ordinata, la quantità di
             <td align="center" colspan="4" line-height="150%">${item.units}</td>
             <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
             <!-- <td colspan="9">${item.description}</td> -->
-            <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
+            <td align="right" colspan="6"><#if item.custcolprint_no_prince == false><#if item.custcolrate_con_sconto?? && item.custcolrate_con_sconto !=0>${item.custcolrate_con_sconto}<#else>${item.rate}</#if></#if></td>
             <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
             <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>
               <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if>

@@ -378,7 +378,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
   <td colspan="12"><span class="itemname"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if></span></td>
 	<!-- <td colspan="3">${item.options}</td> -->
   	<td colspan="3">${item.units}</td>
-   <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
+   <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false><#if item.custcolrate_con_sconto?? && item.custcolrate_con_sconto !=0>${item.custcolrate_con_sconto}<#else>${item.rate}</#if></#if></td>
     <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
     <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false>
       <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if>
