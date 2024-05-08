@@ -254,6 +254,7 @@
 <#assign y = 0>
 <#assign accIva = 0>
 <#assign depIva = 0>
+
 <table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item@list as item><#if item_index==0>
 <thead>
 	<tr>
@@ -280,20 +281,23 @@
   <#if record.custbodyfatt_stampa_solo_acconto == false ||
          (record.custbodyfatt_stampa_solo_acconto == true &&
          		(item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'))>
-  <tr>
+  <#if  !item.item?starts_with("ACCONTO -") >
+    <tr>
   <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
   <!-- <td align="center" colspan="5">
-    <#if item.custcol_xxns_immagine1@url?starts_with("http")>
-	<img src="${item.custcol_xxns_immagine1@url}" style="height: 20px; width: 30px;"></img>
+    <#if item.custcol_xxns_immagine1?starts_with("http")>
+	<img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
 </#if>
   </td> -->
-    
+   
   <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if></span></td>
   <td align="center" colspan="4" line-height="150%">${item.units}</td>
   <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
   <!-- <td colspan="9">${item.description}</td> -->
     
-    <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
+    <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>
+            <#if item.custcolrate_con_sconto?? && item.custcolrate_con_sconto !=0>${item.custcolrate_con_sconto}<#else>${item.rate}</#if>
+      </#if></td>
     <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
     <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>
       <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if>
@@ -305,7 +309,7 @@
   <td align="right" colspan="7">${item.expectedshipdate}</td>
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
     <td align="right" colspan="6">${item.tax1amt}</td> -->
-	</tr>
+	</tr></#if>
     </#if>
   <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
   <#if item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'><#assign y = y + item.custcolacconto><#assign depIva = item.taxrate1></#if>
