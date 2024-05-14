@@ -22,7 +22,7 @@
         </macro>
       	<macro id="nlfooter">
          	<div align='center'>
-               <table style="padding-top: -5px;">
+               <table style="padding-top: 5px;">
                   <tr>
                     <td>
                       <b>ENERGY DOME S.p.A.</b><br /> www.energydome.com
@@ -32,7 +32,10 @@
                       Legal Office: Viale Abruzzi 94, 20131 Milano (MI), Italy<br />
                       E: info@energydome.com Certified mail: energydome@legalmail.it<br />
                       Fiscal Code &amp; VAT 10791730962 – REA MI-255755<br />
-                      Share Capital: € 188.113,71
+                      Share Capital: € 188.113,71 
+                    </td>
+                    <td style="padding-left: 100px; padding-right: -70px; ">
+                      <pagenumber/> of <totalpages/>
                     </td>
                   </tr>
               </table>
@@ -177,8 +180,8 @@ table.minimalistBlack tfoot td {
 }
 </style>
 </head>
-<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="25pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
-   <p align='center' style="padding-top: 0px; color: red; font-size: 6px;">
+<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="30pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+   <p align='center' style="padding-top: -20px; color: red; font-size: 8px;">
                    Please return a copy of this purchase order signed and stamped for acceptance. Payment will be contingent upon your acceptance
           </p>
   <br /><br />
@@ -190,7 +193,7 @@ table.minimalistBlack tfoot td {
 	</tr>
 	</table>
   <p  style="font-size: 10px;">
-    ENERGY DOME S.p.A. (hereinafter referred to as the 'Contractor'), with reference to its Project: 'ED007 - CO2 BATTERY B.20.200, is hereby pleased to award this 
+    ${record.subsidiary} (hereinafter referred to as the 'Contractor'), with reference to its Project: 'ED007 - CO2 BATTERY B.20.200, is hereby pleased to award this 
 Purchase Order(PO) to your company (hereinafter referred to as the 'Supplier') for the Supply and/or for the services defined under this Purchase Order and the 
 others Contract Documents, in full accordance with the hereinafter stated terms and conditions.
   </p>
@@ -810,7 +813,7 @@ Exceptions, amendments or qualifications to the Purchase Order and/ or to any Co
 withdraw the Purchase Order and to consider it null and void.
      <table class="minimalistBlack">
       <tr>
-        <td><b>ENERGY DOME S.P.A</b><br /><br /><br />________________________________________</td>
+        <td><b>${record.subsidiary}</b><br /><br /><br />________________________________________</td>
         <td><b>SUPPLIER</b><br />(stamp and signature)<br /><br />________________________________________<br /></td>
       </tr>
      </table>
@@ -823,7 +826,7 @@ CONDITIONS OF PURCHASE; 3 (Scope of the Agreement), 4 (Purchase Order), 5 (Suspe
 (Invoicing and payment), 15 (Bank Guarantees), 16 (Warranty)
      <table class="minimalistBlack" align='center'>
       <tr>
-        <td><b>ENERGY DOME S.P.A</b><br /><br /><br />________________________________________</td>
+        <td><b>${record.subsidiary}</b><br /><br /><br />________________________________________</td>
         <td><b>SUPPLIER</b><br />(stamp and signature)<br /><br />________________________________________<br /></td>
       </tr>
      </table>
