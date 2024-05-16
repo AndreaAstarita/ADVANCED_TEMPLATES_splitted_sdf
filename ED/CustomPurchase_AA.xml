@@ -181,6 +181,7 @@ table.minimalistBlack tfoot td {
 </style>
 </head>
 <body header="nlheader" header-height="10%" footer="nlfooter" footer-height="30pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+  <#if record.approvalstatus != "Approved"><p align='right'>DRAFT</p></#if>
    <p align='center' style="padding-top: -20px; color: red; font-size: 8px;">
                    Please return a copy of this purchase order signed and stamped for acceptance. Payment will be contingent upon your acceptance
           </p>
@@ -197,13 +198,13 @@ table.minimalistBlack tfoot td {
 Purchase Order(PO) to your company (hereinafter referred to as the 'Supplier') for the Supply and/or for the services defined under this Purchase Order and the 
 others Contract Documents, in full accordance with the hereinafter stated terms and conditions.
   </p>
-<table style="border: 2px solid #1C6EA4;">
+<table style="border: 2px solid #1C6EA4;  width: 100%; border-collapse: collapse;">
     <tr>
         <td>
             Buyer Name:
         </td>
         <td>
-            ${record.recordcreatedby}
+            ${record.employee}
         </td>
     </tr>
     <tr>
@@ -211,7 +212,7 @@ others Contract Documents, in full accordance with the hereinafter stated terms 
             Purchase Order:
         </td>
         <td>
-            ${record.id}
+            ${record.tranid}
         </td>
     </tr>
     <tr>
@@ -220,6 +221,14 @@ others Contract Documents, in full accordance with the hereinafter stated terms 
         </td>
         <td>
             ${record.trandate}
+        </td>
+    </tr>
+  <tr>
+        <td>
+            Rev. Date:
+        </td>
+        <td>
+          ${nsformat_date(record.lastmodifieddate)}
         </td>
     </tr>
   <tr>
