@@ -189,12 +189,12 @@ table.minimalistBlack tfoot td {
   <table style="width: 100%;">
 	<tr> 
            <td class="addressheader" colspan="10"></td>
-	       <td class="address" colspan="3"><b>${record.billaddress@label}</b></td>
+	       <td class="address" colspan="3"><b>Spett.le/KA</b></td>
 	       <td align="right"  colspan="3">${record.billaddress}</td>
 	</tr>
 	</table>
   <p  style="font-size: 10px;">
-    ${record.subsidiary} (hereinafter referred to as the 'Contractor'), with reference to its Project: 'ED007 - CO2 BATTERY B.20.200, is hereby pleased to award this 
+    ${record.subsidiary} (hereinafter referred to as the 'Contractor'), with reference to its Project: ${record.item[0].projecttask}, is hereby pleased to award this 
 Purchase Order(PO) to your company (hereinafter referred to as the 'Supplier') for the Supply and/or for the services defined under this Purchase Order and the 
 others Contract Documents, in full accordance with the hereinafter stated terms and conditions.
   </p>
@@ -268,7 +268,7 @@ others Contract Documents, in full accordance with the hereinafter stated terms 
             Delivery Address:
         </td>
         <td>
-           campo custom da definire
+          ${record.shipaddress}
         </td>
     </tr>
   <tr>
@@ -308,22 +308,28 @@ in this Purchase Order.
         <#if record.item?has_content>
 
 <table class="itemtable" style="width: 100%;"><!-- start items --><#list record.item as item><#if item_index==0>
+  <#assign ind = item_index+1>
 <thead>
 	<tr>
-	
+	<th colspan="3">N. Riga</th>
 	<th colspan="12">${item.item@label}</th>
-    <th align="center" colspan="3">${item.quantity@label}</th>
-	<th align="right" colspan="4">${item.rate@label}</th>
-	<th align="right" colspan="4">${item.amount@label}</th>
-    <th align="right" colspan="4">${item.expectedreceiptdate@label}</th>
+    <th colspan="12">${item.projecttask@label}</th>
+    <th align="center" colspan="6">${item.quantity@label}</th>
+    <th align="center" colspan="4">${item.units@label}</th>
+	<th align="right" colspan="6">${item.rate@label}</th>
+	<th align="right" colspan="6">${item.amount@label}</th>
+    <th align="right" colspan="7">${item.expectedreceiptdate@label}</th>
 	</tr>
 </thead>
 </#if><tr>
+    <td colspan="3">${ind}</td>
 	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
-    <td align="center" colspan="3" line-height="150%">${item.quantity}</td>
-	<td align="right" colspan="4">${item.rate}</td>
-	<td align="right" colspan="4">${item.amount}</td>
-    <td align="right" colspan="4">${item.expectedreceiptdate}</td>
+    <td colspan="12">${item.projecttask}</td>
+    <td align="center" colspan="6" line-height="150%">${item.quantity}</td>
+    <td align="center" colspan="4" line-height="150%">${item.units}</td>
+	<td align="right" colspan="6">${item.rate}</td>
+	<td align="right" colspan="6">${item.amount}</td>
+    <td align="right" colspan="7">${item.expectedreceiptdate}</td>
 	</tr>
 	</#list><!-- end items --></table>
 </#if><#if record.expense?has_content>
