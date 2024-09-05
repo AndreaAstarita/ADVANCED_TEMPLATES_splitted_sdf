@@ -286,6 +286,9 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 	<td align="right" class="totalboxbot" colspan="5"><b>${record.duedate@label}:</b> ${record.duedate}</td>
 	</tr></table>
 
+
+<!-- <p>prova seriali IF: ${record.item[0].custcol_nexil_if_connected}</p> -->
+    
 <table class="body" style="width: 100%; margin-top: 10px;"><tr>
         <!--<th>${record.terms@label}</th>
         <th>VAT Number</th>
@@ -359,7 +362,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
         </table>
 <#if record.item?has_content>
 
-<#assign amtAcconto = 0>
+<#assign x = 0>
 <table class="itemtable" style="width: 100%; margin-top: 10px; font-size: 10px"><!-- start items --><#list record.item as item><#if item_index==0>
 <thead>
 	<tr>
@@ -371,6 +374,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
 	<th align="right" colspan="6">${item.amount@label}</th>
     <th align="right" colspan="5" style="padding: 10px 6px;">${item.taxcode@label}</th>
     <th align="right" colspan="4" style="padding: 10px 6px;">DDT</th>
+      <!-- <th align="right" colspan="4" style="padding: 10px 6px;">class</th> -->
 	</tr>
 </thead>
 </#if><tr>
@@ -378,7 +382,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
   <td colspan="12"><span class="itemname"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if></span></td>
 	<!-- <td colspan="3">${item.options}</td> -->
   	<td colspan="3">${item.units}</td>
-   <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false><#if item.custcolrate_con_sconto?? && item.custcolrate_con_sconto !=0>${item.custcolrate_con_sconto}<#else>${item.rate}</#if></#if></td>
+   <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
     <!-- <td align="right" colspan="4"><#if (item.price?split("(")[1])??>${item.price?split("(")[1]?split(")")[0]}</#if></td> -->
     <td align="right" colspan="6"><#setting number_format=",##0.00 €"><#setting locale="it_IT"><#if item.custcolprint_no_prince == false>
       <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO' || item.custcolxxns_dispalynamecodcoe == 'DEPOSITO'>${item.custcolacconto}<#else>${item.amount}</#if>
@@ -390,8 +394,9 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
       -->
     <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]} <!-- (${item.taxrate1}) --></#if></td>
     <td align="right" colspan="4"><#if item.taxcode!=''>${item.custcol_nexil_if_connected}</#if></td>
+        <!-- <td align="right" colspan="4"><#if item.taxcode!=''>${item.item.class}</#if></td> -->
 	</tr>
-  <#if item.item?starts_with("ACCONTO -")><#assign amtAcconto = amtAcconto + item.amount></#if>
+  <#if item.item == 'ACCONTO'><#assign x = x + item.amount></#if>
 	</#list><!-- end items --></table>
 
 <hr /></#if>
@@ -529,7 +534,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
              </tr>
              <tr>
                   <td align="right"><b>Acconto</b></td>
-                  <td align="right">${amtAcconto?string}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
+                  <td align="right">${x?string}</td> <!-- TRasformandolo in stringa prende direttamente il formato standard del template: PERFETTO!! -->
              </tr>
              <tr style="background-color: #e3e3e3; line-height: 200%;">
                <!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
@@ -545,7 +550,7 @@ Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulat
   	<tr>
         <td colspan="4">&nbsp;</td>
         <td align="right"><b>Acconto</b></td>
-        <td align="right">${amtAcconto?string}</td> 
+        <td align="right">${x?string}</td> 
 	</tr>
 	<tr>
 	<td colspan="4" style="font-size:9px;">I prezzi potrebbero subire variazioni successivamente alla
@@ -585,7 +590,25 @@ di consegna causati dal produttore.</td>
     </td>
   </tr>
 </table>
-        
+&nbsp;&nbsp;
+
+<table style="width: 100%; margin-top: 10px; font-size: 6px;">
+  <thead>
+        <tr>
+              <th align="center" colspan="6">${record.custbodyxxns_ddt_di_riferimento@label}</th>
+              <th align="center" colspan="8">Seriali</th>
+         </tr>
+  </thead>
+  <tbody>
+          <tr>
+              <td align="center" colspan="6">${record.custbodyxxns_ddt_di_riferimento}</td>
+              <td align="center" colspan="8">${record.custbodyxxns_seriali_wms?trim}</td>
+         </tr>
+  </tbody>
+</table>
+
+
+                
         &nbsp;
         <table border="0" cellpadding="1" cellspacing="1" style="width:100%;">
             <tr>
@@ -657,6 +680,8 @@ di consegna causati dal produttore.</td>
                 </td>
             </tr>
         </table>
+
+  
  <!--  <p style="font-size:8px;">
     Riserva di Proprietà: è inteso che le merci rimarranno di proprietà del venditore fino a che non saranno interamente pagate. In caso di mancato o parziale
 pagamento anche di una sola scadenza la Vostra Ditta si intenderà decaduta dal beneficio del termine sulla dilazione di pagamento che Vi è stata accordata.
