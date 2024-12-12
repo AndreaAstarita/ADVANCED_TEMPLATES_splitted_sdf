@@ -6,9 +6,11 @@
         <#if .locale=="it_IT">
             <#assign l_piva="P.IVA">
                 <#assign l_fis="C.F.">
+                <#assign l_tot = "Totale">
                     <#else>
                         <#assign l_piva="VAT REG">
                             <#assign l_fis="F.C.">
+                            <#assign l_tot = "Total">
         </#if>
         <link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
         <#if .locale=="zh_CN">
@@ -331,7 +333,7 @@
                                     <b>COORDINATE BANCARIE</b><br />
                                     <span style="font-size:11px;">Intestatario / Account Holder: ${record.subsidiary}</span><br />
                                     <span style="font-size:11px;">IBAN: ${record.custbody3}</span><br />
-                                    <span style="font-size:11px;">BIC/SWIFT:</span><br />
+                                    <span style="font-size:11px;">${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift@label}: ${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift}</span><br />
                                     <span style="font-size:11px;">Banca / Bank: ${record.custbody_nexil_ep_sale_companybank}</span>
                             </td>
                             <td class="addressheader" colspan="2" align="right">
