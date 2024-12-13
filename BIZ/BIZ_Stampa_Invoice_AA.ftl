@@ -37,9 +37,9 @@
                                 <b>
                                     ${l_piva}:</b>&nbsp;${subsidiary.federalidnumber}
                                 <br />
-                                <b>
+                                <#--  <b>
                                     ${l_fis}:</b>&nbsp;${subsidiary.custrecord_emea_company_reg_num}
-                                <br />
+                                <br />  -->
                             </span>
                         </td>
                         <td align="right"><span class="title">
@@ -60,8 +60,8 @@
             <macro id="nlfooter">
                 <table class="footer" style="width: 100%;">
                     <tr>
-                        <td>
-                            <barcode codetype="code128" showtext="true" value="${record.tranid}" />
+                        <td colspan="6">
+                            <p style="color: #808080; opacity: 0.7;">Copia di cortesia. Fattura/nota di credito elettronica emessa ai sensi dell'art. 1 D.Lgs 127/2015. Il documento originale sarà a disposizione alternativamente: presso il codice destinatario o indirizzo PEC comunicatoci ovvero nell'area riservata del sito web dell'Agenzia delle Entrate.</p>                            <#--  <barcode codetype="code128" showtext="true" value="${record.tranid}" />  -->
                         </td>
                         <td align="right">
                             <pagenumber /> of
@@ -196,8 +196,8 @@
                 </td>
                 <td class="addressheader" colspan="3">
                     <b>
-                        ${record.entity@label}
-                    </b>: ${record.entity}
+                        ${record.entity.companyname@label}
+                    </b>: ${record.entity.companyname}
                 </td>
                 <#-- <td class="totalboxtop" colspan="5"><b>
                         ${record.total@label?upper_case}
@@ -213,13 +213,14 @@
                     <b>
                         ${record.billaddress@label}
                     </b><br />
+                    ${record.billaddress}
+                    <br />
                     <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''>
                         ${l_piva}: ${record.custbody_nexil_vat_reg_number}
                         <br />
                         <#else> FC: ${record.custbody_nexil_fiscal_code}
                             <br />
                     </#if>
-                    ${record.billaddress}
                 </td>
                 <#-- <td align="right" class="totalboxmid" colspan="5">
                     ${record.total}
@@ -292,10 +293,8 @@
                                                 ${item.taxcode@label}
                                             </p>
                                         </th>
-                                        <th style="width: 82px; height: 1px;">
-                                            <p style="text-align: left;">
+                                        <th align="right" style="width: 82px; height: 1px;">
                                                 ${item.tax1amt@label}
-                                            </p>
                                         </th>
                                         <th align="right" colspan="4" style="width: 63px; height: 1px;">
                                             ${item.grossamt@label}
@@ -313,10 +312,8 @@
                                 <td align="right" colspan="4" style="width: 109px;"><span style="font-size:10px;">
                                         ${item.amount}
                                     </span></td>
-                                <td style="width: 73px;"><span style="font-size:10px;">
-                                        ${item.taxcode}
-                                    </span></td>
-                                <td style="width: 82px;"><span style="font-size:10px;">
+                                <td align="left" style="width: 73px;"><span align="left" style="font-size:10px;">${item.taxcode}</span></td>
+                                <td align="right" style="width: 82px;"><span style="font-size:10px;">
                                         ${item.tax1amt}
                                     </span></td>
                                 <td align="right" colspan="4" style="width: 63px;"><span style="font-size:10px;">
@@ -325,23 +322,101 @@
                         </tr>
                     </#list><!-- end items -->
                 </table>
+                <#macro m_somma_per_tax_code items groupField>
+                    <#local sum=0>
+                    <#local amount_sum=0>
+                    <#local q_sum=0>
+                    <#local tax_sum=0>
+                    <table align="right" style="width: 100%; text-align: right;">
+                    <#local sortedItems=items?sort_by(groupField)>
+                    <#local groupStart=0>
+                    <#list sortedItems as item>
+                        <#-- Get the field value dynamically using groupField -->
+                        <#local fieldValue = item[groupField]>
+                        <#if fieldValue!=''>
+                        <!-- Se ha un solo elemento -->
+                        <#if item?is_first && item?is_last>
+                            <#local sum +=item.amount>
+                            <#local q_sum +=item.quantity>
+                            <#local amount_sum=q_sum*item.rate>
+                            <#local tax_sum+=item.tax1amt>
+                            <tr style="line-height: 100%; font-size: 9px;">
+                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            </td>
+                            <td align="right" colspan="4" style="text-align: right;">
+                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+                            </td>
+                            </tr>
+                        <!-- Se cambio gruppo e non è l'ultimo -->
+                        <#elseif !item?is_last && sortedItems[item_index+1][groupField] !=fieldValue>
+                            <#local sum +=item.amount>
+                            <#local q_sum +=item.quantity>
+                            <#local amount_sum=q_sum*item.rate>
+                            <#local tax_sum+=item.tax1amt>
+                            <tr style="line-height: 100%; font-size: 9px;">
+                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            </td>
+                            <td align="right" colspan="4" style="text-align: right;">
+                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+                            </td>
+                            </tr>
+                            <#local sum=0>
+                            <#local q_sum=0>
+                            <#local amount_sum=0>
+                            <#local tax_sum=0>
+                        <!-- Se non cambio gruppo e non è l'ultimo -->
+                        <#elseif !item?is_last && sortedItems[item_index+1][groupField]==fieldValue>
+                            <#local sum +=item.amount>
+                            <#local tax_sum+=item.tax1amt>
+                            <#if q_sum??><#local q_sum +=item.quantity></#if>
+                            <#local amount_sum=q_sum*item.rate>
+                        <!-- Se non cambio gruppo ed è l'ultimo -->
+                        <#elseif item?is_last && sortedItems[item_index-1][groupField]==fieldValue>
+                            <#local sum +=item.amount>
+                            <#local q_sum +=item.quantity>
+                            <#local amount_sum=q_sum*item.rate>
+                            <#local tax_sum+=item.tax1amt>
+                            <tr style="line-height: 100%; font-size: 9px;">
+                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            </td>
+                            <td align="right" colspan="4" style="text-align: right;">
+                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+                            </td>
+                            </tr>
+                        <!-- Se cambio gruppo ed è l'ultimo -->
+                        <#elseif item?is_last && sortedItems[item_index-1][groupField] !=fieldValue>
+                            <#local sum=item.amount>
+                            <#local q_sum=item.quantity>
+                            <#local amount_sum=q_sum*item.rate>
+                            <#local tax_sum=item.tax1amt>
+                            <tr style="line-height: 100%; font-size: 9px;">
+                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            </td>
+                            <td align="right" colspan="4" style="text-align: right;">
+                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+                            </td>
+                            </tr>
+                        </#if>
+                        </#if>
+                    </#list>
+                    </table>
+                </#macro>
+
+
+                <br />
+                <!-- Come lanciarla -->
+                <@m_somma_per_tax_code record.item 'taxcode';/>
                 <br /><span style="font-size:10px;">
                     <#if record.custbody_nexil_numb_ftxref?contains(" PA ")> <strong> Questa fattura applica lo &quot;Split Payment&quot;, pertanto l&#39;IVA deve essere versata dall&#39;Ente pubblico ai sensi dell&#39;art. 17-ter, DPR n. 633/72.</strong> </#if><br /><#if record.billcountry == 'IT'> Documento privo di valenza fiscale ai sensi dell&#39;art. 21 Dpr 633/72. L&#39;originale &egrave; disponibile all&#39;indirizzo telematico da Lei fornito oppure nella Sua area riservata dell&#39;Agenzia delle Entrate.</#if></span> &nbsp;<br />&nbsp;
-                        <table style=" width: 100%; padding-top: 40;">
-                        <tr>
-                            <td class="addressheader" colspan="3">
-                                    <b>COORDINATE BANCARIE</b><br />
-                                    <span style="font-size:11px;">Intestatario / Account Holder: ${record.subsidiary}</span><br />
-                                    <span style="font-size:11px;">IBAN: ${record.custbody3}</span><br />
-                                    <span style="font-size:11px;">${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift@label}: ${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift}</span><br />
-                                    <span style="font-size:11px;">Banca / Bank: ${record.custbody_nexil_ep_sale_companybank}</span>
-                            </td>
-                            <td class="addressheader" colspan="2" align="right">
-                                <b>NEED HELP?</b><br />
-                                 If you need any help don't hesitate to contact us at administration@bizaway.com
-                            </td>
-                        </tr>
-                        </table>
+                        
                         <#--  <table border=" 0" cellpadding="1" cellspacing="1" style="width:100%;">
                             <tr>
                                 <td style="width: 398px;">
@@ -420,5 +495,20 @@
                             </tr>
                         </#if>
                     </table>
+                    <table style=" width: 100%; padding-top: 40;">
+                        <tr>
+                            <td class="addressheader" colspan="3">
+                                    <b>COORDINATE BANCARIE</b><br />
+                                    <span style="font-size:11px;">Intestatario / Account Holder: ${record.subsidiary}</span><br />
+                                    <span style="font-size:11px;">IBAN: ${record.custbody3}</span><br />
+                                    <span style="font-size:11px;">${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift@label}: ${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift}</span><br />
+                                    <span style="font-size:11px;">Banca / Bank: ${record.custbody_nexil_ep_sale_companybank}</span>
+                            </td>
+                            <td class="addressheader" colspan="2" align="right">
+                                <b>NEED HELP?</b><br />
+                                 If you need any help don't hesitate to contact us at administration@bizaway.com
+                            </td>
+                        </tr>
+                        </table>
     </body>
 </pdf>
