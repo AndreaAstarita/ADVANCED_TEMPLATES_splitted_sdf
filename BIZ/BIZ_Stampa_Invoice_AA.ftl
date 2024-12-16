@@ -6,11 +6,22 @@
         <#if .locale=="it_IT">
             <#assign l_piva="P.IVA">
                 <#assign l_fis="C.F.">
-                <#assign l_tot = "Totale">
-                    <#else>
-                        <#assign l_piva="VAT REG">
-                            <#assign l_fis="F.C.">
-                            <#assign l_tot = "Total">
+
+                <#assign l_item = "Elementi">
+                <#assign l_amount="Imponibile">
+                <#assign l_taxcode = "Codice Imposta">
+                <#assign l_amount_iva = "Importo IVA">
+                <#assign l_gross_amount="Totale">
+                
+        <#else>
+                <#assign l_piva="VAT REG">
+                <#assign l_fis="F.C.">
+
+                <#assign l_item = "Items">
+                <#assign l_amount="Taxable income">
+                <#assign l_taxcode = "Tax code">
+                <#assign l_amount_iva = "VAT Amount">
+                <#assign l_gross_amount="Total">
         </#if>
         <link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
         <#if .locale=="zh_CN">
@@ -92,7 +103,7 @@
             font-size: 8pt;
             vertical-align: middle;
             padding: 5px 6px 3px;
-            background-color: #e3e3e3;
+            <#--  background-color: #e3e3e3;  -->
             color: #333333;
         }
 
@@ -278,31 +289,36 @@
                     <#list sorted_items as item>
                         <#if item_index==0>
                             <thead>
-                                <tr>
+                                <tr style="border-bottom: 1px solid black;">
                                     <#-- <th align="center" colspan="3" style="width: 79px; height: 1px;">
                                         ${item.quantity@label}
                                         </th> -->
+                                        <#--  <#assign l_item = "Items">
+                                                <#assign l_amount="Taxable income">
+                                                <#assign l_taxcode = "Tax code">
+                                                <#assign l_amount_iva = "VAT Amount">
+                                                <#assign l_gross_amount="Total">  -->
                                         <th colspan="12" style="width: 224px; height: 1px;">
-                                            ${item.description@label}
+                                            <#--  ${item.description@label}  --> ${l_item}
                                         </th>
                                         <th align="right" colspan="4" style="width: 109px; height: 1px;">
-                                            ${item.amount@label}
+                                            <#--  ${item.amount@label}  --> ${l_amount}
                                         </th>
                                         <th style="width: 73px; height: 1px;">
                                             <p style="text-align: left;">
-                                                ${item.taxcode@label}
+                                                <#--  ${item.taxcode@label}  --> ${l_taxcode}
                                             </p>
                                         </th>
                                         <th align="right" style="width: 82px; height: 1px;">
-                                                ${item.tax1amt@label}
+                                                <#--  ${item.tax1amt@label}  --> ${l_amount_iva}
                                         </th>
                                         <th align="right" colspan="4" style="width: 63px; height: 1px;">
-                                            ${item.grossamt@label}
+                                            <#--  ${item.grossamt@label}  --> ${l_gross_amount}
                                         </th>
                                 </tr>
                             </thead>
                         </#if>
-                        <tr>
+                        <tr style="border-bottom: 1px solid black;">
                             <#-- <td align="center" colspan="3" line-height="150%" style="width: 79px;"><span style="font-size:10px;">
                                     ${item.quantity}
                                 </span></td> -->
@@ -342,7 +358,7 @@
                             <#local tax_sum+=item.tax1amt>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                                <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
@@ -357,7 +373,7 @@
                             <#local tax_sum+=item.tax1amt>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                                <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
@@ -382,7 +398,7 @@
                             <#local tax_sum+=item.tax1amt>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                                <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
@@ -397,7 +413,7 @@
                             <#local tax_sum=item.tax1amt>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                                <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
