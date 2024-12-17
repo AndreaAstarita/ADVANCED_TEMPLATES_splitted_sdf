@@ -157,7 +157,7 @@
         <macro id="nlfooter">
         <table style="width: 100%; padding-top: 40;">
           	<tr>
-             <td colspan="4" style="font-size: 8pt; padding: 6px 0 2px; color: #333333;"><span style="font-size:7px;">Secondo le condizioni generali di vendita e fornitura a tergo (versione 01-2011 e successive modifiche) le classi di potenza dei moduli fotovoltaici potrebbero subire variazioni in funzione della disponibilità del produttore contemplando un margine di tolleranza di +/- 10 W<br /><b>Coenergia S.r.l. a Socio Unico: Sede Operativa Strada Pavesa, 13 Bondeno di Gonzaga (MN) Italy | Sede Legale Foro Bonaparte, 55 Milano (MI) Italy Tel. +39 0376 598512 | Fax. +39 0376 19. 999.91 | www.coenergia.com | info@coenergia.com P.Iva 02199360203 | R.E.A. : MI-2640157 Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulatori: IT17030P00004387 Eco-Contributo CONAI, RAEE e RiPA assolto ove dovuto</b></span></td>
+             <td colspan="4" style="font-size: 8pt; padding: 6px 0 2px; color: #333333;"><span style="font-size:7px;">Secondo le condizioni generali di vendita e fornitura a tergo (versione 01-2011 e successive modifiche) le classi di potenza dei moduli fotovoltaici potrebbero subire variazioni in funzione della disponibilità del produttore contemplando un margine di tolleranza di +/- 10 W<br /><b>Coenergia S.r.l. a Socio Unico: Sede Operativa: Via Bondeno Est 3 - 46023 Bondeno di Gonzaga (MN) Italy | Sede Legale: Foro Buonaparte 55 - 20121 Milano (MI) Italy Tel. +39 0376 598512 | Fax. +39 0376 19. 999.91 | www.coenergia.com | info@coenergia.com P.Iva 02199360203 | R.E.A. : MI-2640157 Iscrizione registro AEE: IT14040000008371 | Iscrizione Registro Pile e Accumulatori: IT17030P00004387 Eco-Contributo CONAI, RAEE e RiPA assolto ove dovuto</b></span></td>
               <td colspan="2" style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;"><b style="font-size:9px;">Per Accettazione:</b><br /><span style="font-size:7px;">La presente conferma d’ordine dovrà essere Timbrata e firmata in tutte le pagine che la Compongono, comprese le condizioni di vendita Allegate, e trasmessa a Coenergia entro 3 giorni lavorativi data emissione. In caso Contrario la conferma d’ordine sarà ritenuta Nulla Compilare e firmare la “Richiesta di applicazione dell’Iva ad aliquota ridotta” quando dovuto.</span></td>
             </tr>
     	</table>
@@ -324,13 +324,18 @@
 	<img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
 </#if>
   </td> -->
-   
-  <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if></span></td>
+  
+  <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if>
+  <#if item.item?lower_case?contains("mark up")>
+      MARKUP TROVATO    
+  </#if>
+
+  </span></td>
   <td align="center" colspan="4" line-height="150%">${item.units}</td>
   <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
   <!-- <td colspan="9">${item.description}</td> -->
     
-    <td align="right" colspan="6">${item.rate}</td>
+    <td align="right" colspan="6"><#if item.custcolprint_no_prince == false>${item.rate}</#if></td>
       <#assign percentuale1 = item.custcolxxns_so_discount_1 * 100>
       <#assign percentuale2 = item.custcolxxns_so_discount_2 * 100>
               <td align="right" colspan="6">${percentuale1?string("0.##")}%</td>
@@ -356,6 +361,7 @@
       accIva = ${accIva}
     </p> -->
 <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" /></#if>
+
 <#macro m_somma_per_tax_code items groupField>
     <#local sum=0>
     <#local amount_sum=0>
@@ -559,7 +565,47 @@
                 </td>
             </tr>
         </table>
-<br /><br /><br /><br />
+<table border="0" cellpadding="1" cellspacing="1" style="width:100%;">
+    <tr>
+        <td style="width: 398px;">
+            </td>
+    </tr>
+    <tr>
+        <td style="width: 398px;">
+            <table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
+                <tr>
+                    <td><span style="font-size:11px;">Metodo di spedizione</span></td>
+                    <td><span style="font-size:11px;">${record.custbodycustbody1}</span></td>
+                </tr>
+                <tr>
+                    <td><span style="font-size:11px;">Spedizioniere</span></td>
+                    <td><span style="font-size:11px;">${record.custbodyxxns_schipping_carrier}</span></td>
+                </tr>
+                <tr>
+                    <td><span style="font-size:11px;">Informazioni per la consegna</span></td>
+                    <td style="color: red;"><span style="font-size:11px;">${record.custbodyxxns_coe_bf_info_cons}</span></td>
+                </tr>
+                <tr>
+                    <td><span style="font-size:11px;">Preavviso telefonico</span></td>
+                    <td style="color: red;"><span style="font-size:11px;">${record.custbodyxxns_coe_bf_preav_tel}</span></td>
+                </tr>
+                <tr>
+                    <td><span style="font-size:11px;">Flag transpallet</span></td>
+                    <td style="color: red;"><span style="font-size:11px;">${record.custbodyxxns_coe_bf_trnsplt}</span></td>
+                </tr>
+                <tr>
+                    <td><span style="font-size:11px;">Sponda idraulica</span></td>
+                    <td style="color: red;"><span style="font-size:11px;">${record.custbodyxxns_coe_bf_sponda_idraulica}</span></td>
+                </tr>
+                <tr>
+                    <td><span style="font-size:11px;">Altre note</span></td>
+                    <td style="color: red;"><span style="font-size:11px;">${record.custbodyxxns_coe_bf_othernotes}</span></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+  <br /><br /><br /><br />
   
  <b>CONDIZIONI GENERALI DI VENDITA – Versione 01/2022</b>
     <ol style="list-style-type: none; font-size: 10px;">
