@@ -1,5 +1,5 @@
 <#macro m_riproporziona_markup items markup>
-    <#assign riproporzioni=[]>
+    <#assign recordDaRiproporzionare=[]>
         <#assign percentuali=[]>
             <table style="width: 100%; margin-top: 10px;">
                 <!-- start items -->
@@ -56,61 +56,63 @@ ${item.item}
                         (record.custbodyfatt_stampa_solo_acconto==true &&
                         (item.custcolxxns_dispalynamecodcoe=='ACCONTO' || item.custcolxxns_dispalynamecodcoe=='DEPOSITO' ))>
                         <#if !item.item?starts_with("ACCONTO -")>
-                        <!-- CASO 1: tutto bene, nessun markup -->
-                            <#if item.item?lower_case?contains("mark up") && record.item[item_index-1]
+                            <!-- CASO 1: tutto bene, nessun markup -->
+                            <#if !(item.item?lower_case?contains("mark up")) && record.item[item_index-1]
                                 !="Subtotal">
-                            <!-- CASO 2: markup su record singolo -->
+                                
+                                <#assign recordDaRiproporzionare=recordDaRiproporzionare + [item.value]>
+
+                                    <!-- CASO 2: markup su record singolo -->
                             <#elseif item.item?lower_case?contains("mark up") && record.item[item_index-1]
-                                !="Subtotal">
-                                CASO 2
-                                <tr>
-                                    <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
-                                            <#if record.item[item_index-1].description?? && record.item[item_index-1].description !="">
-                                                ${record.item[item_index-1].custcolxxns_dispalynamecodcoe} - ${record.item[item_index-1].description}
-                                                <#else>
-                                                    ${record.item[item_index-1].item}
-                                            </#if>
-                                        </span></td>
-                                    <td align="center" colspan="4" line-height="150%">
-                                        ${record.item[item_index-1].units}
-                                    </td>
-                                    <td align="center" colspan="5" line-height="150%">
-                                        ${record.item[item_index-1].quantity?string.number}
-                                    </td>
-                                    <td align="right" colspan="6">
-                                        <#if record.item[item_index-1].custcolprint_no_prince==false>
-                                            ${record.item[item_index-1].rate + item.rate}
-                                        </#if>
-                                    </td>
-                                    <#assign percentuale1=record.item[item_index-1].custcolxxns_so_discount_1 * 100>
-                                        <#assign percentuale2=record.item[item_index-1].custcolxxns_so_discount_2 * 100>
-                                            <td align="right" colspan="6">
-                                                ${percentuale1?string("0.##")}%</td>
-                                            <td align="right" colspan="6">
-                                                ${percentuale2?string("0.##")}%</td>
-                                            <td align="right" colspan="6">
-                                                <#setting number_format=",##0.00 €">
-                                                    <#if record.item[item_index-1].custcolprint_no_prince==false>
-                                                        <#if record.item[item_index-1].custcolxxns_dispalynamecodcoe=='ACCONTO' || record.item[item_index-1].custcolxxns_dispalynamecodcoe=='DEPOSITO'>
-                                                            ${record.item[item_index-1].custcolacconto + item.custcolacconto}
-                                                            <#else>
-                                                                ${record.item[item_index-1].amount + item.amount}
-                                                        </#if>
+                                        !="Subtotal">
+                                        CASO 2
+                                        <tr>
+                                            <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
+                                                    <#if record.item[item_index-1].description?? && record.item[item_index-1].description !="">
+                                                        ${record.item[item_index-1].custcolxxns_dispalynamecodcoe} - ${record.item[item_index-1].description}
+                                                        <#else>
+                                                            ${record.item[item_index-1].item}
                                                     </#if>
+                                                </span></td>
+                                            <td align="center" colspan="4" line-height="150%">
+                                                ${record.item[item_index-1].units}
                                             </td>
-                                            <td align="right" colspan="3">
-                                                <#if record.item[item_index-1].taxcode!=''>
-                                                    ${record.item[item_index-1].taxcode?split(":")[1]}
+                                            <td align="center" colspan="5" line-height="150%">
+                                                ${record.item[item_index-1].quantity?string.number}
+                                            </td>
+                                            <td align="right" colspan="6">
+                                                <#if record.item[item_index-1].custcolprint_no_prince==false>
+                                                    ${record.item[item_index-1].rate + item.rate}
                                                 </#if>
                                             </td>
-                                            <td align="right" colspan="7">
-                                                ${record.item[item_index-1].expectedshipdate}
-                                            </td>
-                                </tr>
-                                <!-- CASO 3: MARKUP SU PIù RIGHE -->
-                                <#elseif item.item?lower_case?contains("mark up") && record.item[item_index-1]=="Subtotal">
-
-                                    <#elseif>
+                                            <#assign percentuale1=record.item[item_index-1].custcolxxns_so_discount_1 * 100>
+                                                <#assign percentuale2=record.item[item_index-1].custcolxxns_so_discount_2 * 100>
+                                                    <td align="right" colspan="6">
+                                                        ${percentuale1?string("0.##")}%</td>
+                                                    <td align="right" colspan="6">
+                                                        ${percentuale2?string("0.##")}%</td>
+                                                    <td align="right" colspan="6">
+                                                        <#setting number_format=",##0.00 €">
+                                                            <#if record.item[item_index-1].custcolprint_no_prince==false>
+                                                                <#if record.item[item_index-1].custcolxxns_dispalynamecodcoe=='ACCONTO' || record.item[item_index-1].custcolxxns_dispalynamecodcoe=='DEPOSITO'>
+                                                                    ${record.item[item_index-1].custcolacconto + item.custcolacconto}
+                                                                    <#else>
+                                                                        ${record.item[item_index-1].amount + item.amount}
+                                                                </#if>
+                                                            </#if>
+                                                    </td>
+                                                    <td align="right" colspan="3">
+                                                        <#if record.item[item_index-1].taxcode!=''>
+                                                            ${record.item[item_index-1].taxcode?split(":")[1]}
+                                                        </#if>
+                                                    </td>
+                                                    <td align="right" colspan="7">
+                                                        ${record.item[item_index-1].expectedshipdate}
+                                                    </td>
+                                        </tr>
+                                        <!-- CASO 3: MARKUP SU PIù RIGHE -->
+                                        <#elseif item.item?lower_case?contains("mark up") && record.item[item_index-1]=="Subtotal">
+                                            <#elseif>
                             </#if>
                             <tr>
                                 <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
