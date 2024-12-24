@@ -283,6 +283,12 @@
             </tr>
             </table> -->
             <#if record.item?has_content>
+                <#setting number_format=",##0.00"><#setting locale="it_IT">
+                <#if record.custbody_tasso_cambio != 1>
+                    <#assign subtotal_calc = 0>
+                    <#assign total_calc = 0>
+                    <#assign taxtotal_calc = 0>
+                </#if>
                 <table class="itemtable" style="width: 100%; margin-top: 10px;">
                     <!-- start items -->
                     <#assign sorted_items = record.item?sort_by("taxcode")?reverse>
@@ -319,21 +325,23 @@
                             </thead>
                         </#if>
                         <tr style="border-bottom: 1px solid black;">
-                            <#-- <td align="center" colspan="3" line-height="150%" style="width: 79px;"><span style="font-size:10px;">
-                                    ${item.quantity}
-                                </span></td> -->
+                            <#if record.custbody_tasso_cambio != 1>
+                                <#assign subtotal_calc += (item.amount*record.custbody_tasso_cambio)>
+                                <#assign total_calc += (item.grossamt*record.custbody_tasso_cambio)>
+                                <#assign taxtotal_calc += (item.tax1amt*record.custbody_tasso_cambio)>
+                            </#if>
                                 <td colspan="12" style="width: 224px;"><span style="font-size:10px;">
                                         ${item.description}
                                     </span></td>
                                 <td align="right" colspan="4" style="width: 109px;"><span style="font-size:10px;">
-                                        ${item.amount}
+                                        ${item.amount*record.custbody_tasso_cambio}
                                     </span></td>
                                 <td align="left" style="width: 73px;"><span align="left" style="font-size:10px;">${item.taxcode}</span></td>
                                 <td align="right" style="width: 82px;"><span style="font-size:10px;">
-                                        ${item.tax1amt}
+                                        ${item.tax1amt*record.custbody_tasso_cambio}
                                     </span></td>
                                 <td align="right" colspan="4" style="width: 63px;"><span style="font-size:10px;">
-                                        ${item.grossamt}
+                                        ${item.grossamt*record.custbody_tasso_cambio}
                                     </span></td>
                         </tr>
                     </#list><!-- end items -->
@@ -352,31 +360,31 @@
                         <#if fieldValue!=''>
                         <!-- Se ha un solo elemento -->
                         <#if item?is_first && item?is_last>
-                            <#local sum +=item.amount>
+                            <#local sum +=(item.amount*record.custbody_tasso_cambio)>
                             <#local q_sum +=item.quantity>
-                            <#local amount_sum=q_sum*item.rate>
-                            <#local tax_sum+=item.tax1amt>
+                            <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
+                            <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
                         <!-- Se cambio gruppo e non è l'ultimo -->
                         <#elseif !item?is_last && sortedItems[item_index+1][groupField] !=fieldValue>
-                            <#local sum +=item.amount>
+                            <#local sum +=(item.amount*record.custbody_tasso_cambio)>
                             <#local q_sum +=item.quantity>
-                            <#local amount_sum=q_sum*item.rate>
-                            <#local tax_sum+=item.tax1amt>
+                            <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
+                            <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
@@ -386,37 +394,37 @@
                             <#local tax_sum=0>
                         <!-- Se non cambio gruppo e non è l'ultimo -->
                         <#elseif !item?is_last && sortedItems[item_index+1][groupField]==fieldValue>
-                            <#local sum +=item.amount>
-                            <#local tax_sum+=item.tax1amt>
+                            <#local sum +=(item.amount*record.custbody_tasso_cambio)>
+                            <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
                             <#if q_sum??><#local q_sum +=item.quantity></#if>
-                            <#local amount_sum=q_sum*item.rate>
+                            <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
                         <!-- Se non cambio gruppo ed è l'ultimo -->
                         <#elseif item?is_last && sortedItems[item_index-1][groupField]==fieldValue>
-                            <#local sum +=item.amount>
+                            <#local sum +=(item.amount*record.custbody_tasso_cambio)>
                             <#local q_sum +=item.quantity>
-                            <#local amount_sum=q_sum*item.rate>
-                            <#local tax_sum+=item.tax1amt>
+                            <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
+                            <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
                         <!-- Se cambio gruppo ed è l'ultimo -->
                         <#elseif item?is_last && sortedItems[item_index-1][groupField] !=fieldValue>
-                            <#local sum=item.amount>
+                            <#local sum=(item.amount*record.custbody_tasso_cambio)>
                             <#local q_sum=item.quantity>
-                            <#local amount_sum=q_sum*item.rate>
-                            <#local tax_sum=item.tax1amt>
+                            <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
+                            <#local tax_sum=(item.tax1amt*record.custbody_tasso_cambio)>
                             <tr style="line-height: 100%; font-size: 9px;">
                             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
@@ -481,7 +489,11 @@
                                     ${record.subtotal@label}
                                 </b></td>
                             <td align="right">
+                            <#if record.custbody_tasso_cambio != 1>
+                                ${subtotal_calc}
+                            <#else>
                                 ${record.subtotal}
+                            </#if>
                             </td>
                         </tr>
                         <tr>
@@ -489,7 +501,11 @@
                             <td align="right"><b>
                                     ${record.taxtotal@label} (${record.taxrate}%)</b></td>
                             <td align="right">
+                            <#if record.custbody_tasso_cambio != 1>
+                                ${taxtotal_calc}
+                            <#else>
                                 ${record.taxtotal}
+                            </#if>
                             </td>
                         </tr>
                         <tr class="totalrow">
@@ -498,16 +514,24 @@
                                     ${record.total@label}
                                 </b></td>
                             <td align="right">
+                            <#if record.custbody_tasso_cambio != 1>
+                                ${total_calc}
+                            <#else>
                                 ${record.total}
+                            </#if>
                             </td>
                         </tr>
                         <#if record.custbody_nexil_numb_ftxref?contains(" PA ")>
-	<tr class=" totalrow">
-                            <td background-color="#ffffff" colspan="4">&nbsp;</td>
-                            <td align="right"><b>Tot pay amount</b></td>
-                            <td align="right">
-                                ${record.subtotal}
-                            </td>
+	                        <tr class=" totalrow">
+                                <td background-color="#ffffff" colspan="4">&nbsp;</td>
+                                <td align="right"><b>Tot pay amount</b></td>
+                                <td align="right">
+                                <#if record.custbody_tasso_cambio != 1>
+                                    ${subtotal_calc}
+                                <#else>
+                                    ${record.subtotal}
+                                </#if>
+                                </td>
                             </tr>
                         </#if>
                     </table>
