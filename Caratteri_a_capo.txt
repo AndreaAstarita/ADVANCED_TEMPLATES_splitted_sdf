@@ -1,0 +1,4 @@
+Negli Advanced_Template il carattere \n delle stringhe delle form, viene interpretato come <br />
+e quindi per suddividere per quel carattere una stringa dobbiamo utilizzare:
+<#assign lines = record.custbody_text_message?split("<br />")>
+Poi lo utilizziamo come lista normale.
