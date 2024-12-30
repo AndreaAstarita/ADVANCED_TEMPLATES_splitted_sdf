@@ -515,7 +515,7 @@ ${item.tax1amt}
       x = ${x}
       accIva = ${accIva}
     </p> -->
-                  <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" />
+    <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" />
         </#if>
         <#macro m_somma_per_tax_code items groupField>
           <#local sum=0>
