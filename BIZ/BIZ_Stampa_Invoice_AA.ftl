@@ -36,6 +36,22 @@
                 <#assign l_taxcode = "Codice Imposta">
                 <#assign l_amount_iva = "Importo IVA">
                 <#assign l_gross_amount="Totale">
+                <#assign l_bank_details="COORDINATE BANCARIE">
+                <#assign l_benefit="Beneficiario">
+                <#assign l_bank="Banca">
+                <#assign l_help="BISOGNO DI AIUTO?">
+                <#assign l_help_descr="Se hai bisogno di aiuto o di qualsiasi chiarimento, non esitare a contattarci tramite administration@bizaway.com">
+
+                <#assign l_n_fattura="NUMERO FATTURA">
+                <#assign l_d_emissione="DATA DI EMISSIONE">
+                <#assign l_d_scadenza="DATA DI SCADENZA">
+                <#assign l_profilo_fatt="PROFILO DI FATTURAZIONE">
+                <#assign l_dest="DESTINATARIO">
+                <#assign l_tot="TOTALE">
+                <#assign l_SUBtot="TOTALE IMPONIBILE">
+                <#assign l_taxTot="TOTALE IMPOSTA">
+                <#assign l_title="FATTURA">
+
         <#else>
                 <#assign l_piva="VAT REG">
                 <#assign l_fis="F.C.">
@@ -44,6 +60,20 @@
                 <#assign l_taxcode = "Tax code">
                 <#assign l_amount_iva = "VAT Amount">
                 <#assign l_gross_amount="Total">
+                <#assign l_bank_details="BANK DETAILS">
+                <#assign l_benefit="Beneficiary">
+                <#assign l_bank="Bank">
+                <#assign l_help="NEED HELP?">
+                <#assign l_help_descr="If you need any help don't hesitate to contact us at administration@bizaway.com">
+                <#assign l_n_fattura="INVOICE NUMBER">
+                <#assign l_d_emissione="ISSUE DATE">
+                <#assign l_d_scadenza="DUE DATE">
+                <#assign l_profilo_fatt="INVOICE PROFILE">
+                <#assign l_dest="RECIPIENT">
+                <#assign l_tot="TOTAL">
+                <#assign l_SUBtot="SUB TOTAL">
+                <#assign l_taxTot="TAX TOTAL">
+                <#assign l_title="INVOICE">
         </#if>
         
 
@@ -79,7 +109,7 @@
                             </span>
                         </td>
                         <td align="right"><span class="title">
-                                ${record@title}
+                                ${l_title}
                             </span></td>
                     </tr>
                     <tr>
@@ -96,9 +126,11 @@
             <macro id="nlfooter">
                 <table class="footer" style="width: 100%;">
                     <tr>
+                    <#if country=="Italy">
                         <td colspan="6">
                             <p style="color: #808080; opacity: 0.7;">Copia di cortesia. Fattura/nota di credito elettronica emessa ai sensi dell'art. 1 D.Lgs 127/2015. Il documento originale sarà a disposizione alternativamente: presso il codice destinatario o indirizzo PEC comunicatoci ovvero nell'area riservata del sito web dell'Agenzia delle Entrate.</p>                            <#--  <barcode codetype="code128" showtext="true" value="${record.tranid}" />  -->
                         </td>
+                    </#if>
                         <td align="right">
                             <pagenumber /> of
                             <totalpages />
@@ -227,13 +259,13 @@
             <tr>
                 <td class="addressheader" colspan="3"><b>
                         <b>
-                            ${record.tranid@label}:</b>
+                            ${l_n_fattura}:</b>
                         ${record.tranid}
                     </b>
                 </td>
                 <td class="addressheader" colspan="3">
                     <b>
-                        ${record.entity.companyname@label}
+                        ${l_profilo_fatt}
                     </b>: ${record.entity.companyname}
                 </td>
                 <#-- <td class="totalboxtop" colspan="5"><b>
@@ -243,12 +275,12 @@
             <tr>
                 <td class="addressheader" colspan="3">
                     <b>
-                        ${record.trandate@label}:</b>
+                        ${l_d_emissione}:</b>
                     ${record.trandate}
                 </td>
                 <td class="addressheader" colspan="3" rowspan="2">
                     <b>
-                        ${record.billaddress@label}
+                        ${l_dest}
                     </b><br />
                     ${record.billaddress}
                     <br />
@@ -265,7 +297,7 @@
             </tr>
             <tr>
                 <td class="addressheader" colspan="3" rowspan="2"><b>
-                        ${record.duedate@label}:</b>
+                        ${l_d_scadenza}:</b>
                     ${record.duedate}
                 </td>
             </tr>
@@ -554,7 +586,7 @@
                         <tr>
                             <td colspan="4">&nbsp;</td>
                             <td align="right"><b>
-                                    ${record.subtotal@label}
+                                    ${l_SUBtot}
                                 </b></td>
                             <td align="right">
                             <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
@@ -567,7 +599,7 @@
                         <tr>
                             <td colspan="4">&nbsp;</td>
                             <td align="right"><b>
-                                    ${record.taxtotal@label} (${record.taxrate}%)</b></td>
+                                    ${l_taxTot}</b></td>
                             <td align="right">
                             <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
                                 ${taxtotal_calc}
@@ -579,7 +611,7 @@
                         <tr class="totalrow">
                             <td background-color="#ffffff" colspan="4">&nbsp;</td>
                             <td align="right"><b>
-                                    ${record.total@label}
+                                    ${l_tot}
                                 </b></td>
                             <td align="right">
                             <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
@@ -606,15 +638,15 @@
                     <table style=" width: 100%; padding-top: 40;">
                         <tr>
                             <td class="addressheader" colspan="3">
-                                    <b>COORDINATE BANCARIE</b><br />
-                                    <span style="font-size:11px;">Intestatario / Account Holder: ${record.subsidiary}</span><br />
+                                    <b>${l_bank_details}</b><br />
+                                    <span style="font-size:11px;">${l_benefit}: ${record.subsidiary}</span><br />
                                     <span style="font-size:11px;">IBAN: ${record.custbody3}</span><br />
                                     <span style="font-size:11px;">${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift@label}: ${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift}</span><br />
-                                    <span style="font-size:11px;">Banca / Bank: ${record.custbody_nexil_ep_sale_companybank}</span>
+                                    <span style="font-size:11px;">${l_bank}: ${record.custbody_nexil_ep_sale_companybank}</span>
                             </td>
                             <td class="addressheader" colspan="2" align="right">
-                                <b>NEED HELP?</b><br />
-                                 If you need any help don't hesitate to contact us at administration@bizaway.com
+                                <b>${l_help}</b><br />
+                                 ${l_help_descr}
                             </td>
                         </tr>
                         </table>
