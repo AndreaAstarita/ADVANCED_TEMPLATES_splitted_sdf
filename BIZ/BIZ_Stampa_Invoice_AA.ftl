@@ -254,6 +254,11 @@
     </head>
 
     <body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+    <#if record.entity.custentity_xxns_cust_exch_rate?? && record.entity.custentity_xxns_cust_exch_rate != 0>
+        <#assign tasso_cambio = record.entity.custentity_xxns_cust_exch_rate>
+    <#else>
+        <#assign tasso_cambio = record.custbody_tasso_cambio>
+    </#if>
 
         <table style="width: 100%; padding-top: 40;">
             <tr>
@@ -345,8 +350,12 @@
             </tr>
             </table> -->
             <#if record.item?has_content>
-                <#setting number_format=",##0.00"><#setting locale="it_IT">
-                <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
+                 <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
+                                    <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
+                                <#else>
+                                    <#setting number_format=",##0.0 0€">
+                                </#if><#setting locale="it_IT">
+                <#if tasso_cambio != 1 && tasso_cambio != 0>
                     <#assign subtotal_calc = 0>
                     <#assign total_calc = 0>
                     <#assign taxtotal_calc = 0>
@@ -387,27 +396,27 @@
                             </thead>
                         </#if>
                         <tr style="border-bottom: 1px solid black;">
-                            <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
-                                <#assign subtotal_calc += (item.amount*record.custbody_tasso_cambio)>
-                                <#assign total_calc += (item.grossamt*record.custbody_tasso_cambio)>
-                                <#assign taxtotal_calc += (item.tax1amt*record.custbody_tasso_cambio)>
+                            <#if tasso_cambio != 1 && tasso_cambio != 0>
+                                <#assign subtotal_calc += (item.amount*tasso_cambio)>
+                                <#assign total_calc += (item.grossamt*tasso_cambio)>
+                                <#assign taxtotal_calc += (item.tax1amt*tasso_cambio)>
                             </#if>
                                 <td colspan="12" style="width: 224px;"><span style="font-size:10px;">
                                         ${item.description}
                                     </span></td>
                                 <td align="right" colspan="4" style="width: 109px;"><span style="font-size:10px;">
-                                         <#if record.custbody_tasso_cambio != 0>${item.amount*record.custbody_tasso_cambio}
+                                         <#if tasso_cambio != 0>${item.amount*tasso_cambio}
                                          <#else>${item.amount}
                                          </#if>
                                     </span></td>
-                                <td align="left" style="width: 73px;"><span align="left" style="font-size:10px;">${item.taxcode}</span></td>
+                                <td align="left" style="width: 73px;"><span align="left" style="font-size:10px;">${item.custcol_xxns_descrizione_iva}</span></td>
                                 <td align="right" style="width: 82px;"><span style="font-size:10px;">
-                                         <#if record.custbody_tasso_cambio != 0>${item.tax1amt*record.custbody_tasso_cambio}
+                                         <#if tasso_cambio != 0>${item.tax1amt*tasso_cambio}
                                          <#else>${item.tax1amt}
                                          </#if>
                                     </span></td>
                                 <td align="right" colspan="4" style="width: 63px;"><span style="font-size:10px;">
-                                        <#if record.custbody_tasso_cambio != 0>${item.grossamt*record.custbody_tasso_cambio}
+                                        <#if tasso_cambio != 0>${item.grossamt*tasso_cambio}
                                         <#else>${item.grossamt}
                                          </#if>
                                     </span></td>
@@ -428,10 +437,10 @@
                         <#if fieldValue!=''>
                         <!-- Se ha un solo elemento -->
                         <#if item?is_first && item?is_last>
-                            <#if record.custbody_tasso_cambio != 0>
-                                <#local sum +=(item.amount*record.custbody_tasso_cambio)>
-                                <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
-                                <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
+                            <#if tasso_cambio != 0>
+                                <#local sum +=(item.amount*tasso_cambio)>
+                                <#local amount_sum=q_sum*(item.rate*tasso_cambio)>
+                                <#local tax_sum+=(item.tax1amt*tasso_cambio)>
                             <#else>
                                 <#local sum +=(item.amount)>
                                 <#local amount_sum=q_sum*(item.rate)>
@@ -443,16 +452,20 @@
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
+                                 <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
+                                    <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
+                                <#else>
+                                    <#setting number_format=",##0.0 0€">
+                                </#if><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
                         <!-- Se cambio gruppo e non è l'ultimo -->
                         <#elseif !item?is_last && sortedItems[item_index+1][groupField] !=fieldValue>
-                            <#if record.custbody_tasso_cambio != 0>
-                                <#local sum +=(item.amount*record.custbody_tasso_cambio)>
-                                <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
-                                <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
+                            <#if tasso_cambio != 0>
+                                <#local sum +=(item.amount*tasso_cambio)>
+                                <#local amount_sum=q_sum*(item.rate*tasso_cambio)>
+                                <#local tax_sum+=(item.tax1amt*tasso_cambio)>
                             <#else>
                                 <#local sum +=(item.amount)>
                                 <#local amount_sum=q_sum*(item.rate)>
@@ -464,7 +477,14 @@
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
+                                <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
+                                
+                                    <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
+                                <#else>
+                                
+                                    <#setting number_format=",##0.0 0€">
+                                </#if>
+                                <#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
@@ -474,10 +494,10 @@
                             <#local tax_sum=0>
                         <!-- Se non cambio gruppo e non è l'ultimo -->
                         <#elseif !item?is_last && sortedItems[item_index+1][groupField]==fieldValue>
-                            <#if record.custbody_tasso_cambio != 0>
-                                <#local sum +=(item.amount*record.custbody_tasso_cambio)>
-                                <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
-                                <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
+                            <#if tasso_cambio != 0>
+                                <#local sum +=(item.amount*tasso_cambio)>
+                                <#local tax_sum+=(item.tax1amt*tasso_cambio)>
+                                <#local amount_sum=q_sum*(item.rate*tasso_cambio)>
                             <#else>
                                 <#local sum +=(item.amount)>
                                 <#local tax_sum+=(item.tax1amt)>
@@ -487,10 +507,10 @@
                             <#if q_sum??><#local q_sum +=item.quantity></#if>
                         <!-- Se non cambio gruppo ed è l'ultimo -->
                         <#elseif item?is_last && sortedItems[item_index-1][groupField]==fieldValue>
-                            <#if record.custbody_tasso_cambio != 0>
-                                <#local sum +=(item.amount*record.custbody_tasso_cambio)>
-                                <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
-                                <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
+                            <#if tasso_cambio != 0>
+                                <#local sum +=(item.amount*tasso_cambio)>
+                                <#local tax_sum+=(item.tax1amt*tasso_cambio)>
+                                <#local amount_sum=q_sum*(item.rate*tasso_cambio)>
                             <#else>
                                 <#local sum +=(item.amount)>
                                 <#local tax_sum+=(item.tax1amt)>
@@ -503,16 +523,20 @@
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
+                                 <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
+                                    <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
+                                <#else>
+                                    <#setting number_format=",##0.0 0€">
+                                </#if><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
                         <!-- Se cambio gruppo ed è l'ultimo -->
                         <#elseif item?is_last && sortedItems[item_index-1][groupField] !=fieldValue>
-                            <#if record.custbody_tasso_cambio != 0>
-                                <#local sum +=(item.amount*record.custbody_tasso_cambio)>
-                                <#local tax_sum+=(item.tax1amt*record.custbody_tasso_cambio)>
-                                <#local amount_sum=q_sum*(item.rate*record.custbody_tasso_cambio)>
+                            <#if tasso_cambio != 0>
+                                <#local sum +=(item.amount*tasso_cambio)>
+                                <#local tax_sum+=(item.tax1amt*tasso_cambio)>
+                                <#local amount_sum=q_sum*(item.rate*tasso_cambio)>
                             <#else>
                                 <#local sum +=(item.amount)>
                                 <#local tax_sum+=(item.tax1amt)>
@@ -524,7 +548,11 @@
                                 <p style="text-align: right; align: right;">${l_amount}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
                             <td align="right" colspan="4" style="text-align: right;">
-                                <#setting number_format=",##0.00 "><#setting locale="it_IT">
+                                 <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
+                                    <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
+                                <#else>
+                                    <#setting number_format=",##0.0 0€">
+                                </#if><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
                             </tr>
@@ -589,7 +617,7 @@
                                     ${l_SUBtot}
                                 </b></td>
                             <td align="right">
-                            <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
+                            <#if tasso_cambio != 1 && tasso_cambio != 0>
                                 ${subtotal_calc}
                             <#else>
                                 ${record.subtotal}
@@ -601,7 +629,7 @@
                             <td align="right"><b>
                                     ${l_taxTot}</b></td>
                             <td align="right">
-                            <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
+                            <#if tasso_cambio != 1 && tasso_cambio != 0>
                                 ${taxtotal_calc}
                             <#else>
                                 ${record.taxtotal}
@@ -614,7 +642,7 @@
                                     ${l_tot}
                                 </b></td>
                             <td align="right">
-                            <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
+                            <#if tasso_cambio != 1 && tasso_cambio != 0>
                                 ${total_calc}
                             <#else>
                                 ${record.total}
@@ -626,7 +654,7 @@
                                 <td background-color="#ffffff" colspan="4">&nbsp;</td>
                                 <td align="right"><b>Tot pay amount</b></td>
                                 <td align="right">
-                                <#if record.custbody_tasso_cambio != 1 && record.custbody_tasso_cambio != 0>
+                                <#if tasso_cambio != 1 && tasso_cambio != 0>
                                     ${subtotal_calc}
                                 <#else>
                                     ${record.subtotal}
