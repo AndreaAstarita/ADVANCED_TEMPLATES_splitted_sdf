@@ -98,10 +98,18 @@
                             <#if subsidiary.logo?length !=0>
                                 ${subsidiary.logo}
                             </#if> <span style="font-size:9px;"><br />
-                                ${subsidiary.mainaddress_text}
+                            <#assign main_address_arr = subsidiary.mainaddress_text?split("<br>")>
+                                <#--  ${subsidiary.mainaddress_text}  -->
+                                <b>${subsidiary.addressee}</b>
+                                <br />
+                                ${subsidiary.addr1} 
+                                ${subsidiary.city}
+                                ${subsidiary.state}
+                                ${subsidiary.zip} 
+                                ${subsidiary.country}
                                 <br />
                                 <b>
-                                    ${l_piva}:</b>&nbsp;${subsidiary.federalidnumber}
+                                    VAT Number:</b>&nbsp;${subsidiary.federalidnumber}
                                 <br />
                                 <#--  <b>
                                     ${l_fis}:</b>&nbsp;${subsidiary.custrecord_emea_company_reg_num}
@@ -113,8 +121,13 @@
                             </span></td>
                     </tr>
                     <tr>
-                        <td align="right"><span class="number">#${record.tranid}
-                            </span></td>
+                        <td align="right"><span class="number">
+                        <#if record.entity.custentity_xxns_customer_currency?? && record.entity.custentity_xxns_customer_currency !='' >
+                            N° ${record.externalid}
+                        <#else>
+                            #${record.tranid}
+                        </#if>
+                        </span></td>
                     </tr>
                     <#-- <tr>
                         <td align="right">
@@ -265,7 +278,12 @@
                 <td class="addressheader" colspan="3"><b>
                         <b>
                             ${l_n_fattura}:</b>
-                        ${record.tranid}
+                            <#if record.entity.custentity_xxns_customer_currency?? && record.entity.custentity_xxns_customer_currency !='' >
+                            ${record.externalid}
+                        <#else>
+                            #${record.tranid}
+                        </#if>
+                        <#--  ${record.tranid}  -->
                     </b>
                 </td>
                 <td class="addressheader" colspan="3">
@@ -283,18 +301,10 @@
                         ${l_d_emissione}:</b>
                     ${record.trandate}
                 </td>
-                <td class="addressheader" colspan="3" rowspan="2">
+                <td class="addressheader" colspan="3">
                     <b>
                         ${l_dest}
-                    </b><br />
-                    ${record.billaddress}
-                    <br />
-                    <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''>
-                        ${l_piva}: ${record.custbody_nexil_vat_reg_number}
-                        <br />
-                        <#else> FC: ${record.custbody_nexil_fiscal_code}
-                            <br />
-                    </#if>
+                    </b>
                 </td>
                 <#-- <td align="right" class="totalboxmid" colspan="5">
                     ${record.total}
@@ -304,6 +314,16 @@
                 <td class="addressheader" colspan="3" rowspan="2"><b>
                         ${l_d_scadenza}:</b>
                     ${record.duedate}
+                </td>
+                <td class="addressheader" colspan="3" rowspan="2">
+                    ${record.billaddress}
+                    <br />
+                    <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''>
+                        VAT Number: ${record.custbody_nexil_vat_reg_number}
+                        <br />
+                        <#else> FC: ${record.custbody_nexil_fiscal_code}
+                            <br />
+                    </#if>
                 </td>
             </tr>
         </table>
@@ -565,9 +585,15 @@
 
                 <br />
                 <!-- Come lanciarla -->
-                <@m_somma_per_tax_code record.item 'taxcode';/>
+                <@m_somma_per_tax_code record.item 'custcol_xxns_descrizione_iva';/>
                 <br /><span style="font-size:10px;">
-                    <#if record.custbody_nexil_numb_ftxref?contains(" PA ")> <strong> Questa fattura applica lo &quot;Split Payment&quot;, pertanto l&#39;IVA deve essere versata dall&#39;Ente pubblico ai sensi dell&#39;art. 17-ter, DPR n. 633/72.</strong> </#if><br /><#if record.billcountry == 'IT'> Documento privo di valenza fiscale ai sensi dell&#39;art. 21 Dpr 633/72. L&#39;originale &egrave; disponibile all&#39;indirizzo telematico da Lei fornito oppure nella Sua area riservata dell&#39;Agenzia delle Entrate.</#if></span> &nbsp;<br />&nbsp;
+                    <#if record.custbody_nexil_numb_ftxref?contains(" PA ")> 
+                        <strong> Questa fattura applica lo &quot;Split Payment&quot;, pertanto l&#39;IVA deve essere versata dall&#39;Ente pubblico ai sensi dell&#39;art. 17-ter, DPR n. 633/72.</strong> 
+                    </#if><br />
+                    <#--  <#if record.billcountry == 'IT'> 
+                        Documento privo di valenza fiscale ai sensi dell&#39;art. 21 Dpr 633/72. L&#39;originale &egrave; disponibile all&#39;indirizzo telematico da Lei fornito oppure nella Sua area riservata dell&#39;Agenzia delle Entrate.
+                    </#if>  -->
+                    </span> &nbsp;<br />&nbsp;
                         
                         <#--  <table border=" 0" cellpadding="1" cellspacing="1" style="width:100%;">
                             <tr>
