@@ -41,7 +41,7 @@
                 <#assign l_bank="Banca">
                 <#assign l_help="BISOGNO DI AIUTO?">
                 <#assign l_help_descr="Se hai bisogno di aiuto o di qualsiasi chiarimento, non esitare a contattarci tramite administration@bizaway.com">
-
+                <#assign l_imposta="Imposta">
                 <#assign l_n_fattura="NUMERO FATTURA">
                 <#assign l_d_emissione="DATA DI EMISSIONE">
                 <#assign l_d_scadenza="DATA DI SCADENZA">
@@ -74,6 +74,7 @@
                 <#assign l_SUBtot="SUB TOTAL">
                 <#assign l_taxTot="TAX TOTAL">
                 <#assign l_title="INVOICE">
+                <#assign l_imposta="Tax">
         </#if>
         
 
@@ -286,7 +287,7 @@
                         <#--  ${record.tranid}  -->
                     </b>
                 </td>
-                <td class="addressheader" colspan="3" >
+                <td class="addressheader" colspan="3" style="padding-left: 25px;">
                     <b>
                         ${l_profilo_fatt}
                     </b>: ${record.entity.companyname}
@@ -301,7 +302,7 @@
                         ${l_d_emissione}:</b>
                     ${record.trandate}
                 </td>
-                <td class="addressheader" colspan="3" >
+                <td class="addressheader" colspan="3" style="padding-left: 25px;">
                     <b>
                         ${l_dest}
                     </b>
@@ -315,7 +316,7 @@
                         ${l_d_scadenza}:</b>
                     ${record.duedate}
                 </td>
-                <td class="addressheader" colspan="3" rowspan="2">
+                <td class="addressheader" colspan="3" rowspan="2" style="padding-left: 25px;">
                     ${record.billaddress}
                     <br />
                     <#if (record.custbody_nexil_vat_reg_number)?? && record.custbody_nexil_vat_reg_number!=''>
@@ -395,7 +396,7 @@
                                                 <#assign l_taxcode = "Tax code">
                                                 <#assign l_amount_iva = "VAT Amount">
                                                 <#assign l_gross_amount="Total">  -->
-                                        <th colspan="10" style="width: 224px; height: 1px;">
+                                        <th colspan="9" style="width: 224px; height: 1px;">
                                             <#--  ${item.description@label}  --> ${l_item}
                                         </th>
                                         <th align="right" colspan="4" style="width: 109px; height: 1px;">
@@ -421,7 +422,7 @@
                                 <#assign total_calc += (item.grossamt*tasso_cambio)>
                                 <#assign taxtotal_calc += (item.tax1amt*tasso_cambio)>
                             </#if>
-                                <td colspan="10" style="width: 224px;"><span style="font-size:10px;">
+                                <td colspan="9" style="width: 224px;"><span style="font-size:10px;">
                                         ${item.description}
                                     </span></td>
                                 <td align="right" colspan="4" style="width: 109px;"><span style="font-size:10px;">
@@ -429,7 +430,15 @@
                                          <#else>${item.amount}
                                          </#if>
                                     </span></td>
-                                <td  style="width: 100px; text-align: center;" colspan="2"><span style="font-size:10px;">${item.custcol_xxns_descrizione_iva}</span></td>
+                                <td  style="width: 100px; text-align: center;" colspan="2">
+                                    <span style="font-size:10px;">
+                                        <#if item.custcol_xxns_descrizione_iva != ''>
+                                            ${item.custcol_xxns_descrizione_iva}
+                                        <#else>
+                                            ${item.taxcode}
+                                        </#if>
+                                    </span>
+                                </td>
                                 <td  style="width: 82px; text-align: center;"><span style="font-size:10px;">
                                          <#if tasso_cambio != 0>${item.tax1amt*tasso_cambio}
                                          <#else>${item.tax1amt}
@@ -468,10 +477,14 @@
                             </#if>
                             <#local q_sum +=item.quantity>
                             <tr style="line-height: 100%; font-size: 9px;">
-                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            <td  colspan="18" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> <#if item.custcol_xxns_descrizione_iva!= ''>    ${item.custcol_xxns_descrizione_iva}
+                                        <#else>
+                                             ${fieldValue}
+                                        </#if> <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
-                            <td align="right" colspan="2" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">Imposta</p></td><td align="right" colspan="4" style="text-align: right;">
+                            <td align="right" colspan="6" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">${l_imposta}</p></td>
+                            <td align="right" colspan="4" style="text-align: right;">
                                  <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
                                     <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
                                 <#else>
@@ -479,7 +492,7 @@
                                 </#if><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
-                            </tr><tr><td colspan="18"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
+                            </tr><tr><td colspan="28"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
                         <!-- Se cambio gruppo e non è l'ultimo -->
                         <#elseif !item?is_last && sortedItems[item_index+1][groupField] !=fieldValue>
                             <#if tasso_cambio != 0>
@@ -493,10 +506,14 @@
                             </#if>
                             <#local q_sum +=item.quantity>
                             <tr style="line-height: 100%; font-size: 9px;">
-                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            <td  colspan="18" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> <#if item.custcol_xxns_descrizione_iva!= ''>    ${item.custcol_xxns_descrizione_iva}
+                                        <#else>
+                                             ${fieldValue}
+                                        </#if><#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
-                            <td align="right" colspan="2" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">Imposta</p></td><td align="right" colspan="4" style="text-align: right;">
+                            <td align="right" colspan="6" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">${l_imposta}</p></td>
+                            <td align="right" colspan="4" style="text-align: right;">
                                 <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
                                 
                                     <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
@@ -507,7 +524,7 @@
                                 <#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
-                            </tr><tr><td colspan="18"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
+                            </tr><tr><td colspan="28"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
                             <#local sum=0>
                             <#local q_sum=0>
                             <#local amount_sum=0>
@@ -539,10 +556,14 @@
                             <#local q_sum +=item.quantity>
                             
                             <tr style="line-height: 100%; font-size: 9px;">
-                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            <td  colspan="18" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> <#if item.custcol_xxns_descrizione_iva!= ''>    ${item.custcol_xxns_descrizione_iva}
+                                        <#else>
+                                             ${fieldValue}
+                                        </#if> <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
-                            <td align="right" colspan="2" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">Imposta</p></td><td align="right" colspan="4" style="text-align: right;">
+                            <td align="right" colspan="6" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">${l_imposta}</p></td>
+                            <td align="right" colspan="4" style="text-align: right;">
                                  <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
                                     <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
                                 <#else>
@@ -550,7 +571,7 @@
                                 </#if><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
-                            </tr><tr><td colspan="18"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
+                            </tr><tr><td colspan="28"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
                         <!-- Se cambio gruppo ed è l'ultimo -->
                         <#elseif item?is_last && sortedItems[item_index-1][groupField] !=fieldValue>
                             <#if tasso_cambio != 0>
@@ -564,10 +585,14 @@
                             </#if>
                             <#local q_sum=item.quantity>
                             <tr style="line-height: 100%; font-size: 9px;">
-                            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                            <td  colspan="18" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                                <p style="text-align: right; align: right;"><br /></p><p style="text-align: right; align: right;"> <#if item.custcol_xxns_descrizione_iva!= ''>    ${item.custcol_xxns_descrizione_iva}
+                                        <#else>
+                                             ${fieldValue}
+                                        </#if><#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
                             </td>
-                            <td align="right" colspan="2" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">Imposta</p></td><td align="right" colspan="4" style="text-align: right;">
+                            <td align="right" colspan="6" style="text-align: right;"><p style="text-align: right; align: right;">${l_amount}<br /></p><p style="text-align: right; align: right;">${l_imposta}</p></td>
+                            <td align="right" colspan="4" style="text-align: right;">
                                  <#if record.entity.custentity_xxns_iso_code?? && record.entity.custentity_xxns_iso_code != "">
                                     <#setting number_format=",##0.00 ${record.entity.custentity_xxns_iso_code}">
                                 <#else>
@@ -575,7 +600,7 @@
                                 </#if><#setting locale="it_IT">
                                 <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
                             </td>
-                            </tr><tr><td colspan="18"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
+                            </tr><tr><td colspan="28"><hr style="margin: 0; border-top: 1px solid black;"></hr></td></tr>
                         </#if>
                         </#if>
                     </#list>
@@ -585,16 +610,15 @@
 
                 <br />
                 <!-- Come lanciarla -->
-                <@m_somma_per_tax_code record.item 'custcol_xxns_descrizione_iva';/>
-                <br /><span style="font-size:10px;">
+                <@m_somma_per_tax_code record.item 'taxcode';/>
+                <span style="font-size:10px;">
                     <#if record.custbody_nexil_numb_ftxref?contains(" PA ")> 
                         <strong> Questa fattura applica lo &quot;Split Payment&quot;, pertanto l&#39;IVA deve essere versata dall&#39;Ente pubblico ai sensi dell&#39;art. 17-ter, DPR n. 633/72.</strong> 
-                    </#if><br />
+                    </#if>
                     <#--  <#if record.billcountry == 'IT'> 
                         Documento privo di valenza fiscale ai sensi dell&#39;art. 21 Dpr 633/72. L&#39;originale &egrave; disponibile all&#39;indirizzo telematico da Lei fornito oppure nella Sua area riservata dell&#39;Agenzia delle Entrate.
                     </#if>  -->
-                    </span> &nbsp;<br />&nbsp;
-                        
+                    </span>
                         <#--  <table border=" 0" cellpadding="1" cellspacing="1" style="width:100%;">
                             <tr>
                                 <td style="width: 398px;">
@@ -633,10 +657,8 @@
                                 </td>
                             </tr>
                         </table>  -->
-                        &nbsp;
-                        <hr />
                     </#if>
-                    <table class="total" style="width: 100%; margin-top: 10px; ">
+                    <table class="total" style="width: 100%;">
                         <tr>
                             <td colspan="2"></td>
                             <td style="text-align: right; align: right; "><b>${l_SUBtot}</b></td>
