@@ -219,8 +219,8 @@
 				</tr>
 				<tr>
 					<#-- Computation of Logo Size-->
-					<#assign maxLogoWidth = 217>
-					<#assign maxLogoHeight = 100>
+					<#assign maxLogoHeight = 60>
+					<#assign maxLogoWidth = maxLogoHeight * 5.100147>
 					<#assign logoWidth = maxLogoWidth>
 					<#assign logoHeight = maxLogoHeight>
 					<#if subsidiary.custrecord_alf_sub_logo_width?has_content && subsidiary.custrecord_alf_sub_logo_height?has_content>
@@ -239,7 +239,14 @@
 							<#if logoUrl?length != 0><img src="${logoUrl}"/></#if>
 						</td>
 					</#if>
-					<td colspan="2">
+					<#if !isRTL()>
+						<td class="logo" rowspan="3">
+							<#assign logoUrl = subsidiary.logo@url?has_content?then(subsidiary.logo@url, companyinformation.logoUrl)>
+							<#if logoUrl?length != 0><img src="${logoUrl}" width="${logoWidth}px" height="${logoHeight}px"/></#if>
+							<#--  <#if logoUrl?length != 0><img src="${logoUrl}"/></#if>  -->
+						</td>
+					</#if>
+					<td colspan="2" align="right">
 						<#assign title = 'TITLE'>
 						<#if !isRTL()>
 							<span class="title">${translate(title)}</span>
@@ -249,16 +256,9 @@
 							<span class="title">${translate(title)}</span>
 						</#if>
 					</td>
-					<#if !isRTL()>
-						<td class="logo" rowspan="3">
-							<#assign logoUrl = subsidiary.logo@url?has_content?then(subsidiary.logo@url, companyinformation.logoUrl)>
-							<#--  <#if logoUrl?length != 0><img src="${logoUrl}" width="${logoWidth}px" height="${logoHeight}px"/></#if>  -->
-							<#if logoUrl?length != 0><img src="${logoUrl}"/></#if>
-						</td>
-					</#if>
 				</tr>
 				<tr>
-					<td colspan="2">
+					<td colspan="2" align="right">
 						<#assign header_date = 'HEADER_DATE'>
 						<#if !isRTL()>
 							<span class="label">${translate(header_date)}</span>
@@ -1142,18 +1142,6 @@
 		<td>${record.duedate}</td>
 	</tr>
 </table>
-
-<!-- Memo -->
-<table class="infobox" style="width: 100%; margin-top: 20px;">
-	<tr>
-	<th width="30%">${record.memo@label}</th>
-	</tr>
-	<tr>
-		<td>
-			${record.memo}
-		</td>
-	</tr>
-</table>
 <#-- This Section displays payment terms , payment installments, Method Of Payment , Payment Reference , Late Payment note-->
 <table class="paymentinfo" style="width: 100%; margin-top: 5px; margin-bottom: 20px;">
 <#if (record.terms?length != 0 || record.discountamount != 0 || record.custbody_alf_mop?length != 0 || record.custbody_alf_payment_reference?length != 0 || subsidiary.custrecord_alf_notes_late_pay?length != 0) >
@@ -1162,12 +1150,8 @@
 			<#assign HEADER_PAYMENT_INFORMATION = "HEADER_PAYMENT_INFORMATION">
 			${translate(HEADER_PAYMENT_INFORMATION)}
 		</th>
-		<td>
-
-		</td>
 	</tr>
 </#if>
-
 	<tr>
 		<td>
 			<table class="subpaymentinfo" style="width: 100%; margin-top: 5px; margin-bottom:20px;">
@@ -1333,16 +1317,21 @@
 
 			</table>
 		</td>
-		<#-- QR Code -->
+		
+	</tr>
+</table>
+<!-- Memo -->
+<table class="infobox" style="width: 100%; margin-top: 20px;">
+	<tr>
+	<th width="30%">${record.memo@label}</th>
+	</tr>
+	<tr>
 		<td>
-			<#if record.custbody_alf_qr_code?has_content>
-				<p align="center">
-					<barcode codetype="qrcode" showtext="true" height="100" width="100" value="${record.custbody_alf_qr_code}"/>
-				</p>
-			</#if>
+			${record.memo}
 		</td>
 	</tr>
 </table>
+
 <#-- Transaction Line Items-->
 <#if record.item?has_content>
 <#assign line_number = 1>
@@ -1542,7 +1531,7 @@
 	</#if>
 	</#list><!-- end items --></table>
 </#if>
-<table style="width: 100%; margin-top: 10px; margin-bottom: 20px">
+<table style="width: 100%; margin-top: 10px; margin-bottom: 20px; border: 1px solid;">
 	<tr>
 		<td style="padding: 0">
 			<#assign exchrate = 1>
