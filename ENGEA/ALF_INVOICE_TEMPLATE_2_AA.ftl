@@ -219,7 +219,7 @@
 				</tr>
 				<tr>
 					<#-- Computation of Logo Size-->
-					<#assign maxLogoHeight = 60>
+					<#assign maxLogoHeight = 40>
 					<#assign maxLogoWidth = maxLogoHeight * 5.100147>
 					<#assign logoWidth = maxLogoWidth>
 					<#assign logoHeight = maxLogoHeight>
@@ -1531,7 +1531,7 @@
 	</#if>
 	</#list><!-- end items --></table>
 </#if>
-<table style="width: 100%; margin-top: 10px; margin-bottom: 20px; border: 1px solid;">
+<table style="width: 100%; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px; border: 0.5px solid;">
 	<tr>
 		<td style="padding: 0">
 			<#assign exchrate = 1>
@@ -1789,11 +1789,11 @@
 </#list>
 
 
-	<table border="1" cellpadding="1" cellspacing="1" style="width:100%;">
-		<tr>
-			<td><span style="font-size:11px;">${record.custbody_xxns_payment_references}</span></td>
-		</tr>
-	</table>
+<table border="1" cellpadding="1" cellspacing="1" style="width:100%; margin-top: 100px;">
+	<tr>
+		<td><span style="font-size:11px;">${record.custbody_xxns_payment_references}</span></td>
+	</tr>
+</table>
             
 </body>
 </pdf>
