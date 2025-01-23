@@ -1126,7 +1126,7 @@
 	<th width="40%">${translate(HEADER_PROJECT)}</th>
 	</#if>
 	<#assign HEADER_DUE_DATE = "HEADER_DUE_DATE">
-	<th width="30%">${translate(HEADER_DUE_DATE)}</th>
+	<th width="30%" align="right">${translate(HEADER_DUE_DATE)}</th>
 	</tr>
 	<tr>
 		<td>
@@ -1139,7 +1139,7 @@
 		<#if record.job?length != 0>
 		<td>${record.job}</td>
 		</#if>
-		<td>${record.duedate}</td>
+		<td align="right">${record.duedate}</td>
 	</tr>
 </table>
 <#-- This Section displays payment terms , payment installments, Method Of Payment , Payment Reference , Late Payment note-->
@@ -1789,7 +1789,7 @@
 </#list>
 
 
-<table border="1" cellpadding="1" cellspacing="1" style="width:100%; margin-top: 100px;">
+<table border="1" cellpadding="1" cellspacing="1" style="width:100%; margin-top: 100px; padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px;">
 	<tr>
 		<td><span style="font-size:11px;">${record.custbody_xxns_payment_references}</span></td>
 	</tr>

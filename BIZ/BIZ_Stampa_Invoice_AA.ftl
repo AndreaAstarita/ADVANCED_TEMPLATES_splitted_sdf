@@ -273,7 +273,7 @@
     <#else>
         <#assign tasso_cambio = record.custbody_tasso_cambio>
     </#if>
-
+    <#--  <p>Currency :---- ${currencyrate.transactioncurrency} ----</p>  -->
         <table style="width: 100%; padding-top: 40;">
             <tr>
                 <td class="addressheader" colspan="3"><b>
