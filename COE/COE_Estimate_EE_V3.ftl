@@ -310,18 +310,19 @@ ${record.trandate} validità 3 giorni</td>
       <#setting locale="it_IT">
         <table style="width: 100%; padding-top: 40;">
           <tr>
-            <td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">
+            <td colspan="4" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">
               ${record.billaddress@label}
             </td>
-            <td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">
+            <td colspan="4" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">
               ${record.shipaddress@label}
             </td>
             <!-- <td colspan="5" style="font-size: 12pt; background-color: #e3e3e3; font-weight: bold;">
 ${record.total@label?upper_case}
 </td> -->
+            <td colspan="4"></td>
           </tr>
           <tr>
-            <td colspan="6" style="padding: 0; font-size: 9pt;">
+            <td colspan="4" style="padding: 0; font-size: 9pt;">
               ${record.entity}
               <br />
               <!-- ${record.billaddress}
@@ -347,8 +348,16 @@ ${record.total@label?upper_case}
                     <br />
               </#if>
             </td>
-            <td colspan="6" style="padding: 0; font-size: 9pt;">
+            <td colspan="4" style="padding: 0; font-size: 9pt;">
               ${record.shipaddress}
+            </td>
+            <td colspan="4" style="font-color: red;">
+            <#if record.custbody4 == "100% Preordine" >
+              <a href="${record.custbody_modulo_spedizioni_2024@url}" target="_blank" style="color:rgb(128, 0, 0);">
+                In caso di segnalazioni particolari riguardo l'indirizzo di destinazione , si prega di compilare il seguente modulo e inviarlo al commerciale di riferimento.
+              </a>
+            </#if>
+              
             </td>
             <!-- <td align="right" colspan="5" style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;">
 ${record.total}
