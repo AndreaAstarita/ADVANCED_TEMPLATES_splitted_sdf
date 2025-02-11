@@ -267,7 +267,7 @@
         </style>
     </head>
 
-    <body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+    <body header="nlheader" header-height="15%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
     <#if record.entity.custentity_xxns_cust_exch_rate?? && record.entity.custentity_xxns_cust_exch_rate != 0>
         <#assign tasso_cambio = record.entity.custentity_xxns_cust_exch_rate>
     <#else>
