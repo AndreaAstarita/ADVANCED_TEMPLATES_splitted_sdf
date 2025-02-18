@@ -199,12 +199,12 @@
 		td p { align:left }
 </style>
 </head>
-<body header="nlheader" header-height="18%" footer="nlfooter" footer-height="110pt" padding="0.5in 0.9in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="18%" footer="nlfooter" footer-height="110pt" padding="0.2in 0.3in 0.2in 0.2in" size="Letter">
   <!-- <p>
     Lingua cliente: ${record.entity.language}
   </p> -->
   
-	<#setting number_format=",##0.00 €"><#setting locale="it_IT">
+	<#setting number_format=",##0.00 ${record.custbodyxxns_symbol}"><#setting locale="it_IT">
     <table style="width: 100%; padding-top: 40;"><tr>
 	<td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.billaddress@label}</td>
     <td colspan="6" style="font-size: 9pt; padding: 6px 0 2px; font-weight: bold; color: #333333;">${record.shipaddress@label}</td>
@@ -244,25 +244,23 @@
 <#assign y = 0>
 <#assign accIva = 0>
 <#assign depIva = 0>
-<table style="width: 100%; margin-top: 10px;"><!-- start items --><#list record.item@list as item><#if item_index==0>
+<table style="width: 100%; margin-top: 10px; font-size: 8px;"><!-- start items --><#list record.item@list as item><#if item_index==0>
 <thead>
 	<tr>
     <!-- <th align="center" colspan="5" style="padding: 10px 6px;"></th> -->
       <th colspan="20" style="padding: 10px 6px;">${l_item}</th>
-      <th colspan="8" style="padding: 10px 6px;">${item.item.vendorname@label}</th>
-    <th align="center" colspan="4" style="padding: 10px 6px;">${item.units@label}</th>
-	<th align="center" colspan="5" style="padding: 10px 6px;">${item.quantity@label}</th>
-	
-    <!-- <th colspan="9" style="padding: 10px 6px;">${item.description@label}</th> -->
-      
+      <th colspan="7" style="padding: 10px 6px;">Vendor Code</th>
+      <th align="center" colspan="4" style="padding: 10px 6px;">${item.units@label}</th>
+	  <th align="center" colspan="5" style="padding: 10px 6px;">Qty</th>  
+      <!-- <th colspan="9" style="padding: 10px 6px;">${item.description@label}</th> -->
       <th align="right" colspan="6" style="padding: 10px 6px;">${l_price}</th>
       <!-- <th align="right" colspan="4" style="padding: 10px 6px;">Sconto</th> -->
       <th align="right" colspan="6" style="padding: 10px 6px;">${item.amount@label}</th>
-      <th align="right" colspan="3" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>IVA<#else>${item.taxcode@label}</#if></th>
+      <th align="right" colspan="5" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>IVA<#else>${item.taxcode@label}</#if></th>
         <!-- <th align="right" colspan="5" style="padding: 10px 6px;">${item.custcoldescrizione_tax_code_line@label}</th>
-            <th align="right" colspan="5" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
-
-     <th align="right" colspan="7" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>Data sped/rit indicativa<#else>${item.expectedshipdate@label}</#if></th> 
+      <th align="right" colspan="6" style="padding: 10px 6px;">${item.tax1amt@label}</th> -->
+      <!-- <th align="right" colspan="7" style="padding: 10px 6px;"><#if record.entity.language == 'Italiano'>Data sped/rit indicativa<#else>${item.expectedshipdate@label}</#if></th> -->
+      <th align="center" colspan="5" style="padding: 10px 6px;">${item.expectedreceiptdate@label}</th>
 	</tr>
 </thead>
 </#if>
@@ -279,7 +277,7 @@
   </td> -->
     
   <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;"><#if item.description?? && item.description !="">${item.custcolxxns_dispalynamecodcoe} - ${item.description}<#else>${item.item}</#if></span></td>
-    <td align="center" colspan="8" line-height="150%">${item.item.vendorname}</td>
+    <td align="center" colspan="7" line-height="150%">${item.vendorname}</td>
     <td align="center" colspan="4" line-height="150%">${item.units}</td>
   <td align="center" colspan="5" line-height="150%">${item.quantity?string.number}</td> <!-- Lo trasformo in una stringa in modo che non contenga i decimali e l'euro di tutti gli altri formati numerici -->
   <!-- <td colspan="9">${item.description}</td> -->
@@ -291,11 +289,12 @@
         </#if>
     </td>
 
-    <td align="right" colspan="3"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
+    <td align="right" colspan="5"><#if item.taxcode!=''>${item.taxcode?split(":")[1]}</#if></td>
 
-  <td align="right" colspan="7">${item.expectedshipdate}</td>
+  <!-- <td align="right" colspan="7">${item.expectedshipdate}</td> -->
   <!-- <td align="right" colspan="6">${item.custcoldescrizione_tax_code_line}</td>
     <td align="right" colspan="6">${item.tax1amt}</td> -->
+    <td align="right" colspan="5" style="padding: 10px 6px;">${item.expectedreceiptdate}</td>
 	</tr>
     </#if>
   <#if item.custcolxxns_dispalynamecodcoe == 'ACCONTO'><#assign x = x + item.custcolacconto><#assign accIva = item.taxrate1></#if>
@@ -328,7 +327,7 @@
                          ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                        </td>
                        <td align="right" colspan="8">
-                         <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                         <#setting number_format=",##0.00 ${record.custbodyxxns_symbol}"><#setting locale="it_IT">
                          IMPORTO: ${sum}<br />IVA: ${tax_sum}
                        </td>
                      </tr>
@@ -343,7 +342,7 @@
                                  ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                </td>
                                <td align="right" colspan="8">
-                                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                 <#setting number_format=",##0.00 ${record.custbodyxxns_symbol}"><#setting locale="it_IT">
                                  IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                </td>
                              </tr>
@@ -368,7 +367,7 @@
                                               ${l_tot}: ${item.custcoldescrizione_tax_code_line} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                            </td>
                                            <td align="right" colspan="8">
-                                             <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                             <#setting number_format=",##0.00 ${record.custbodyxxns_symbol}"><#setting locale="it_IT">
                                              IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                            </td>
                                          </tr>
@@ -383,7 +382,7 @@
                                                         ${l_tot}: ${item.custcoldescrizione_tax_code_line}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if>
                                                      </td>
                                                      <td align="right" colspan="8">
-                                                       <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                                                       <#setting number_format=",##0.00 ${record.custbodyxxns_symbol}"><#setting locale="it_IT">
                                                        IMPORTO: ${sum}<br />IVA: ${tax_sum}
                                                      </td>
                                                    </tr>
