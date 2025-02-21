@@ -18,7 +18,7 @@
         <macro id="nlheader">
             <table class="header" style="width: 100%;">
                 <tr>
-                    <td rowspan="12">
+                    <td rowspan="10">
                     <#if companyInformation.logoUrl?length != 0>
                         <@filecabinet nstype="image" style="float: left; margin: 3px" src="${companyInformation.logoUrl}" />
                     </#if>
@@ -27,14 +27,16 @@
                         <span class="nameandaddress"><b>${companyInformation.companyName}</b></span><br />
                         <span class="nameandaddress" style = "font-size:10px;">${record.custbody_xxns_indirzzzosedelegale}</span>
                     </td>
-                    <td align="right"><span class="title" align="right">${record@title}</span></td>
+                    <td align="right"><span class="title" align="right">${record@title}</span>
+                    <br /><span class="number">#${record.tranid}</span>
+                    <br />${record.trandate}</td>
                 </tr>
-                <tr>
+                <#--  <tr>
                     <td></td><td align="right" colspan="3"><span class="number">#${record.tranid}</span></td>
                 </tr>
                 <tr>
                     <td></td><td align="right" colspan="3">${record.trandate}</td>
-                </tr>
+                </tr>  -->
             </table>
         </macro>
         <macro id="nlfooter">
@@ -138,7 +140,7 @@
             font-weight: bold;
         }
         span.title {
-            font-size: 24pt;
+            font-size: 20pt;
         }
         span.number {
             font-size: 16pt;
@@ -155,16 +157,16 @@
         }
     </style>
 </head>
-<body header="nlheader" header-height="15%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
     <#-- Tabella con i destinatari -->
-    <table style="width: 100%; border-collapse: collapse; border: 2px solid black;">
+    <table style="width: 100%; border: 2px solid black;">
         <tr>
             <td class="addressheader" colspan="6"><b>${record.billaddress@label}</b></td>
             <td class="addressheader" colspan="5"><b>${record.shipaddress@label}</b></td>
         </tr>
         <tr>
-            <td class="address" colspan="6" rowspan="2">${record.billaddress}</td>
-            <td class="address" colspan="5">${record.shipaddress}</td>
+            <td class="address" colspan="6" rowspan="2">${record.billaddress}<br /></td>
+            <td class="address" colspan="5">${record.shipaddress}<br /></td>
         </tr>
     </table>
     <#------------------------------------------------->
@@ -181,7 +183,9 @@
             <td class="totalboxbot" align="right" colspan="5"><b>${record.duedate@label}:</b> ${record.duedate}</td>
         </tr>
     </table>  -->
-    <br />
+    
+    
+<br style="line-height: 1mm;" />
     <table class="body" style="width: 100%;">
         <tr>
             <th>${record.terms@label}</th>
@@ -305,6 +309,14 @@
             <td colspan="3">Firma del destinatario</td>
         </tr>
     </table>
-
+    <br />
+    <table class="body" style="width: 100%; border: 2px solid black;">
+        <tr>
+            <th>${record.memo@label}</th>
+        </tr>
+        <tr>
+            <td>${record.memo}</td>
+        </tr>
+    </table>
 </body>
 </pdf>
