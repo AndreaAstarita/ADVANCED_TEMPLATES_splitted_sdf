@@ -104,6 +104,14 @@
         table.total {
             page-break-inside: avoid;
         }
+    <#--  Aggiungo classe tabella extra  -->
+        table.campiextra td {
+            border: 1px solid black;
+        }
+        table.campiextra tr {
+            border-top: 1px solid black;
+        }
+    <#--  Fine aggiunta classe tabella extra  -->
         tr.totalrow {
             background-color: #e3e3e3;
             line-height: 200%;
@@ -189,6 +197,7 @@
         </tr>
     </table>
     <#if record.item?has_content>
+    <#assign totQuantity=0>
     <table class="itemtable" style="width: 100%;">
         <!-- start items -->
         <#list record.item as item>
@@ -213,6 +222,7 @@
                 <td colspan="4" align="right">${item.rate}</td>
                 <td colspan="4" align="right">${item.taxcode}</td>
                 <td colspan="4" align="right">${item.amount}</td>
+                <#assign totQuantity+=item.quantity>
             </tr>
         </#list>
         <!-- end items -->
@@ -242,11 +252,59 @@
     </#if>
     <hr />
     <table class="total" style="width: 100%;">
-        <tr class="totalrow">
+        <tr>
+            <td background-color="#ffffff" colspan="4"></td>
+            <td align="right">${record.subtotal@label}</td>
+            <td align="right">${record.subtotal}</td>
+        </tr>
+        <tr>
+            <td background-color="#ffffff" colspan="4"></td>
+            <td align="right">${record.taxtotal@label}</td>
+            <td align="right">${record.taxtotal}</td>
+        </tr>
+        <tr class="totalrow" style="font-size: 14pt;">
             <td background-color="#ffffff" colspan="4"></td>
             <td align="right"><b>${record.total@label}</b></td>
-            <td align="right">${record.total}</td>
+            <td align="right"><b>${record.total}</b></td>
         </tr>
     </table>
+    <br />
+    <#--  Tabella con campi aggiuntivi  -->
+    <table style="width: 100%;" class="campiextra" columns = "9">
+        <tr>
+            <td colspan="3">${record.custbody_xxns_aspettoesterioredeibeni@label}<br />
+                ${record.custbody_xxns_aspettoesterioredeibeni}
+            </td>
+            <td colspan="3">${record.custbody_xxns_causaleditrasporto@label}<br />
+                ${record.custbody_xxns_causaleditrasporto}</td>
+            <td colspan="3">Pezzi Totali<br />
+                ${totQuantity}</td>
+        </tr>
+        <tr>
+            <td colspan="3">Trasporto a cura di</td>
+            <td colspan="3">Vettori</td>
+            <td colspan="3">Firma del vettore</td>
+        </tr>
+        <tr>
+           <td colspan="3">${record.custbody_xxns_portovalue_@label}<br />
+                ${record.custbody_xxns_portovalue_}</td>
+            <td>${record.custbody_xxns_speseditrasporto@label}<br />
+                ${record.custbody_xxns_speseditrasporto}</td>
+            <td>${record.custbody_xxns_spesediincasso@label}<br />
+                ${record.custbody_xxns_spesediincasso}</td>
+            <td>${record.custbody_xxns_spesevariex__@label}<br />
+                ${record.custbody_xxns_spesevariex__}</td>
+            <td colspan="3">Firma del conducente</td>
+        </tr>
+        <tr>
+            <td colspan="3">Data e ora inizio trasporto</td>
+            <td>Acconto</td>
+            <td>Abbuoni</td>
+            <td>${record.custbody_xxns_numerocolli@label}<br />
+                ${record.custbody_xxns_numerocolli}</td>
+            <td colspan="3">Firma del destinatario</td>
+        </tr>
+    </table>
+
 </body>
 </pdf>
