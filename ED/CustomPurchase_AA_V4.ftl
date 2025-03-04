@@ -190,15 +190,16 @@ table.minimalistBlack tfoot td {
                    Please return a copy of this purchase order signed and stamped for acceptance. Payment will be contingent upon your acceptance
           </p>
   <#if record.approvalstatus != "Approved"><p align='center' style="color: red; font-size: 36px;">DRAFT</p>
-    <p align='left' style="color: red; font-size: 15px;width: 100%">Il presente è un documento preliminare e non vincolante tra le parti.<br />
-      Eventuali effetti vincolanti per le parti sorgeranno solo a seguito dell’approvazione interna da parte di Energy Dome e con
-      la sottoscrizione da parte di quest’ultima dell’ordine definitivo oggetto di eventuale successiva negoziazione nel rispetto delle
-      policies della società disponibili sul sito www.energydome.com e della normativa applicabile.</p>
+    <p align='left' style="color: red; font-size: 15px;width: 100%">
+      This is a preliminary and not binding document between the parties.<br />
+      Any binding effects for the parties will arise only after internal approval by Energy Dome and the subsequent signing by the latter of the final order,
+      which may be subject to further negotiation in compliance with the company's policies available on the website www.energydome.com and applicable regulations
+    </p>
   </#if>
   <br /><br />
   <table style="width: 100%;">
 	<tr> 
-           <td class="addressheader" colspan="10"></td>
+        <td class="addressheader" colspan="10"></td>
 	       <td align='right' class="address" colspan="3"><b>Spett.le/KA</b></td>
 	       <td align="right"  colspan="4">${record.billaddress}<br /><br />${record.entity.custentityxxns_ed_contatto_vendor}<br />${record.entity.email}<br />${record.entity.phone}<br /><br /></td>
 	</tr>
@@ -274,6 +275,9 @@ table.minimalistBlack tfoot td {
   <tr>
         <td>
             Payment conditions:     
+        </td>
+        <td>
+           ${record.custbody_nexil_payment_method}
         </td>
         <td>
            ${record.terms}
