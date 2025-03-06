@@ -20,7 +20,9 @@
            <!--<img src="https://7255407-sb1.app.netsuite.com/core/media/media.nl?id=9545&amp;c=7255407_SB1&amp;h=uaWfDMPvthVUVqYLIBtEfqOFsTimVk5f6mUHJwcduwO5EFYI" ></img>
           </p>-->
           <#if subsidiary.logo?length != 0>
-            ${subsidiary.logo}
+            <#assign logoUrl = subsidiary.logo@url>
+            <img src="${logoUrl}" width="50%" height="50%"/>
+            
     <!-- <img src= "https://7255407.app.netsuite.com/core/media/media.nl?id=5550&amp;c=7255407&amp;h=37fMhWhSjDxgUaiof-97FUl1xVbvH6XAxMuF-5DMihSPgUt_" style="margin: 0; width:210px; height:90px;" /> -->
     </#if> </p>
         </macro>
@@ -352,7 +354,7 @@ in this Purchase Order. </li> -->
   
 <thead>
 	<tr>
-	<th colspan="3">N. Riga </th>
+	<th colspan="3">Line N. </th>
 	<th colspan="12">${item.item@label}</th>
     <th colspan="12">${item.projecttask@label}</th>
     <th align="center" colspan="6">${item.quantity@label}</th>
@@ -403,7 +405,7 @@ in this Purchase Order. </li> -->
 <table class="total" style="width: 100%;"><tr class="totalrow">
 	<td background-color="#ffffff" colspan="4">&nbsp;</td>
 	<td align="right"><b>${record.total@label}</b></td>
-	<td align="right">${record.total}</td>
+	<td align="right">${record.subtotal}</td>
 	</tr></table>
         </p>
 <!--      <li value="03.0"> <b>CONTRACTUAL DOCUMENTS</b><br />
