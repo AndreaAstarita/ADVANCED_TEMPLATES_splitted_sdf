@@ -16,7 +16,7 @@
 	</#if>
     <macrolist>
         <macro id="nlheader">
-            <table style="width: 100%; font-size: 10pt;">
+            <#--  <table style="width: 100%; font-size: 10pt;">
                 <tr>
                     <td rowspan="3" style="padding: 0;">
                     <#if companyInformation.logoUrl?length != 0>
@@ -33,6 +33,28 @@
                 <tr>
                     <td align="right" style="padding: 0;">${record.trandate}</td>
                 </tr>
+            </table>  -->
+            <table class="header" style="width: 100%;">
+                <tr>
+                    <td rowspan="10">
+                    <#if companyInformation.logoUrl?length != 0>
+                        <@filecabinet nstype="image" style="float: left; margin: 3px" src="${companyInformation.logoUrl}" />
+                    </#if>
+                    </td>
+                    <td colspan="3" align="center">
+                        <span class="nameandaddress"><b>${companyInformation.companyName}</b></span><br />
+                        <span class="nameandaddress" style = "font-size:10px;">${record.custbody_xxns_indirzzzosedelegale}</span>
+                    </td>
+                    <td align="right"><span class="title" align="right">${record@title}</span>
+                    <br /><span class="number">#${record.tranid}</span>
+                    <br />${record.trandate}</td>
+                </tr>
+                <#--  <tr>
+                    <td></td><td align="right" colspan="3"><span class="number">#${record.tranid}</span></td>
+                </tr>
+                <tr>
+                    <td></td><td align="right" colspan="3">${record.trandate}</td>
+                </tr>  -->
             </table>
         </macro>
         <macro id="nlfooter">
@@ -111,12 +133,14 @@
             <th>${record.otherrefnum@label}</th>
             <th>${record.shipmethod@label}</th>
             <th>${record.shipdate@label}</th>
+            <th>Intercom</th>
         </tr>
         <tr>
             <td style="padding-top: 2px;">${record.paymentmethod}</td>
             <td style="padding-top: 2px;">${record.otherrefnum}</td>
             <td style="padding-top: 2px;">${record.shipmethod}</td>
             <td style="padding-top: 2px;">${record.shipdate}</td>
+            <td style="padding-top: 2px;">${record.custpage_delivery_terms}</td>
         </tr>
     </table>
     <#if record.item?has_content>
@@ -126,18 +150,25 @@
             <#if item_index==0>
                 <thead>
                 <tr>
-                    <th colspan="3" align="center" style="padding: 10px 6px;">${item.quantity@label}</th>
+                    
+                    <th colspan="4" style="padding: 10px 6px;">${item.item@label}</th>
                     <th colspan="12" style="padding: 10px 6px;">${item.item@label}</th>
+                    <th colspan="3" align="center" style="padding: 10px 6px;">${item.quantity@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.rate@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.amount@label}</th>
                 </tr>
                 </thead>
             </#if>
             <tr>
+                <td colspan="4"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span></td>   
+                <#if item.quantity?string == "">
+                    <td colspan="23">${item.description}</td>
+                <#else>
+                <td colspan="12">${item.description}</td>
                 <td colspan="3" line-height="150%" align="center">${item.quantity}</td>
-                <td colspan="12"><span style="font-weight: bold; line-height: 150%; color: #333333;">${item.item}</span><br />${item.description}</td>
                 <td colspan="4" align="right">${item.rate}</td>
                 <td colspan="4" align="right">${item.amount}</td>
+                </#if>
             </tr>
         </#list>
         <!-- end items -->
@@ -157,8 +188,17 @@
         </tr>
         <tr style="background-color: #e3e3e3; line-height: 200%;">
             <td background-color="#ffffff" colspan="4"></td>
-            <td align="right" style="font-weight: bold; color: #333333;">${record.total@label}</td>
-            <td align="right">${record.total}</td>
+            <td align="right" style="font-weight: bold; color: #333333; font-size: 16px;">${record.total@label}</td>
+            <td align="right" style = "font-size: 16px;">${record.total}</td>
+        </tr>
+    </table>
+    <br />
+    <table class="body" style="width: 100%; border: 1px solid black;">
+        <tr>
+            <th>${record.memo@label}</th>
+        </tr>
+        <tr>
+            <td>${record.memo}</td>
         </tr>
     </table>
 </body>
