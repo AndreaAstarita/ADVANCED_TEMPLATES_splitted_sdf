@@ -1,0 +1,3 @@
+Quando una tabella ha troppi record sfora dalla pagina.
+Per risolverlo devo creare una tabella per ogni record e una tabella per l'intestazione.
+In questo modo abbiamo una tabella per record che quindi si apre e si chiude, o nella pagina precedente o nella successiva.
