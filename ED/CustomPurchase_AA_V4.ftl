@@ -44,10 +44,10 @@
                       <pagenumber/> of <totalpages/>
                     </td>
                   </tr>
-                  </table>
+                </table>
             </div>
                         <hr style="border: none; border-top: 20px solid #2A9591; width: 100%;"></hr>
-          </macro>
+        </macro>
     </macrolist>
     <style type="text/css">* {
 		<#if .locale == "zh_CN">
@@ -187,7 +187,7 @@ table.minimalistBlack tfoot td {
 }
 </style>
 </head>
-<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="50pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter"> 
+<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="10%" padding="0.5in 0.5in 0.5in 0.5in" size="Letter"> 
    <p align='center' style="padding-top: -40px; color: red; font-size: 8px;">
                    Please return a copy of this purchase order signed and stamped for acceptance. Payment will be contingent upon your acceptance
           </p>
@@ -350,36 +350,39 @@ permits, certificates, notifications, pack list, marking of Goods, declarations 
 in this Purchase Order. </li> -->
        <#if record.item?has_content>
 
-<table class="itemtable" style="width: 100%;"><!-- start items --><#list record.item as item><#if item_index==0>
-  
+<!-- start items --><#list record.item as item><#if item_index==0>
+<table class="itemtable" style="width: 100%;">
 <thead>
 	<tr>
-	<th colspan="3">Line N. </th>
-	<th colspan="12">${item.item@label}</th>
+	  <th colspan="3">Line N. </th>
+	  <th colspan="12">${item.item@label}</th>
     <th colspan="12">${item.projecttask@label}</th>
     <th align="center" colspan="6">${item.quantity@label}</th>
     <th align="center" colspan="4">${item.units@label}</th>
-	<th align="right" colspan="6">${item.rate@label}</th>
-	<th align="right" colspan="6">${item.amount@label}</th>
+	  <th align="right" colspan="6">${item.rate@label}</th>
+	  <th align="right" colspan="6">${item.amount@label}</th>
     <th align="right" colspan="7">${item.expectedreceiptdate@label}</th>
 	</tr>
 </thead>
+</table>
 </#if>
   <#if item.isclosed == false>
   <#assign ind = item_index+1>
+  <table class="itemtable" style="width: 100%;">
   <tr>
     <td colspan="3">${ind}</td>
-	<td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
+	  <td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
     <td colspan="12">${item.projecttask}</td>
     <td align="center" colspan="6" line-height="150%">${item.quantity}</td>
     <td align="center" colspan="4" line-height="150%">${item.units}</td>
-	<td align="right" colspan="6">${item.rate}</td>
-	<td align="right" colspan="6">${item.amount}</td>
+	  <td align="right" colspan="6">${item.rate}</td>
+	  <td align="right" colspan="6">${item.amount}</td>
     <td align="right" colspan="7">${item.expectedreceiptdate}</td>
 	</tr>
+  </table>
   </#if>
   
-	</#list><!-- end items --></table>
+	</#list><!-- end items -->
 </#if>
     
     <#if record.expense?has_content>
