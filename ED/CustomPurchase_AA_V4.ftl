@@ -405,9 +405,9 @@ in this Purchase Order. </li> -->
 
 <hr />
   <p>${record.custbody_xxns_ed_item_notes@label}:  ${record.custbody_xxns_ed_item_notes} </p>
-<table class="total" style="width: 100%;"><tr class="totalrow">
-	<td background-color="#ffffff" colspan="4">&nbsp;</td>
-	<td align="right"><b>${record.total@label}</b></td>
+<table class="total" style="width: 100%;" ><tr class="totalrow">
+	<td background-color="#ffffff" colspan="3">&nbsp;</td>
+	<td align="right"><b>${record.total@label} (excluding VAT)</b></td>
 	<td align="right">${record.subtotal}</td>
 	</tr></table>
         </p>

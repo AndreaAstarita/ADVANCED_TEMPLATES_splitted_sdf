@@ -219,7 +219,7 @@
                     <th colspan="8">${item.item@label}</th>
                     <th colspan="12">${item.description@label}</th>
                     <th colspan="3">${item.units@label}</th>
-                    <th colspan="3">${item.custcol_xxns_cigname@label}</th>
+                    <#--  <th colspan="3">${item.custcol_xxns_cigname@label}</th>  -->
                     <th colspan="4" align="center">${item.quantity@label}</th>
                     <th colspan="4" align="right">${item.rate@label}</th>
                     <th colspan="4" align="right">${item.taxcode@label}</th>
@@ -234,7 +234,7 @@
                 <#else>
                     <td colspan="12">${item.description}</td>
                     <td colspan="3">${item.units}</td>
-                    <td colspan="3">${item.custcol_xxns_cigname}</td>
+                    <#--  <td colspan="3">${item.custcol_xxns_cigname}</td>  -->
                     <td colspan="4" line-height="150%" align="center">${item.quantity}</td>  
                     <td colspan="4" align="right">${item.rate?replace("€", "")}</td>
                     <td colspan="4" align="right">${item.taxcode}</td>

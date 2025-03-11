@@ -41,10 +41,11 @@
                         <@filecabinet nstype="image" style="float: left; margin: 3px" src="${companyInformation.logoUrl}" />
                     </#if>
                     </td>
-                    <td colspan="3" align="center">
+                    <#--  <td colspan="3" align="center">
                         <span class="nameandaddress"><b>${companyInformation.companyName}</b></span><br />
-                        <span class="nameandaddress" style = "font-size:10px;">${record.custbody_xxns_indirzzzosedelegale}</span>
-                    </td>
+                        <span class="nameandaddress" style = "font-size:10px;">${record.custbody_xxns_magazzinomeditalia}</span>
+                        
+                    </td>  -->
                     <td align="right"><span class="title" align="right">${record@title}</span>
                     <br /><span class="number">#${record.tranid}</span>
                     <br />${record.trandate}</td>
@@ -114,33 +115,39 @@
         }
     </style>
 </head>
-<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="A4" orientation="landscape">
-    <table style="width: 100%; margin-top: 10px;">
+<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="A4-LANDSCAPE">
+    <table style="width: 100%; border: 1px solid black;" padding="0.1in 0.1in 0.1in 0.1in">
         <tr>
+            <td style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;" colspan="3">${companyInformation.companyName}</td>
             <td style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;" colspan="3">${record.billaddress@label}</td>
             <td style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;" colspan="3">${record.shipaddress@label}</td>
-            <td style="font-size: 12pt; background-color: #e3e3e3; font-weight: bold;" colspan="5">${record.total@label?upper_case}</td>
+            <#--  <td style="font-size: 12pt; background-color: #e3e3e3; font-weight: bold;" colspan="5">${record.total@label?upper_case}</td>  -->
         </tr>
         <tr>
+            <td style="padding: 0;" colspan="3">${record.custbody_xxns_magazzinomeditalia}</td>
             <td style="padding: 0;" colspan="3">${record.billaddress}</td>
             <td style="padding: 0;" colspan="3">${record.shipaddress}</td>
-            <td style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;" align="right" colspan="5">${record.total}</td>
+            <#--  <td style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;" align="right" colspan="5">${record.total}</td>  -->
         </tr>
     </table>
     <table style="width: 100%; margin-top: 10px;">
         <tr>
+            <th>${record.terms@label}</th>
             <th>${record.paymentmethod@label}</th>
-            <th>${record.otherrefnum@label}</th>
+            <th>${record.currency@label}</th>
+            <#--  <th>${record.otherrefnum@label}</th>
             <th>${record.shipmethod@label}</th>
-            <th>${record.shipdate@label}</th>
-            <th>Intercom</th>
+            <th>${record.shipdate@label}</th>  
+            <th>Intercom</th>-->
         </tr>
         <tr>
+            <td style="padding-top: 2px;">${record.terms}</td>
             <td style="padding-top: 2px;">${record.paymentmethod}</td>
-            <td style="padding-top: 2px;">${record.otherrefnum}</td>
-            <td style="padding-top: 2px;">${record.shipmethod}</td>
+            <td style="padding-top: 2px;">${record.currency}</td>
+
+            <#--  <td style="padding-top: 2px;">${record.shipmethod}</td>
             <td style="padding-top: 2px;">${record.shipdate}</td>
-            <td style="padding-top: 2px;">${record.custpage_delivery_terms}</td>
+            <td style="padding-top: 2px;">${record.custpage_delivery_terms}</td>  -->
         </tr>
     </table>
     <#if record.item?has_content>
@@ -152,10 +159,15 @@
                 <tr>
                     
                     <th colspan="4" style="padding: 10px 6px;">${item.item@label}</th>
-                    <th colspan="12" style="padding: 10px 6px;">${item.item@label}</th>
+                    <th colspan="12" style="padding: 10px 6px;">${item.description@label}</th>
                     <th colspan="3" align="center" style="padding: 10px 6px;">${item.quantity@label}</th>
+                    <th colspan="3" align="center" style="padding: 10px 6px;">${item.units@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.rate@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.amount@label}</th>
+                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.price@label}</th>
+                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.custcol_xxns_cigname@label}</th>
+                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.taxcode@label}</th>
+                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.grossamt@label}</th>
                 </tr>
                 </thead>
             </#if>
@@ -164,10 +176,15 @@
                 <#if item.quantity?string == "">
                     <td colspan="23">${item.description}</td>
                 <#else>
-                <td colspan="12">${item.description}</td>
-                <td colspan="3" line-height="150%" align="center">${item.quantity}</td>
-                <td colspan="4" align="right">${item.rate}</td>
-                <td colspan="4" align="right">${item.amount}</td>
+                    <td colspan="12">${item.description}</td>
+                    <td colspan="3" line-height="150%" align="center">${item.quantity}</td>
+                    <td colspan="3" line-height="150%" align="center">${item.units}</td>
+                    <td colspan="4" align="right">${item.rate?replace("€", "")}</td>
+                    <td colspan="4" align="right">${item.amount?replace("€", "")}</td>
+                    <td colspan="4" align="right">${item.price}</td>
+                    <td colspan="4" align="right">${item.custcol_xxns_cigname}</td>
+                    <td colspan="4" align="right">${item.taxcode}</td>
+                    <td colspan="4" align="right">${item.grossamt?replace("€", "")}</td>
                 </#if>
             </tr>
         </#list>
@@ -175,6 +192,7 @@
     </table>
     <hr style="width: 100%; color: #d3d3d3; background-color: #d3d3d3; height: 1px;" />
     </#if>
+    <#setting number_format=",##0.00 €">
     <table style="page-break-inside: avoid; width: 100%; margin-top: 10px;">
         <tr>
             <td colspan="4"></td>
@@ -188,8 +206,8 @@
         </tr>
         <tr style="background-color: #e3e3e3; line-height: 200%;">
             <td background-color="#ffffff" colspan="4"></td>
-            <td align="right" style="font-weight: bold; color: #333333; font-size: 16px;">${record.total@label}</td>
-            <td align="right" style = "font-size: 16px;">${record.total}</td>
+            <td align="right" style="font-weight: bold; color: #333333; font-size: 20px;">${record.total@label}</td>
+            <td align="right" style = "font-size: 20px;">${record.total}</td>
         </tr>
     </table>
     <br />
