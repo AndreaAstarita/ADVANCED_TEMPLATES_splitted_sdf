@@ -166,7 +166,7 @@
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.amount@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.price@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.custcol_xxns_cigname@label}</th>
-                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.taxcode@label}</th>
+                    <th colspan="4" align="left" style="padding: 10px 6px;">${item.taxcode@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.grossamt@label}</th>
                 </tr>
                 </thead>
@@ -183,7 +183,7 @@
                     <td colspan="4" align="right">${item.amount?replace("€", "")}</td>
                     <td colspan="4" align="right">${item.price}</td>
                     <td colspan="4" align="right">${item.custcol_xxns_cigname}</td>
-                    <td colspan="4" align="right">${item.taxcode}</td>
+                    <td colspan="4" align="left">${item.taxcode}</td>
                     <td colspan="4" align="right">${item.grossamt?replace("€", "")}</td>
                 </#if>
             </tr>
