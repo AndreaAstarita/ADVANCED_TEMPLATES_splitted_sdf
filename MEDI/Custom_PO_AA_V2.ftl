@@ -222,7 +222,7 @@
                     <#--  <th colspan="3">${item.custcol_xxns_cigname@label}</th>  -->
                     <th colspan="4" align="center">${item.quantity@label}</th>
                     <th colspan="4" align="right">${item.rate@label}</th>
-                    <th colspan="4" align="right">${item.taxcode@label}</th>
+                    <th colspan="4" align="left">${item.taxcode@label}</th>
                     <th colspan="4" align="right">${item.amount@label}</th>
                 </tr>
                 </thead>
@@ -237,7 +237,7 @@
                     <#--  <td colspan="3">${item.custcol_xxns_cigname}</td>  -->
                     <td colspan="4" line-height="150%" align="center">${item.quantity}</td>  
                     <td colspan="4" align="right">${item.rate?replace("€", "")}</td>
-                    <td colspan="4" align="right">${item.taxcode}</td>
+                    <td colspan="4" align="left">${item.taxcode}</td>
                     <td colspan="4" align="right">${item.amount?replace("€", "")}</td>
                 </#if>
                 <#assign totQuantity+=item.quantity>

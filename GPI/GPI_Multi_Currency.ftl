@@ -27,11 +27,14 @@
 											<#assign logoUrl=subsidiary.logo@url><img src="${logoUrl}" style="vertical-align:bottom" />
 										</#if>
 									</td>
-									<td rowspan="3" align="right"><br /><span class="nameandaddress"><b>
+									<td rowspan="3" align="right"><br />
+										<#--  <span class="nameandaddress"><b>
 												${subsidiary.name}
-											</b></span><br /><span class="nameandaddress">
+											</b></span><br />  -->
+										<span class="nameandaddress">
 											${subsidiary.mainaddress_text}
-										</span></td>
+										</span>
+									</td>
 								</tr>
 							</table>
 							<br />
@@ -40,7 +43,7 @@
 									<td rowspan="3" align="left">
 									</td>
 									<td rowspan="3" align="right">
-										${record@title}  ${statement.trandate}
+										${record@title} ${statement.trandate}
 									</td>
 								</tr>
 							</table>
