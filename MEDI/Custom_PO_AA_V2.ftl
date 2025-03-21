@@ -297,7 +297,7 @@
             <td colspan="3">${record.custbody_xxns_causaleditrasporto@label}<br />
                 ${record.custbody_xxns_causaleditrasporto}</td>
             <td colspan="3">Pezzi Totali<br />
-                ${totQuantity}</td>
+                <#setting number_format=",##0">${totQuantity}</td>
         </tr>
         <tr>
             <td colspan="3">Trasporto a cura di</td>
@@ -305,6 +305,7 @@
             <td colspan="3">Firma del vettore</td>
         </tr>
         <tr>
+        <#setting number_format=",##0.00 €">
            <td colspan="3">${record.custbody_xxns_portovalue_@label}<br />
                 ${record.custbody_xxns_portovalue_}</td>
             <td>${record.custbody_xxns_speseditrasporto@label}<br />
@@ -319,6 +320,7 @@
             <td colspan="3">Data e ora inizio trasporto</td>
             <td>Acconto</td>
             <td>Abbuoni</td>
+            <#setting number_format=",##0">
             <td>${record.custbody_xxns_numerocolli@label}<br />
                 ${record.custbody_xxns_numerocolli}</td>
             <td colspan="3">Firma del destinatario</td>
