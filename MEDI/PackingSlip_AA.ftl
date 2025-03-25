@@ -40,7 +40,7 @@
                     <#if companyInformation.logoUrl?length != 0>
                         <@filecabinet nstype="image" style="float: left; margin: 3px" src="${companyInformation.logoUrl}" />
                     </#if><br /><br /><br /><br /><br />
-                        <span class="nameandaddress" style = "font-size:8px;">${record.custbody_xxns_magazzinomeditalia}</span>
+                        <#--  <span class="nameandaddress" style = "font-size:8px;">${record.custbody_xxns_magazzinomeditalia}</span>  -->
                     </td>
                     <td colspan="3" align="center">
                         <span class="nameandaddress"><b>${companyInformation.companyName}</b></span><br />
@@ -165,34 +165,33 @@
             border-bottom: 1px solid black;
         }
     <#--  Fine aggiunta classe tabella extra  -->
+     
     </style>
 </head>
 <body header="nlheader" header-height="15%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
-    <table style="width: 100%; margin-top: 10px;">
+    <table style="width: 100%; margin-top: 10px; border: 1px solid black">
         <tr>
-            <td class="addressheader">${salesorder.shipaddress@label}</td>
-            <td class="addressheader">Bill to</td>
+            <td class="addressheader">${record.custbody_xxns_magazzinomeditalia@label}</td>
+            <td class="addressheader">${record.custbody_xxns_billtosalesorderimplemen@label}</td>
+            <td class="addressheader">${record.shipaddress@label}</td>
         </tr>
         <tr>
             <td class="address">${salesorder.shipaddress}</td>
             <td class="address">${record.custbody_xxns_billtosalesorderimplemen}</td>
+            <td class="address">${record.shipaddress}</td>
         </tr>
     </table>
     <table class="body" style="width: 100%; margin-top: 10px;">
         <tr>
             <th>${record.trandate@label}</th>
-            <th>${salesorder.linkedtrackingnumbers@label}</th>
-            <th>${record.shipmethod@label}</th>
-            <th>${record.shipphone@label}</th>
-            <th>${record.custbody_alf_comin_delivery_terms@label}</th>
+            <th>${record.custbody_str_incoterm@label}</th>
+            <th>${record.custbody_nexil_payment_method@label}</th>
             <th>${record.custbody_alf_mop@label}</th>
         </tr>
         <tr>
             <td>${record.trandate}</td>
-            <td>${salesorder.linkedtrackingnumbers}</td>
-            <td>${record.shipmethod}</td>
-            <td>${record.shipphone}</td>
-            <td>${record.custbody_alf_comin_delivery_terms}</td>
+            <td>${record.custbody_str_incoterm}</td>
+            <td>${record.custbody_nexil_payment_method}</td>
             <td>${record.custbody_alf_mop}</td>
         </tr>
     </table>
@@ -201,26 +200,28 @@
     <table class="itemtable" style="width: 100%; margin-top: 10px;">
         <thead>
         <tr>
-            <th colspan="12">${salesorder.item[0].item@label}</th>
+            <th colspan="6">${salesorder.item[0].item@label}</th>
+            <th colspan="12">${salesorder.item[0].description@label}</th>
             <#--  <th colspan="3">${salesorder.item[0].options@label}</th>  -->
-            <th colspan="2">${salesorder.item[0].units@label}</th>
+            <th colspan="3">${salesorder.item[0].units@label}</th>
             <#--  <th align="right" colspan="4">${salesorder.item[0].quantityordered@label}</th>
             <th align="right" colspan="4">${salesorder.item[0].quantityremaining@label}</th>  -->
             <th align="right" colspan="4">${salesorder.item[0].quantity@label}</th>
-            <#--  <th align="right" colspan="4">${salesorder.item[0].inventorydetail@label}</th>  -->
+            <th align="right" colspan="4">Batch Num</th> <!--${salesorder.item[0].inventorydetail@label}-->
             <th align="right" colspan="4">${salesorder.item[0].custcol_xxns_expiration_date@label}</th>
             <th align="right" colspan="4">${salesorder.item[0].custcol_xxns_cigname@label}</th>
         </tr>
         </thead>
         <#list salesorder.item as tranline>
             <tr>
-                <td colspan="12"><span class="itemname">${tranline.item}</span><br />${tranline.description}</td>
+                <td colspan="6"><span class="itemname">${tranline.item}</span></td>
+                <td colspan="12">${tranline.description}</td>
                 <#--  <td colspan="3">${tranline.options}</td>  -->
-                <td colspan="2">${tranline.units@label}</td>
+                <td colspan="3">${tranline.units@label}</td>
                 <#--  <td align="right" colspan="4">${tranline.quantityordered}</td>
                 <td align="right" colspan="4">${tranline.quantityremaining}</td>  -->
                 <td align="right" colspan="4">${tranline.quantity}</td>
-                <#--  <td align="right" colspan="4">${tranline.inventorydetail}</td>  -->
+                <td align="right" colspan="4">${tranline.inventorydetail}</td>
                 <td align="right" colspan="4">${tranline.custcol_xxns_expiration_date}</td>
                 <td align="right" colspan="4">${tranline.custcol_xxns_cigname}</td>
             </tr>
@@ -228,7 +229,7 @@
         </#list>
     </table>
     </#if>
-    <#if preferences.RETURNFORM && returnForm??>
+    <#--  <#if preferences.RETURNFORM && returnForm??>
     <hr />
     <div class="returnform">
         <table style="width: 100%; margin-top: 10px;">
@@ -254,7 +255,7 @@
                 <td colspan="4">&nbsp;</td>
             </tr>
         </table>
-        <#--  <table class="itemtable" style="width: 100%; margin-top: 10px;">
+        <table class="itemtable" style="width: 100%; margin-top: 10px;">
             <thead>
             <tr>
                 <th colspan="2">${returnForm.item}</th>
@@ -265,46 +266,53 @@
             <tr>
                 <td colspan="8">&nbsp;</td>
             </tr>
-        </table>  -->
-    </div></#if>
+        </table>
+    </div></#if>  -->
+
+
+    
+    ${record.custbodyxxns_avvertenzaperclienti__}
+
 
     <br />
     <#--  Tabella con campi aggiuntivi  -->
-    <table style="width: 100%;" class="campiextra" columns = "9">
+    <table style="width: 100%;" class="campiextra" columns="9">
         <tr>
-            <td colspan="3">${record.custbody_xxns_aspettoesterioredeibeni@label}<br />
+            <td colspan="3"><b>${record.custbody_xxns_aspettoesterioredeibeni@label}</b><br />
                 ${record.custbody_xxns_aspettoesterioredeibeni}
             </td>
-            <td colspan="3">${record.custbody_xxns_causaleditrasporto@label}<br />
+            <td colspan="3"><b>${record.custbody_xxns_causaleditrasporto@label}</b><br />
                 ${record.custbody_xxns_causaleditrasporto}</td>
-            <td colspan="3">Pezzi Totali<br />
+            <td colspan="3"><b>Pezzi Totali</b><br />
                 <#setting number_format=",##0">${totQuantity}</td>
         </tr>
         <tr>
-            <td colspan="3">Trasporto a cura di</td>
-            <td colspan="3">Vettori</td>
-            <td colspan="3">Firma del vettore</td>
+            <td colspan="3"><b>Trasporto a cura di</b><br />
+                ${record.custbody_xxns_3plcarrier}
+            </td>
+            <td colspan="3"><b>Vettori</b></td>
+            <td colspan="3"><b>Firma del vettore</b></td>
         </tr>
         <tr>
-        <#setting number_format=",##0.00 €">
-           <td colspan="3">${record.custbody_xxns_portovalue_@label}<br />
+            <#setting number_format=",##0.00 €">
+            <td colspan="3"><b>${record.custbody_xxns_portovalue_@label}</b><br />
                 ${record.custbody_xxns_portovalue_}</td>
-            <td>${record.custbody_xxns_speseditrasporto@label}<br />
+            <td><b>${record.custbody_xxns_speseditrasporto@label}</b><br />
                 ${record.custbody_xxns_speseditrasporto}</td>
-            <td>${record.custbody_xxns_spesediincasso@label}<br />
+            <td><b>${record.custbody_xxns_spesediincasso@label}</b><br />
                 ${record.custbody_xxns_spesediincasso}</td>
-            <td>${record.custbody_xxns_spesevariex__@label}<br />
+            <td><b>${record.custbody_xxns_spesevariex__@label}</b><br />
                 ${record.custbody_xxns_spesevariex__}</td>
-            <td colspan="3">Firma del conducente</td>
+            <td colspan="3"><b>Firma del conducente</b></td>
         </tr>
         <tr>
-            <td colspan="3">Data e ora inizio trasporto</td>
-            <td>Acconto</td>
-            <td>Abbuoni</td>
+            <td colspan="3"><b>Data e ora inizio trasporto</b></td>
+            <td><b>Acconto</b></td>
+            <td><b>Abbuoni</b></td>
             <#setting number_format=",##0">
-            <td>${record.custbody_xxns_numerocolli@label}<br />
+            <td><b>${record.custbody_xxns_numerocolli@label}</b><br />
                 ${record.custbody_xxns_numerocolli}</td>
-            <td colspan="3">Firma del destinatario</td>
+            <td colspan="3"><b>Firma del destinatario</b></td>
         </tr>
     </table>
     <br />
