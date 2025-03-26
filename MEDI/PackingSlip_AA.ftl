@@ -176,7 +176,7 @@
             <td class="addressheader">${record.shipaddress@label}</td>
         </tr>
         <tr>
-            <td class="address">${salesorder.shipaddress}</td>
+            <td class="address">${salesorder.custbody_xxns_magazzinomeditalia}</td>
             <td class="address">${record.custbody_xxns_billtosalesorderimplemen}</td>
             <td class="address">${record.shipaddress}</td>
         </tr>
