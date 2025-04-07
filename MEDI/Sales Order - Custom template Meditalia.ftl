@@ -37,8 +37,8 @@
             <table class="header" style="width: 100%;">
                 <tr>
                     <td rowspan="10">
-                    <#if companyInformation.logoUrl?length != 0>
-                        <@filecabinet nstype="image" style="float: left; margin: 3px" src="${companyInformation.logoUrl}" />
+                    <#if subsidiary.logo?length != 0>
+                        <@filecabinet nstype="image" style="float: left; margin: 3px" src="${subsidiary.logo}" />
                     </#if>
                     </td>
                     <#--  <td colspan="3" align="center">
@@ -115,7 +115,7 @@
         }
     </style>
 </head>
-<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="A4-LANDSCAPE">
+<body header="nlheader" header-height="20%" footer="nlfooter" footer-height="20pt" padding="0.3in 0.3in 0.3in 0.3in" size="A4-LANDSCAPE">
     <table style="width: 100%; border: 1px solid black;" padding="0.1in 0.1in 0.1in 0.1in">
         <tr>
             <td style="font-size: 8pt; padding: 6px 0 2px; font-weight: bold; color: #333333;" colspan="3">${companyInformation.companyName}</td>

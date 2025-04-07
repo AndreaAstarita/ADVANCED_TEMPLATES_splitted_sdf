@@ -19,8 +19,8 @@
             <table class="header" style="width: 100%;">
                 <tr>
                     <td rowspan="10">
-                    <#if companyInformation.logoUrl?length != 0>
-                        <@filecabinet nstype="image" style="float: left; margin: 3px" src="${companyInformation.logoUrl}" />
+                    <#if subsidiary.logo?length != 0>
+                        <@filecabinet nstype="image" style="float: left; margin: 3px" src="${subsidiary.logo}" />
                     </#if>
                     </td>
                     <td colspan="3" align="center">
@@ -163,7 +163,7 @@
         }
     </style>
 </head>
-<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+<body header="nlheader" header-height="15%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
     <#-- Tabella con i destinatari -->
     <table style="width: 100%; border: 1px solid black;">
         <tr>
