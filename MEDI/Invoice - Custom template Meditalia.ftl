@@ -312,7 +312,7 @@
                     </td>
                     <td>
                         <p style="font-size:6pt; padding-bottom:-8px">
-                            <#if .locale=="it_IT">Vettore<#else>Shipping Carrier</#if>
+                            <#if .locale=="it_IT">Vettore<#else>Shipping Carrier</#if><br />
                             ${record.custbody_xxns_3plcarrier}
                         </p>
                         <#--  <#if record.finchrg=="F">
@@ -338,7 +338,7 @@
                             ${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_bankname}&nbsp;<br />
                             IBAN: ${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_iban}&nbsp;<br />
                             Swift Code: ${record.custbody_nexil_ep_sale_companybank.custrecord_nexil_ep_cb_swift}&nbsp;<br />
-                            Swift Details: ${record.custbody_xxns_bicbankdetail}
+                            <#--  Swift Details: ${record.custbody_xxns_bicbankdetail}  -->
                         </#if>
                     </td>
                 </tr>
@@ -391,8 +391,8 @@
                     </td>
                 </tr>
                 </table> -->
-                <div style="clear: both;">&nbsp;</div>
-                <br /><br />
+                <div style="clear: both;"></div>
+                
                 <!-- <table class="body" style="width: 100%; margin-top: 10px;">
                     <tr>
                         <th>
@@ -492,6 +492,9 @@
                                             ${item.item}
                                         </span>
                                     </td>
+                                    <#if item.quantity?string == "">
+                                        <td colspan="46">${item.description}</td>
+                                    <#else>
                                     <td colspan="12">
                                         ${item.description}
                                     </td>
@@ -524,6 +527,7 @@
                                     <td colspan="4" align="right">
                                         ${item.custcol_xxns_cigname}
                                     </td>
+                                    </#if>
                                 </tr>
                             </#list>
                             <!-- end items -->
