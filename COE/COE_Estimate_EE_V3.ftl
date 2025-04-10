@@ -352,12 +352,11 @@ ${record.total@label?upper_case}
               ${record.shipaddress}
             </td>
             <td colspan="4" style="font-color: red;">
-            <#if record.custbody4 == "100% Preordine" >
               <a href="${record.custbody_modulo_spedizioni_2024@url}" target="_blank" style="color:rgb(128, 0, 0);">
                 In caso di segnalazioni particolari riguardo l'indirizzo di destinazione , si prega di compilare il seguente modulo e inviarlo al commerciale di riferimento.
               </a>
-            </#if>
-              
+                          <!-- <#if record.custbody4 == "100% Preordine" > -->
+            <!-- </#if> -->  
             </td>
             <!-- <td align="right" colspan="5" style="font-size: 28pt; padding-top: 20px; background-color: #e3e3e3;">
 ${record.total}
@@ -486,8 +485,8 @@ ${item.custcoldescrizione_tax_code_line@label}
                                 <#assign cust_rate=item.rate>
                               </#if>
                               <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
-                                  <#if item.description?? && item.description !="">
-                                    ${item.custcolxxns_dispalynamecodcoe} - ${item.description}
+                                  <#if (item.description?? && item.description !="") && (item.custcolxxns_dispalynamecodcoe?? && item.custcolxxns_dispalynamecodcoe !="")>
+                                    ${item.custcolxxns_dispalynamecodcoe} - ${item.description}                                                                  
                                     <#else>
                                       ${item.item}
                                   </#if>
@@ -698,7 +697,7 @@ ${item.custcoldescrizione_tax_code_line}
                 <#if x !=0>
                   <tr>
                     <td align="right"> <b>
-                        <!--Acconto: <br />IVA Acconto:<br />-->Acconto da versare (I.C):
+                        <!--Acconto: <br />IVA Acconto:<br />-->Acconto/Saldo da Versare (IVA Cmp):
                       </b></td>
                     <#assign accontoIVA=((x*accIva)+x)>
                       <td align="right">

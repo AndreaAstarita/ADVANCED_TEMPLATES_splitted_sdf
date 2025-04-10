@@ -440,8 +440,8 @@ ${item.tax1amt@label}
                                         <#assign cust_rate=item.rate>
                               </#if>
                               <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
-                                  <#if item.description?? && item.description !="">
-                                    ${item.custcolxxns_dispalynamecodcoe} - ${item.description}
+                                 <#if (item.description?? && item.description !="") && (item.custcolxxns_dispalynamecodcoe?? && item.custcolxxns_dispalynamecodcoe !="")>
+                                    ${item.custcolxxns_dispalynamecodcoe} - ${item.description}                                                                  
                                     <#else>
                                       ${item.item}
                                   </#if>
