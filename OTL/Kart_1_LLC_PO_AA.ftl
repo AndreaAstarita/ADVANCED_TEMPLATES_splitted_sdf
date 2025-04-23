@@ -371,7 +371,7 @@
 							</#list>
 							<#-- check box: ${record.custbody_xxns_showvendorname} -->
 								<!-- end check -->
-								<#assign arr_taxcode = ''>
+								<#assign arr_taxcode = []>
 								<table class="itemtable" style="width: 100%;">
 									<!-- start items -->
 									<#list record.item as item>
@@ -491,13 +491,11 @@ ${item.quantity@label?upper_case}
 							${localcurrency}${amtval}
 						</td> -->
 						</tr>
-						<#if item.taxcode == '312' || item.taxcode == '320'>
-										<#if arr_taxcode?length == 0>
-											<#assign arr_taxcode = item.taxcode>
-										<#else>
-											<#assign arr_taxcode = arr_taxcode + ',' + item.taxcode>
-										</#if>
-									</#if>
+							<#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
+								<#if !(arr_taxcode?seq_contains(item.taxcode))>
+									<#assign arr_taxcode = arr_taxcode + [item.taxcode]>
+								</#if>
+							</#if>
 						</#list><!-- end items -->
 						</table>
 						</#if>
@@ -587,7 +585,9 @@ ${item.quantity@label?upper_case}
 							<!-- end expense -->
 						</#if>
 						
-						<span style="font-size: 8px;">* ${arr_taxcode}</span>
+						<#if arr_taxcode?has_content>
+							<span style="font-size: 8px;">${arr_taxcode?join(", ")}</span>
+						</#if>
 							<hr style="border: 2px solid; color: #657796;" />
 							<!-- Variabili globali in base alla lingua -->
 							<#if .locale=="it_IT">
@@ -608,7 +608,7 @@ ${item.quantity@label?upper_case}
 													<thead>
 														<tr style="line-height: 100%; font-size: 9px;">
 															<th style="text-align: right;">Tax Code</th>
-															<th style="text-align: right;">Percentage</th>
+															<th style="text-align: right;">%</th>
 															<th style="text-align: right;">Amount</th>
 															<th style="text-align: right;">Tax Amount</th>
 														</tr>
