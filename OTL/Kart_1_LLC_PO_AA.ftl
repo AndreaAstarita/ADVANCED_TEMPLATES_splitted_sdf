@@ -139,7 +139,7 @@
 									vertical-align: middle;
 									border: .5px;
 									border-color: #657796;
-									border-collapse: collapse;" colspan="4">
+									border-collapse: collapse;" colspan="3">
 							${record.custbody_xxns_otl_odv_ref}
 						</td>
 					</tr>
@@ -153,7 +153,7 @@
 									vertical-align: middle;
 									border: .5px;
 									border-color: #657796;
-									border-collapse: collapse;" colspan="4">
+									border-collapse: collapse;" colspan="3">
 							${record.custbody_xxns_otl_odv_doc_ref}
 						</td>
 					</tr>
