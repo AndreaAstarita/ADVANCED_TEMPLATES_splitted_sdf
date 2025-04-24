@@ -25,13 +25,13 @@
                         <#--  <span class="nameandaddress">${companyInformation.companyName}</span><br />
                         <span class="nameandaddress">${companyInformation.addressText}</span>  -->
                     </td>
-                    <td align="right"><span class="title">${record@title}</span></td>
-                </tr>
-                <tr>
-                    <td align="right"><span class="number">#${record.tranid}</span></td>
+                    <#--  <td align="right"><span class="title">${record@title}</span></td>  -->
                 </tr>
                 <tr>
                     <td align="right">${record.trandate}</td>
+                </tr>
+                <tr>
+                    <td align="right"><span class="number">#${record.tranid}</span></td>
                 </tr>
             </table>
         </macro>
@@ -149,17 +149,17 @@
     <table style="width: 100%;">
         <tr>
             <td class="addressheader" colspan="6"><b>${record.billaddress@label}</b></td>
-            <td class="totalboxtop" colspan="5"><b>${record.total@label?upper_case}</b></td>
+            <#--  <td class="totalboxtop" colspan="5"><b>${record.total@label?upper_case}</b></td>  -->
         </tr>
         <tr>
             <td class="address" colspan="6" rowspan="2">${record.billaddress}</td>
-            <td class="totalboxmid" align="right" colspan="5">${record.total}</td>
+            <#--  <td class="totalboxmid" align="right" colspan="5">${record.total}</td>  -->
         </tr>
-        <tr>
+        <#--  <tr>
             <td class="totalboxbot" align="right" colspan="5"><b>${record.duedate@label}:</b> ${record.duedate}</td>
-        </tr>
+        </tr>  -->
     </table>
-    <table class="body" style="width: 100%;">
+    <#--  <table class="body" style="width: 100%;">
         <tr>
             <th>${record.duedate@label}</th>
             <th>${record.otherrefnum@label}</th>
@@ -170,7 +170,8 @@
             <td>${record.otherrefnum}</td>
             <td>${record.billphone}</td>
         </tr>
-    </table>
+    </table>  -->
+    <span style="font-size: 10px;">Quote: ${record.memo}</span>
     <#if record.item?has_content>
     <table class="itemtable" style="width: 100%;">
         <!-- start items -->
@@ -178,18 +179,19 @@
             <#if item_index==0>
                 <thead>
                 <tr>
+                    <th colspan="12">${item.description@label}</th>
                     <th colspan="3" align="center">${item.quantity@label}</th>
-                    <th colspan="12">${item.item@label}</th>
-                    <th colspan="3">${item.options@label}</th>
+                    
+                    <#--  <th colspan="3">${item.options@label}</th>  -->
                     <th colspan="4" align="right">${item.rate@label}</th>
                     <th colspan="4" align="right">${item.amount@label}</th>
                 </tr>
                 </thead>
             </#if>
             <tr>
-                <td colspan="3" line-height="150%" align="center">${item.quantity}</td>
-                <td colspan="12"><span class="itemname">${item.item}</span><br />${item.description}</td>
-                <td colspan="3">${item.options}</td>
+                <td colspan="12">${item.description}</td>
+                <td colspan="3" line-height="150%" align="center">${item.quantity}</td> 
+                <#--  <td colspan="3">${item.options}</td>  -->
                 <td colspan="4" align="right">${item.rate}</td>
                 <td colspan="4" align="right">${item.amount}</td>
             </tr>
