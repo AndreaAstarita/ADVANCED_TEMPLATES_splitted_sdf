@@ -82,14 +82,10 @@
             </table>
         </macro>
         <macro id="nlfooter">
-            <table class="footer">
+            <table style="width: 100%;">
                 <tr>
-                <#if preferences.PRINT_BARCODES>
-                    <td>
-                        <barcode codetype="code128" showtext="true" value="${record.tranid}"/>
-                    </td>
-                </#if>
-                    <td align="right">
+                    <td></td>
+                    <td align= "right" style="width: 100px; text-align: right;">
                         <pagenumber/> of <totalpages/>
                     </td>
                 </tr>
@@ -190,7 +186,7 @@
             <td class="addressheader" style="vertical-align: middle;">${record.tranid@label}</td>
             <td class="addressheader" style="vertical-align: middle;">${record.custbody_xxns_otl_odv_ref@label}</td>
             <#--  <td class="addressheader" style="vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref@label}</td>  -->
-            <td class="addressheader" style="vertical-align: middle;"></td>
+            <#--  <td class="addressheader" style="vertical-align: middle;"></td>  -->
         </tr>
         <tr>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">Documento di Trasporto</td>
@@ -198,7 +194,7 @@
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.tranid}</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>
             <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref}</td>  -->
-            <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;"><pagenumber/> of <totalpages/></td>
+            <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;"><pagenumber/> of <totalpages/></td>  -->
         </tr>
     </table>
     <div style="height: 1mm;"></div>
