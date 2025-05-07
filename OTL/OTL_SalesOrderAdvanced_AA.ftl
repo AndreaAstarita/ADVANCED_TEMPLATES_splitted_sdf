@@ -128,6 +128,128 @@
 	<td align="right"><pagenumber/> of <totalpages/></td>
 	</tr></table>
         </macro>
+
+    
+    <#macro m_somma_per_tax_code items groupField>
+        <#local sum=0>
+            <#local amount_sum=0>
+                <#local q_sum=0>
+                    <#local tax_sum=0>
+                        <table class="total" style="width: 100%;">
+                            <thead>
+                                <tr align="middle" class = "totalrow" style="line-height: 100%; font-size: 9px; font-weight: bold;">
+                                    <td style="text-align: middle;">VAT</td>
+                                    <td style="text-align: middle;">TAX</td>
+                                    <td style="text-align: middle;">To. VAT</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <#local sortedItems=items?sort_by(groupField)>
+                                    <#local groupStart=0>
+                                        <#list sortedItems as item>
+                                            <#-- Get the field value dynamically using groupField -->
+                                                <#local fieldValue=item[groupField]>
+                                                    <#if fieldValue!=''>
+                                                        <!-- Se ha un solo elemento -->
+                                                        <#if item?is_first && item?is_last>
+                                                            <#local sum +=item.amount>
+                                                                <#local q_sum +=item.quantity>
+                                                                    <#local amount_sum=q_sum*item.rate>
+                                                                        <#local tax_sum+=item.tax1amt>
+                                                                        <tr class = "totalrow" style="line-height: 100%; font-size: 9px;">
+                                                                            <td style="text-align: right;">${fieldValue}</td>
+                                                                            <td style="text-align: right;">
+                                                                                <#setting number_format=",##0.00 €">
+                                                                                    <#setting locale="it_IT">
+                                                                                        ${sum}
+                                                                            </td>
+                                                                            <td style="text-align: right;">
+                                                                                <#setting number_format=",##0.00 €">
+                                                                                    <#setting locale="it_IT">
+                                                                                        ${tax_sum}
+                                                                            </td>
+                                                                        </tr>
+                                                                        <!-- Se cambio gruppo e non è l'ultimo -->
+                                                                        <#elseif !item?is_last && sortedItems[item_index+1]
+                                                                            [groupField]
+                                                                            !=fieldValue>
+                                                                            <#local sum +=item.amount>
+                                                                                <#local q_sum +=item.quantity>
+                                                                                    <#local amount_sum=q_sum*item.rate>
+                                                                                        <#local tax_sum+=item.tax1amt>
+                                                                                        <tr class = "totalrow" style="line-height: 100%; font-size: 9px;">
+                                                                                            <td style="text-align: right;">${fieldValue}</td>
+                                                                                            <td style="text-align: right;">
+                                                                                                <#setting number_format=",##0.00 €">
+                                                                                                    <#setting locale="it_IT">
+                                                                                                        ${sum}
+                                                                                            </td>
+                                                                                            <td style="text-align: right;">
+                                                                                                <#setting number_format=",##0.00 €">
+                                                                                                    <#setting locale="it_IT">
+                                                                                                        ${tax_sum}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <#local sum=0>
+                                                                                            <#local q_sum=0>
+                                                                                                <#local amount_sum=0>
+                                                                                                    <#local tax_sum=0>
+                                                                                                    <!-- Se non cambio gruppo e non è l'ultimo -->
+                                                                                                    <#elseif !item?is_last && sortedItems[item_index+1]
+                                                                                                        [groupField]==fieldValue>
+                                                                                                        <#local sum +=item.amount>
+                                                                                                            <#local tax_sum+=item.tax1amt>
+                                                                                                                <#if q_sum??>
+                                                                                                                    <#local q_sum +=item.quantity>
+                                                                                                                </#if>
+                                                                                                                <#local amount_sum=q_sum*item.rate>
+                                                                                                                    <!-- Se non cambio gruppo ed è l'ultimo -->
+                                                                                                                    <#elseif item?is_last && sortedItems[item_index-1]
+                                                                                                                        [groupField]==fieldValue>
+                                                                                                                        <#local sum +=item.amount>
+                                                                                                                            <#local q_sum +=item.quantity>
+                                                                                                                                <#local amount_sum=q_sum*item.rate>
+                                                                                                                                    <#local tax_sum+=item.tax1amt>
+                                                                                                                                    <tr class = "totalrow" style="line-height: 100%; font-size: 9px;">
+                                                                                                                                        <td style="text-align: right;">${fieldValue}</td>
+                                                                                                                                        <td style="text-align: right;">
+                                                                                                                                            <#setting number_format=",##0.00 €">
+                                                                                                                                                <#setting locale="it_IT">
+                                                                                                                                                    ${sum}
+                                                                                                                                        </td>
+                                                                                                                                        <td style="text-align: right;">
+                                                                                                                                            <#setting number_format=",##0.00 €">
+                                                                                                                                                <#setting locale="it_IT">
+                                                                                                                                                    ${tax_sum}
+                                                                                                                                        </td>
+                                                                                                                                    </tr>
+                                                                                                                                    <!-- Se cambio gruppo ed è l'ultimo -->
+                                                                                                                                    <#elseif item?is_last && sortedItems[item_index-1]
+                                                                                                                                        [groupField]
+                                                                                                                                        !=fieldValue>
+                                                                                                                                        <#local sum=item.amount>
+                                                                                                                                            <#local q_sum=item.quantity>
+                                                                                                                                                <#local amount_sum=q_sum*item.rate>
+                                                                                                                                                    <#local tax_sum=item.tax1amt>
+                                                                                                                                                    <tr class = "totalrow" style="line-height: 100%; font-size: 9px;">
+                                                                                                                                                        <td style="text-align: right;">${fieldValue}</td>
+                                                                                                                                                        <td style="text-align: right;">
+                                                                                                                                                            <#setting number_format=",##0.00 €">
+                                                                                                                                                                <#setting locale="it_IT">
+                                                                                                                                                                    ${sum}
+                                                                                                                                                        </td>
+                                                                                                                                                        <td style="text-align: right;">
+                                                                                                                                                            <#setting number_format=",##0.00 €">
+                                                                                                                                                                <#setting locale="it_IT">
+                                                                                                                                                                    ${tax_sum}
+                                                                                                                                                        </td>
+                                                                                                                                                    </tr>
+                                                    </#if>
+                                                </#if>
+                                    </#list>
+                            </tbody>
+                        </table>
+    </#macro>
     </macrolist>
     <style type="text/css">* {
 		<#if .locale == "zh_CN">
@@ -153,8 +275,8 @@
             font-size: 8pt;
             vertical-align: middle;
             padding: 5px 6px 3px;
-            background-color: #657796;
-            color: #ffffff;
+            background-color: #e3e3e3;
+            color: #333333;
         }
         td {
             padding: 4px 6px;
@@ -165,30 +287,15 @@
             color: #333333;
         }
         table.header td {
-            padding: 4px 6px;
+            padding: 0;
             font-size: 10pt;
-        }
-     	table.header td.label {
-            padding: 4px 6px;
-            font-size: 10pt;
-          	font-weight: bold;
-        }
-      	table.header td.value {
-            padding: 4px 6px;
-            font-size: 9pt;
         }
         table.footer td {
             padding: 0;
             font-size: 8pt;
         }
         table.itemtable th {
-            font-size: 9pt;
-          	padding-bottom: 10px;
-            padding-top: 10px;
-        }
-      	table.itemtable td {
-            font-size: 9pt;
-          	padding-bottom: 10px;
+            padding-bottom: 10px;
             padding-top: 10px;
         }
       	table.addresstable {
@@ -198,36 +305,18 @@
           	margin-top: 0px;
           	margin-bottom: 0px;
         }
-      	table.body {
-        	padding-top: 0px;
-            padding-bottom: 0px;
-          	margin-top: 0px;
-          	margin-bottom: 0px;
-      	}
-      	table.body tr {
-            border: 0px;
-          	border-collapse: collapse;
-        }
-        table.body th {
-            font-size: 9pt;
-          	padding: 8px;
-          	align: center;
-        }
-      	table.body td {
-          	font-size: 9pt;  
-          	padding: 5px;
-          	align: center;
-          	vertical-align: middle;
-          	border: .5px;
-            border-color: #657796;
-          	border-collapse: collapse;
-        }
         table.total {
             page-break-inside: avoid;
+            border-collapse: collapse;
         }
         tr.totalrow {
             background-color: #ffffff;
-            line-height: 150%;
+            line-height: 100%;
+        }
+        table.total td {
+            border: 0.2mm solid #657796;
+            text-align: right;
+            padding: 4px;
         }
         td.totalboxtop {
             font-size: 12pt;
@@ -258,9 +347,13 @@
             background-color: #e3e3e3;
             font-weight: bold;
         }
-      	table.remarks {
+        table.remarks {
             font-size: 9pt;
+            border-collapse: collapse;
         }
+        <#--  table.remarks th, table.remarks td {
+            border: 0.5mm solid black;
+        }  -->
         span.title {
             font-size: 24pt;
         }
@@ -282,12 +375,12 @@
 <body header="nlheader" header-height="27%" footer="nlfooter" footer-height="20pt" padding="0.8in" size="Letter">
   <table style="width: 100%; margin-top: 10px; text-align: center;">
         <tr>
-            <td class="addressheader" style="vertical-align: middle;">TIPO DOCUMENTO</td>
-            <td class="addressheader" style="vertical-align: middle;">${record.trandate@label}</td>
-            <td class="addressheader" style="vertical-align: middle;">${record.tranid@label}</td>
-            <td class="addressheader" style="vertical-align: middle;">${record.salesrep@label}</td>
+            <td class="addressheader" style="vertical-align: middle;"><b>TIPO DOCUMENTO</b></td>
+            <td class="addressheader" style="vertical-align: middle;"><b>${record.trandate@label}</b></td>
+            <td class="addressheader" style="vertical-align: middle;"><b>${record.tranid@label}</b></td>
+            <td class="addressheader" style="vertical-align: middle;"><b>${record.salesrep@label}</b></td>
             
-            <td class="addressheader" style="vertical-align: middle;">${record.custbody_xxns_otl_odv_ref@label}</td>
+            <td class="addressheader" style="vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_ref@label}</b></td>
             <#--  <td class="addressheader" style="vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref@label}</td>  -->
             <#--  <td class="addressheader" style="vertical-align: middle;"></td>  -->
         </tr>
@@ -301,9 +394,7 @@
             <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;"><pagenumber/> of <totalpages/></td>  -->
         </tr>
     </table>
-&nbsp;
-    
-    <table style="width: 100%; margin-top: 10px; text-align: center;">
+    <table style="width: 100%; margin-top: 1px; text-align: center;">
         <tr>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_ref@label}</b></td>
             <td class="address" style="border: 1px solid black; padding: 0.5px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>
@@ -314,24 +405,12 @@
         </tr>
         <tr>
             <td style="vertical-align: middle;"></td>
-            <td style="border: 1px solid black; padding: 0.5px; margin: 1px; text-align: left; vertical-align: middle;">${record.currency}</td>
+            <td align="right" style="padding: 0.5px; margin: 1px; text-align: right; vertical-align: middle;">Reference Currency: ${record.currency}</td>
         </tr>
     </table>
 <div style="height: 1mm;"></div>
-<table class="body" style="width: 100%;"><tr>
-	<th style="width: 20%;">${record.shipmethod@label?upper_case}</th>
-	<th style="width: 15%;">${record.shipdate@label?upper_case}</th>
-	<th style="width: 20%;">${record.otherrefnum@label?upper_case}</th>
-	<th style="width: 30%;">${record.memo@label?upper_case}</th>
-	<th style="width: 15%;">${record.terms@label?upper_case}</th>
-	</tr>
-	<tr>
-	<td style="width: 20%;">${record.shipmethod}</td>
-	<td style="width: 15%;">${record.shipdate}</td>
-	<td style="width: 20%;">${record.otherrefnum}</td>
-	<td style="width: 30%;">${record.memo}</td>
-	<td style="width: 15%;">${record.terms}</td>
-	</tr></table>
+
+
 <br /><#if record.item?has_content>
 <!-- check if record has tax amount/rate first -->
 <#assign tax_amt = false>
@@ -347,42 +426,46 @@
 	<#if (item.taxrate?length != 0) ><#assign tax_rate_st = true></#if>
 </#list>
 <!-- end check -->
-<table class="itemtable" style="width: 100%;"><!-- start items --><#list record.item as item><#if item_index==0>
+<table class="itemtable" style="width: 100%; margin-top: 10px;"><!-- start items -->
+<#list record.item as item>
+<#if item_index==0>
 <thead>
 	<tr>
-	<th colspan="8">${item.item@label?upper_case}</th>
+	<th colspan="4">${item.item@label?upper_case}</th>
 	<th colspan="7">${item.description@label?upper_case}</th>
-	<#if tax_amt>
+    <th colspan="2">U.M.</th>
+	<#--  <#if tax_amt>
 	<th colspan="4">${item.tax1amt@label?upper_case}</th>
 	<#elseif tax_amt_st>
 	<th colspan="4">${item.taxamount@label?upper_case}</th>
-	</#if>
-	<#if tax_rate>
-	<!-- <th colspan="2">${item.taxrate1@label?upper_case}</th> -->
+	</#if>  -->
+	<#--  <#if tax_rate>
 	<th colspan="3" align="center">&nbsp;TAX<br/>RATE</th>
 	<#elseif tax_rate_st>
 	<th colspan="3" align="center">&nbsp;TAX<br/>RATE</th>
-	</#if>
+	</#if>  -->
 	<!-- <th align="center" colspan="3">${item.quantity@label?upper_case}</th> -->
 	<th align="center" colspan="2">QTY</th>
-	<th align="center" colspan="5">${item.rate@label?upper_case}</th>
-	<th align="center" colspan="5">${item.amount@label?upper_case}</th>
-    <th align="center" colspan="2">Campo articolo test</th>
+	<th align="right" colspan="5">${item.rate@label?upper_case}</th>
+	<th align="right" colspan="5">${item.amount@label?upper_case}</th>
+    <th align="right" colspan="5">${item.tax1amt@label?upper_case}</th>
 	</tr>
 </thead>
-</#if><tr style="background-color: <#if (item_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
-	<td colspan="8">${item.item}</td>
+</#if>
+<tr style="background-color: <#if (item_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
+	<td colspan="4">${item.item}</td>
 	<td colspan="7">${item.description}</td>
-	<#if tax_amt>
+    <td colspan="2">${item.units}</td>
+	<#--  <#if tax_amt>
     <td colspan="4">${item.tax1amt}</td>
 	<#elseif tax_amt_st>
 	<td colspan="4">${item.taxamount}</td>
-	</#if>
-	<#if tax_rate>
+	</#if>  -->
+	<#--  <#if tax_rate>
     <td colspan="3" align="center">${item.taxrate1}</td>
 	<#elseif tax_rate_st>
 	<td colspan="3" align="center">${item.taxrate}</td>
-	</#if>
+	</#if>  -->
 	<td align="center" colspan="2" line-height="150%">${item.quantity}</td>
 	<#if item.rate?length != 0 >
 		<#assign localcurrency = item.rate?string[0] />
@@ -395,33 +478,69 @@
 	<#assign amtval = item.amount?string(",##0.00") />
 	<td align="right" colspan="5">${localcurrency}${rateval}</td>
 	<td align="right" colspan="5">${localcurrency}${amtval}</td>
-      <td align="right" colspan="2">${item.item.vendorname}</td>
+    <td align="right" colspan="5">${item.tax1amt}</td>
 	</tr>
 	</#list><!-- end items --></table>
 </#if>
 
+<div style="height: 1mm;"></div>
+<p style="font-size: 8px;"><b>Note:</b> ${record.custbody_xxns_otl_odv_note}</p><br />
+
 <hr style="border: 2px solid; color: #657796;" />
-<table class="total" style="width: 100%;"><tr class="totalrow">
-	<td background-color="#ffffff" colspan="4">&nbsp;</td>
-	<td align="right"><b>${record.subtotal@label?upper_case}</b></td>
-	<td align="right">${record.subtotal}</td>
-	</tr>
-	<tr class="totalrow">
-	<td background-color="#ffffff" colspan="4">&nbsp;</td>
-	<td align="right"><b>${record.taxtotal@label?upper_case}</b></td>
-	<td align="right">${record.taxtotal}</td>
-	</tr>
-	<#if record.shippingcost?length != 0 >
-	<tr class="totalrow">
-	<td background-color="#ffffff" colspan="4">&nbsp;</td>
-	<td align="right"><b>${record.shippingcost@label?upper_case}</b></td>
-	<td align="right">${record.shippingcost}</td>
-	</tr>
-	</#if>
-	<tr class="totalrow">
-	<td background-color="#ffffff" colspan="4">&nbsp;</td>
-	<td align="right"><b>${record.total@label?upper_case}</b></td>
-	<td align="right">${record.total}</td>
-	</tr></table>
+<!-- Variabili globali in base alla lingua -->
+<#if .locale=="it_IT">
+    <#assign l_piva="P.IVA">
+    <#assign l_fis="C.F.">
+    <#assign l_tot="Totale">
+<#else>
+    <#assign l_piva="VAT REG">
+    <#assign l_fis="F.C.">
+    <#assign l_tot="Total">
+</#if>
+<table class="remarks" style="width: 100%;">
+    <tr>
+        <td align="left" colspan="5">
+            <@m_somma_per_tax_code record.item 'taxcode' ; />
+        </td>
+        <td align="right" colspan="5">
+            <table class="total" style="width: 100%;">
+                <tr class="totalrow">
+                    
+                    <td align="right" colspan="2"><b>${record.subtotal@label?upper_case}</b></td>
+                    <td align="right" colspan="2">${record.subtotal}</td>
+                </tr>
+                <tr class="totalrow">
+                    
+                    <td align="right" colspan="2"><b>${record.taxtotal@label?upper_case}</b></td>
+                    <td align="right" colspan="2">${record.taxtotal}</td>
+                </tr>
+                <#if record.shippingcost?length != 0 >
+                <tr class="totalrow">
+                    
+                    <td align="right" colspan="2"><b>${record.shippingcost@label?upper_case}</b></td>
+                    <td align="right" colspan="2">${record.shippingcost}</td>
+                </tr>
+                </#if>
+                <tr class="totalrow">
+                    
+                    <td align="right" colspan="2"><b>${record.total@label?upper_case}</b></td>
+                    <td align="right" colspan="2">${record.total}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<div style="height: 5mm;"></div>
+
+<table class="total" style="width: 100%;">
+    <tr>
+        <td style="width: 50%;">
+           <b>NOTES:</b>
+        </td>
+        <td style="width: 50%;">
+            ${record.custbody_xxns_otl_odv_note}
+        </td>
+    </tr>
+</table>
 </body>
 </pdf>
