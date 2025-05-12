@@ -428,6 +428,7 @@
 	<#if (item.taxrate?length != 0) ><#assign tax_rate_st = true></#if>
 </#list>
 <!-- end check -->
+<#assign arr_taxcode = []>
 <table class="itemtable" style="width: 100%; margin-top: 10px;"><!-- start items -->
 <#list record.item as item>
 <#if item_index==0>
@@ -483,6 +484,7 @@
     <td align="right" colspan="5">${item.tax1amt}</td>
 	</tr>
 
+    
     <#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
         <#if !(arr_taxcode?seq_contains(item.taxcode))>
             <#assign arr_taxcode = arr_taxcode + [item.taxcode]>
@@ -504,7 +506,8 @@
 </#if>
 
 <#if arr_taxcode?has_content>
-    <span style="font-size: 8px;">${arr_taxcode?join(", ")}</span>
+    <span style="font-size: 8px;">${arr_taxcode?join(", ")}</span> |
+    <span style="font-size: 8px;">${record.custbody_xxns_diciturastandardpo}</span>
 </#if>
 <table class="remarks" style="width: 100%;">
     <tr>
