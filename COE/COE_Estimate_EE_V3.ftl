@@ -352,8 +352,9 @@ ${record.total@label?upper_case}
               ${record.shipaddress}
             </td>
             <td colspan="4" style="font-color: red;">
-              <a href="${record.custbody_modulo_spedizioni_2024@url}" target="_blank" style="color:rgb(128, 0, 0);">
-                In caso di segnalazioni particolari riguardo l'indirizzo di destinazione , si prega di compilare il seguente modulo e inviarlo al commerciale di riferimento.
+              <a href="${record.custbody_modulo_dichiarazioni_2024@url}" target="_blank" style="color:rgb(128, 0, 0);">
+                cliccare qui per scaricare il modulo richiesta iva agevolata
+                <#--  In caso di segnalazioni particolari riguardo l'indirizzo di destinazione , si prega di compilare il seguente modulo e inviarlo al commerciale di riferimento.  -->
               </a>
                           <!-- <#if record.custbody4 == "100% Preordine" > -->
             <!-- </#if> -->  
@@ -473,10 +474,10 @@ ${item.custcoldescrizione_tax_code_line@label}
                             <tr>
                               <!-- Per caricare immagini ed allegati devo inserire @url alla fine del campo, dentro le parentesi graffe!!! -->
                               <!-- <td align="center" colspan="5">
-              <#if item.custcol_xxns_immagine1?starts_with("http")>
-              <img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
-          </#if>
-            </td> -->
+                                  <#if item.custcol_xxns_immagine1?starts_with("http")>
+                                  <img src="${item.custcol_xxns_immagine1}" style="height: 20px; width: 30px;"></img>
+                              </#if>
+                                </td> -->
                               <#if record.custbody_xxns_ordine_markup==true>
                                 <#assign cust_account=item.custcolxxns_markup_effective_amount>
                                 <#assign cust_rate=item.custcolxxns_markup_effective_rate>
@@ -485,11 +486,13 @@ ${item.custcoldescrizione_tax_code_line@label}
                                 <#assign cust_rate=item.rate>
                               </#if>
                               <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
-                                  <#if (item.description?? && item.description !="") && (item.custcolxxns_dispalynamecodcoe?? && item.custcolxxns_dispalynamecodcoe !="")>
+                                 <#if (item.description?? && item.description !="") && (item.custcolxxns_dispalynamecodcoe?? && item.custcolxxns_dispalynamecodcoe !="")>
                                     ${item.custcolxxns_dispalynamecodcoe} - ${item.description}                                                                  
-                                    <#else>
+                                 <#elseif (item.description?? && item.description !="")>
+                                    ${item.description}
+                                 <#else>
                                       ${item.item}
-                                  </#if>
+                                 </#if>
                                 </span></td>
                               <td align="center" colspan="4" line-height="150%">
                                 ${item.units}
@@ -870,7 +873,13 @@ ${y*depIVA}
             </td>
           </tr>
         </table> 
-        <br /><br /><br /><br />
+        <br /><br />
+        <p style="font-size: 9pt; font-color: red;">
+            <a href="${record.custbody_modulo_spedizioni_2024@url}" target="_blank" style="color:rgb(128, 0, 0);">
+              In caso di segnalazioni particolari riguardo l'indirizzo di destinazione , si prega di compilare il seguente modulo e inviarlo al commerciale di riferimento.
+            </a>
+        </p>
+        <br /><br />
         <b>CONDIZIONI GENERALI DI VENDITA – Versione 01/2022</b>
         <ol style="list-style-type: none; font-size: 10px;">
           <li value="1)">PREMESSE<br />

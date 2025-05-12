@@ -71,6 +71,8 @@
                                 ${subsidiary.mainaddress_text}
                                 <br />
                                 ${subsidiary.email}
+                                <br />
+                                ${subsidiary.federalidnumber}
                                 <#elseif companyInformation.addressText?length !=0>
                                     ${companyInformation.addressText}
                                     <br />
@@ -380,7 +382,7 @@
             <td class="addressheader" style="vertical-align: middle;"><b>${record.tranid@label}</b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.salesrep@label}</b></td>
             
-            <td class="addressheader" style="vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_ref@label}</b></td>
+            <#--  <td class="addressheader" style="vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_ref@label}</b></td>  -->
             <#--  <td class="addressheader" style="vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref@label}</td>  -->
             <#--  <td class="addressheader" style="vertical-align: middle;"></td>  -->
         </tr>
@@ -389,23 +391,23 @@
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.trandate}</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.tranid}</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.salesrep}</td>
-            <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>
+            <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>  -->
             <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref}</td>  -->
             <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;"><pagenumber/> of <totalpages/></td>  -->
         </tr>
     </table>
-    <table style="width: 100%; margin-top: 1px; text-align: center;">
+    <table style="width: 100%; margin-top: 10px; text-align: center;">
         <tr>
-            <td class="addressheader" style="vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_ref@label}</b></td>
-            <td class="address" style="border: 1px solid black; padding: 0.5px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>
+            <td colspan="1" class="addressheader" style="border-spacing: 1px; margin: 0.5px; text-align: center; vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_ref@label}</b></td>
+            <td colspan="3" class="address" style="border: 1px solid black; border-spacing: 1px; margin: 0.5px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>
         </tr>
         <tr>
-            <td class="addressheader" style="vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_doc_ref@label}</b></td>
-            <td class="address" style="border: 1px solid black; padding: 0.5px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref}</td>
+            <td colspan="1" class="addressheader" style="border-spacing: 1px; margin: 0.5px; text-align: center; vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_doc_ref@label}</b></td>
+            <td colspan="3" class="address" style="border: 1px solid black; border-spacing: 1px; margin: 0.5px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref}</td>
         </tr>
         <tr>
-            <td style="vertical-align: middle;"></td>
-            <td align="right" style="padding: 0.5px; margin: 1px; text-align: right; vertical-align: middle;">Reference Currency: ${record.currency}</td>
+            <td colspan="3" style="vertical-align: middle;"></td>
+            <td colspan="1" align="right" style="padding: 0.5px; margin: 1px; text-align: right; vertical-align: middle;">Reference Currency: ${record.currency}</td>
         </tr>
     </table>
 <div style="height: 1mm;"></div>
@@ -480,11 +482,14 @@
 	<td align="right" colspan="5">${localcurrency}${amtval}</td>
     <td align="right" colspan="5">${item.tax1amt}</td>
 	</tr>
+
+    <#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
+        <#if !(arr_taxcode?seq_contains(item.taxcode))>
+            <#assign arr_taxcode = arr_taxcode + [item.taxcode]>
+        </#if>
+    </#if>
 	</#list><!-- end items --></table>
 </#if>
-
-<div style="height: 1mm;"></div>
-<p style="font-size: 8px;"><b>Note:</b> ${record.custbody_xxns_otl_odv_note}</p><br />
 
 <hr style="border: 2px solid; color: #657796;" />
 <!-- Variabili globali in base alla lingua -->
@@ -496,6 +501,10 @@
     <#assign l_piva="VAT REG">
     <#assign l_fis="F.C.">
     <#assign l_tot="Total">
+</#if>
+
+<#if arr_taxcode?has_content>
+    <span style="font-size: 8px;">${arr_taxcode?join(", ")}</span>
 </#if>
 <table class="remarks" style="width: 100%;">
     <tr>
@@ -535,10 +544,7 @@
 <table class="total" style="width: 100%;">
     <tr>
         <td style="width: 50%;">
-           <b>NOTES:</b>
-        </td>
-        <td style="width: 50%;">
-            ${record.custbody_xxns_otl_odv_note}
+           <b>${record.custbody_xxns_otl_odv_note@label}:</b> ${record.custbody_xxns_otl_odv_note}
         </td>
     </tr>
 </table>

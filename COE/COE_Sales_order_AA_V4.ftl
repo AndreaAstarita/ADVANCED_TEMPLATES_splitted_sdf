@@ -442,9 +442,11 @@ ${item.tax1amt@label}
                               <td colspan="20"><span style="font-weight: bold; line-height: 150%; color: #333333;">
                                  <#if (item.description?? && item.description !="") && (item.custcolxxns_dispalynamecodcoe?? && item.custcolxxns_dispalynamecodcoe !="")>
                                     ${item.custcolxxns_dispalynamecodcoe} - ${item.description}                                                                  
-                                    <#else>
+                                 <#elseif (item.description?? && item.description !="")>
+                                    ${item.description}
+                                 <#else>
                                       ${item.item}
-                                  </#if>
+                                 </#if>
                                   <#if item.item?lower_case?contains("markup")>
                                     MARKUP TROVATO
                                   </#if>
