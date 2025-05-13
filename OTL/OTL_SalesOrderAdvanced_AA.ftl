@@ -549,11 +549,27 @@
 <#-- Itera sugli elementi e raggruppali -->
 <#list record.item as item>
     <#if item.custcol_otl_country_origin??>
+        <#-- 
+            Se il campo esiste, controlla che la sua lunghezza sia maggiore di 11 caratteri.
+            Questo perché il valore atteso ha un prefisso di 11 caratteri che va rimosso.
+        -->
         <#if (item.custcol_otl_country_origin?length > 11)>
+            <#-- 
+                Estrae la parte del paese di origine rimuovendo i primi 11 caratteri dal valore del campo.
+                Ad esempio, se il valore è "customprefixIT", ottiene solo "IT".
+            -->
             <#assign country = item.custcol_otl_country_origin?substring(11)>
+            <#-- 
+                Se la chiave "country" non è già presente nella mappa groupedItems,
+                la aggiunge inizializzandola come lista vuota.
+            -->
             <#if !(groupedItems?keys?seq_contains(country))>
                 <#assign groupedItems = groupedItems + { (country): [] }>
             </#if>
+            <#-- 
+                Aggiunge l'item corrente alla lista degli item associati al paese "country" nella mappa groupedItems.
+                In pratica, raggruppa tutti gli item per paese di origine.
+            -->
             <#assign groupedItems = groupedItems + { (country): groupedItems[country] + [item] }>
         </#if>
     </#if>
