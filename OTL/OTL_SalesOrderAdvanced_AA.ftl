@@ -542,6 +542,54 @@
         </td>
     </tr>
 </table>
+
+<#-- Crea una mappa vuota per raggruppare gli elementi -->
+<#assign groupedItems = {}>
+
+<#-- Itera sugli elementi e raggruppali -->
+<#list record.item as item>
+    <#if item.custcol_otl_country_origin??>
+        <#if (item.custcol_otl_country_origin?length > 11)>
+            <#assign country = item.custcol_otl_country_origin?substring(11)>
+            <#if !(groupedItems?keys?seq_contains(country))>
+                <#assign groupedItems = groupedItems + { (country): [] }>
+            </#if>
+            <#assign groupedItems = groupedItems + { (country): groupedItems[country] + [item] }>
+        </#if>
+    </#if>
+</#list>
+
+<#-- Estrai i paesi unici -->
+<#assign paesi = groupedItems?keys>
+
+<!-- Tabella CERTIFICAZIONE DOGANALE -->
+<table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th style="text-align: center; border: 1px solid black;">CERTIFICAZIONE DOGANALE</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="border: 1px solid black; padding: 5px;">
+                GOODS ARE OF the ${paesi?join(", ")} ORIGIN.<br />
+                The other items mentioned in the invoice are made in Italy.<br />
+                We decided that the ORIGIN of fabrication of following items is:<br />
+                <#-- Itera sui paesi e crea l'elenco -->
+                <#list paesi as paese>
+                    <b>Made in ${paese}</b><br />
+                    <ul>
+                    <#list groupedItems[paese] as item>
+                        <li>${item.item_display}    ${item.custcol_xxns_engdescription}</li>
+                    </#list>
+                    </ul>
+                </#list>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+
 <div style="height: 5mm;"></div>
 
 <table class="total" style="width: 100%;">
