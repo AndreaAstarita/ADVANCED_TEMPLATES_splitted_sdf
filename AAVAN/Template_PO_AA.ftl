@@ -229,5 +229,87 @@
             <td align="right">${record.total}</td>
         </tr>
     </table>
+
+    <div style="height:10mm;"></div>
+    <table class="body" style="width: 100%;">
+        <tr>
+            <td colspan="2" align="left"><b>Invoices to be addressed to:</b><br />
+                <#if record.subsidiary == "AAVANTGARDE Bio SRL">
+                    financeITA@aavantgarde.com
+                <#elseif record.subsidiary == "AAVANTGARDE Bio UK Ltd">
+                    financeUK@aavantgarde.com
+                <#elseif record.subsidiary == "AAVANTGARDE BIO Corp US">
+                    financeUS@aavantgarde.com
+                </#if>
+            </td>
+            <td colspan="2" align="left">
+                ${record.subsidiary}<br />
+                
+                <#--  <#if record.custbody_xxns_approvatore1 == "Nicola Tuckwell">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10837&c=9274250_SB1&h=qYJskoDfoKelljemtKncjwjrgR_MAkaHEh_rLJRwYdsJdz6Q&fcts=20250514081144&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore1 == "Sarah Cook">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10839&c=9274250_SB1&h=nWjMWpAK1bBrqAEQq0rNn_1TUsVFYqEgiuIPuUE1Kmf7ZzNK&fcts=20250514081144&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore1 == "Franz Schnetzinger">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10836&c=9274250_SB1&h=1ZuPWkJ_sHy_zK_yKd_OxIQLt8Y6ZmY7iHs1BT7Akc6K7Vfz&fcts=20250514081144&whence=" ></img>  -->
+                <#if record.custbody_xxns_approvatore1 == 455>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10842&c=9274250_SB1&h=DSy4Vt9AVJhsJTmGURLwAcxj-KKggBNhIVYXElcx-iQjo9-0&fcts=20250514081145&whence=" ></img>
+                <#--  <#elseif record.custbody_xxns_approvatore1 == "Fabrizio Comper">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10840&c=9274250_SB1&h=JE8N-TAIb99Iu7kfj89RrVd9yBoEU8Iprsvp01icrkk7OJKB&fcts=20250514081145&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore1 == "Jayashree Sahni">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10843&c=9274250_SB1&h=GWd4iE6y0e99eL_319JyjBCgAOU-Dhmc5H-ugNtrHu8LnG6Q&fcts=20250514081145&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore1 == "Nina Kotsopoulou">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10841&c=9274250_SB1&h=tGZb8rzRI_dVVKcFvJDHvjc7x7LtGihwjxqS81v0uMF5w6BJ&fcts=20250514081145&whence=" ></img>  -->
+                <#elseif record.custbody_xxns_approvatore1 == -5>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10838&c=9274250_SB1&h=cbkOX7Ybrnbxr6lgM5Aov7U1oaao_QIcmqCvlbYm_As2000E&fcts=20250514081144&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore1 == 456>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10844&c=9274250_SB1&h=AyIhiVQwO75nhuwqbNEgX3J8515gTI5TFvnWzUZi1uvwI_jZ&fcts=20250514081145&whence=" ></img>
+                </#if>
+                <br />
+                <#--  <#if record.custbody_xxns_approvatore2 == "Nicola Tuckwell">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10837&c=9274250_SB1&h=qYJskoDfoKelljemtKncjwjrgR_MAkaHEh_rLJRwYdsJdz6Q&fcts=20250514081144&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore2 == "Sarah Cook">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10839&c=9274250_SB1&h=nWjMWpAK1bBrqAEQq0rNn_1TUsVFYqEgiuIPuUE1Kmf7ZzNK&fcts=20250514081144&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore2 == "Franz Schnetzinger">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10836&c=9274250_SB1&h=1ZuPWkJ_sHy_zK_yKd_OxIQLt8Y6ZmY7iHs1BT7Akc6K7Vfz&fcts=20250514081144&whence=" ></img>  -->
+                <#if record.custbody_xxns_approvatore2 == 455>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10842&c=9274250_SB1&h=DSy4Vt9AVJhsJTmGURLwAcxj-KKggBNhIVYXElcx-iQjo9-0&fcts=20250514081145&whence=" ></img>
+                <#--  <#elseif record.custbody_xxns_approvatore2 == "Fabrizio Comper">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10840&c=9274250_SB1&h=JE8N-TAIb99Iu7kfj89RrVd9yBoEU8Iprsvp01icrkk7OJKB&fcts=20250514081145&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore2 == "Jayashree Sahni">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10843&c=9274250_SB1&h=GWd4iE6y0e99eL_319JyjBCgAOU-Dhmc5H-ugNtrHu8LnG6Q&fcts=20250514081145&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore2 == "Nina Kotsopoulou">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10841&c=9274250_SB1&h=tGZb8rzRI_dVVKcFvJDHvjc7x7LtGihwjxqS81v0uMF5w6BJ&fcts=20250514081145&whence=" ></img>  -->
+                <#elseif record.custbody_xxns_approvatore2 == -5>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10838&c=9274250_SB1&h=cbkOX7Ybrnbxr6lgM5Aov7U1oaao_QIcmqCvlbYm_As2000E&fcts=20250514081144&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore2 == 456>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10844&c=9274250_SB1&h=AyIhiVQwO75nhuwqbNEgX3J8515gTI5TFvnWzUZi1uvwI_jZ&fcts=20250514081145&whence=" ></img>
+                </#if>
+                <br />
+                <#--  ---${record.custbody_xxns_approvatore3}---<br />  -->
+                <#--  <#if record.custbody_xxns_approvatore3 == "Nicola Tuckwell">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10837&c=9274250_SB1&h=qYJskoDfoKelljemtKncjwjrgR_MAkaHEh_rLJRwYdsJdz6Q&fcts=20250514081144&whence=" ></img>  -->
+                <#if record.custbody_xxns_approvatore3 == 456>
+                     <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10844&c=9274250_SB1&h=AyIhiVQwO75nhuwqbNEgX3J8515gTI5TFvnWzUZi1uvwI_jZ" ></img>
+
+<#--                  
+                <#elseif record.custbody_xxns_approvatore3 == "Sarah Cook">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10839&c=9274250_SB1&h=nWjMWpAK1bBrqAEQq0rNn_1TUsVFYqEgiuIPuUE1Kmf7ZzNK&fcts=20250514081144&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore3 == "Franz Schnetzinger">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10836&c=9274250_SB1&h=1ZuPWkJ_sHy_zK_yKd_OxIQLt8Y6ZmY7iHs1BT7Akc6K7Vfz&fcts=20250514081144&whence=" ></img>  -->
+                <#elseif record.custbody_xxns_approvatore3 == 455>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10842&c=9274250_SB1&h=DSy4Vt9AVJhsJTmGURLwAcxj-KKggBNhIVYXElcx-iQjo9-0&fcts=20250514081145&whence=" ></img>
+                <#--  <#elseif record.custbody_xxns_approvatore3 == "Fabrizio Comper">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10840&c=9274250_SB1&h=JE8N-TAIb99Iu7kfj89RrVd9yBoEU8Iprsvp01icrkk7OJKB&fcts=20250514081145&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore3 == "Jayashree Sahni">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10843&c=9274250_SB1&h=GWd4iE6y0e99eL_319JyjBCgAOU-Dhmc5H-ugNtrHu8LnG6Q&fcts=20250514081145&whence=" ></img>
+                <#elseif record.custbody_xxns_approvatore3 == "Nina Kotsopoulou">
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10841&c=9274250_SB1&h=tGZb8rzRI_dVVKcFvJDHvjc7x7LtGihwjxqS81v0uMF5w6BJ&fcts=20250514081145&whence=" ></img>  -->
+                <#elseif record.custbody_xxns_approvatore3 == -5>
+                    <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10838&c=9274250_SB1&h=cbkOX7Ybrnbxr6lgM5Aov7U1oaao_QIcmqCvlbYm_As2000E&fcts=20250514081144&whence=" ></img>
+                </#if>
+            </td>
+        </tr>
+        
+    </table>
 </body>
 </pdf>

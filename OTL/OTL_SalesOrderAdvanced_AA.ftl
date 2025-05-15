@@ -493,6 +493,80 @@
 	</#list><!-- end items --></table>
 </#if>
 
+<#-- Crea una mappa vuota per raggruppare gli elementi -->
+<#assign groupedItems = {}>
+<#assign groupedItemsPrefix = {}>
+
+<#-- Itera sugli elementi e raggruppali -->
+<#list record.item as item>
+    <#if item.custcol_otl_country_origin??>
+        <#-- 
+            Se il campo esiste, controlla che la sua lunghezza sia maggiore di 11 caratteri.
+            Questo perché il valore atteso ha un prefisso di 11 caratteri che va rimosso.
+        -->
+        <#if (item.custcol_otl_country_origin?length > 11)>
+            <#-- 
+                Estrae la parte del paese di origine rimuovendo i primi 11 caratteri dal valore del campo.
+                Ad esempio, se il valore è "customprefixIT", ottiene solo "IT".
+            -->
+            <#assign country = item.custcol_otl_country_origin>
+            <#--  <#assign country_prefix = item.custcol_otl_country_origin?substring(0, 11)>  -->
+            <#-- 
+                Se la chiave "country" non è già presente nella mappa groupedItems,
+                la aggiunge inizializzandola come lista vuota.
+            -->
+            <#if !(groupedItems?keys?seq_contains(country))>
+                <#assign groupedItems = groupedItems + { (country): [] }>
+            </#if>
+            <#--  <#if !(groupedItemsPrefix?keys?seq_contains(country_prefix))>
+                <#assign groupedItemsPrefix = groupedItemsPrefix + { (country_prefix): [] }>
+            </#if>  -->
+            <#-- 
+                Aggiunge l'item corrente alla lista degli item associati al paese "country" nella mappa groupedItems.
+                In pratica, raggruppa tutti gli item per paese di origine.
+            -->
+            <#assign groupedItems = groupedItems + { (country): groupedItems[country] + [item] }>
+
+            <#--  <#assign groupedItemsPrefix = groupedItemsPrefix + { (country_prefix): groupedItemsPrefix[country_prefix] + [item] }>  -->
+        </#if>
+    </#if>
+</#list>
+
+<#-- Estrai i paesi unici -->
+<#assign paesi = groupedItems?keys>
+<#assign paesiSigle = groupedItemsPrefix?keys>
+<#-- Trasforma ciascun elemento della lista "paesi" in modo che solo il primo carattere sia maiuscolo -->
+<#assign paesiFormattati = []>
+<#list paesi as p>
+    <#assign paesiFormattati = paesiFormattati + [p?substring(11)?lower_case?cap_first]>
+</#list>
+<!-- Tabella CERTIFICAZIONE DOGANALE -->
+<table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th style="text-align: center; border: 1px solid black;">CERTIFICAZIONE DOGANALE</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="border: 1px solid black; padding: 5px;">
+                GOODS ARE OF the ${paesiFormattati?join(", ")} ORIGIN.<br />
+                The other items mentioned in the invoice are made in Italy.<br />
+                We decided that the ORIGIN of fabrication of following items is:<br />
+                <#-- Itera sui paesi e crea l'elenco -->
+                <#list paesi as paese>
+                    <b>Made in ${paese?substring(11)}</b><br />
+                    <ul>
+                    <#list groupedItems[paese] as item>
+                        <li>${item.item}  ${paese?substring(0, 1)}  ${item.custcol_xxns_engdescription}</li>
+                    </#list>
+                    </ul>
+                </#list>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
 <hr style="border: 2px solid; color: #657796;" />
 <!-- Variabili globali in base alla lingua -->
 <#if .locale=="it_IT">
@@ -542,69 +616,6 @@
         </td>
     </tr>
 </table>
-
-<#-- Crea una mappa vuota per raggruppare gli elementi -->
-<#assign groupedItems = {}>
-
-<#-- Itera sugli elementi e raggruppali -->
-<#list record.item as item>
-    <#if item.custcol_otl_country_origin??>
-        <#-- 
-            Se il campo esiste, controlla che la sua lunghezza sia maggiore di 11 caratteri.
-            Questo perché il valore atteso ha un prefisso di 11 caratteri che va rimosso.
-        -->
-        <#if (item.custcol_otl_country_origin?length > 11)>
-            <#-- 
-                Estrae la parte del paese di origine rimuovendo i primi 11 caratteri dal valore del campo.
-                Ad esempio, se il valore è "customprefixIT", ottiene solo "IT".
-            -->
-            <#assign country = item.custcol_otl_country_origin?substring(11)>
-            <#-- 
-                Se la chiave "country" non è già presente nella mappa groupedItems,
-                la aggiunge inizializzandola come lista vuota.
-            -->
-            <#if !(groupedItems?keys?seq_contains(country))>
-                <#assign groupedItems = groupedItems + { (country): [] }>
-            </#if>
-            <#-- 
-                Aggiunge l'item corrente alla lista degli item associati al paese "country" nella mappa groupedItems.
-                In pratica, raggruppa tutti gli item per paese di origine.
-            -->
-            <#assign groupedItems = groupedItems + { (country): groupedItems[country] + [item] }>
-        </#if>
-    </#if>
-</#list>
-
-<#-- Estrai i paesi unici -->
-<#assign paesi = groupedItems?keys>
-
-<!-- Tabella CERTIFICAZIONE DOGANALE -->
-<table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
-    <thead>
-        <tr>
-            <th style="text-align: center; border: 1px solid black;">CERTIFICAZIONE DOGANALE</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td style="border: 1px solid black; padding: 5px;">
-                GOODS ARE OF the ${paesi?join(", ")} ORIGIN.<br />
-                The other items mentioned in the invoice are made in Italy.<br />
-                We decided that the ORIGIN of fabrication of following items is:<br />
-                <#-- Itera sui paesi e crea l'elenco -->
-                <#list paesi as paese>
-                    <b>Made in ${paese}</b><br />
-                    <ul>
-                    <#list groupedItems[paese] as item>
-                        <li>${item.item_display}    ${item.custcol_xxns_engdescription}</li>
-                    </#list>
-                    </ul>
-                </#list>
-            </td>
-        </tr>
-    </tbody>
-</table>
-
 
 <div style="height: 5mm;"></div>
 
