@@ -505,12 +505,9 @@
             Questo perché il valore atteso ha un prefisso di 11 caratteri che va rimosso.
         -->
         <#if (item.custcol_otl_country_origin?length > 11)>
-            <#-- 
-                Estrae la parte del paese di origine rimuovendo i primi 11 caratteri dal valore del campo.
-                Ad esempio, se il valore è "customprefixIT", ottiene solo "IT".
-            -->
+            
             <#assign country = item.custcol_otl_country_origin>
-            <#--  <#assign country_prefix = item.custcol_otl_country_origin?substring(0, 11)>  -->
+            
             <#-- 
                 Se la chiave "country" non è già presente nella mappa groupedItems,
                 la aggiunge inizializzandola come lista vuota.
@@ -518,9 +515,7 @@
             <#if !(groupedItems?keys?seq_contains(country))>
                 <#assign groupedItems = groupedItems + { (country): [] }>
             </#if>
-            <#--  <#if !(groupedItemsPrefix?keys?seq_contains(country_prefix))>
-                <#assign groupedItemsPrefix = groupedItemsPrefix + { (country_prefix): [] }>
-            </#if>  -->
+            
             <#-- 
                 Aggiunge l'item corrente alla lista degli item associati al paese "country" nella mappa groupedItems.
                 In pratica, raggruppa tutti gli item per paese di origine.
@@ -538,6 +533,10 @@
 <#-- Trasforma ciascun elemento della lista "paesi" in modo che solo il primo carattere sia maiuscolo -->
 <#assign paesiFormattati = []>
 <#list paesi as p>
+<#-- 
+                Estrae la parte del paese di origine rimuovendo i primi 11 caratteri dal valore del campo.
+                Ad esempio, se il valore è "customprefixIT", ottiene solo "IT". Poi rendo maiuscola solo la prima lettera e minuscole tutte le altre.
+            -->
     <#assign paesiFormattati = paesiFormattati + [p?substring(11)?lower_case?cap_first]>
 </#list>
 <!-- Tabella CERTIFICAZIONE DOGANALE -->
