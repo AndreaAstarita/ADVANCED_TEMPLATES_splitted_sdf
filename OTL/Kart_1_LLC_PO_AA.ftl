@@ -39,66 +39,65 @@
 								</#if>
 							</span>
 						</td>
-						<#-- <td align="right">
-							<span class="title">
-								${record@title?upper_case}
-							</span>
-							</td> -->
 					</tr>
 				</table>
 				<table class="addresstable" style="width: 100%; border: 1px solid #d3d3d3; padding: 5px;">
 					<tr>
 						<td class="addressheader" colspan="5"><b>
-								${record.billaddress@label?upper_case}
+								<#if record.custbody_xxns_stampaininglese==true>
+									BILL TO
+								<#else>
+									FATTURARE A
+								</#if>
 							</b></td>
 						<td class="addressheader" colspan="5"><b>
-								${record.shipaddress@label?upper_case}
+								<#if record.custbody_xxns_stampaininglese==true>
+									SHIP TO
+								<#else>
+									SPEDIRE A
+								</#if>
 							</b></td>
 					</tr>
-					<#-- <tr style="border: 0px currentColor; border-image: none;">
-						<td class="addressheader" colspan="5">
-							<hr style="padding-top: 0px; padding-bottom: 0px; margin-top: 0px; margin-bottom: 0px; vertical-align: middle;" />
+					<tr>
+						<td class="address" colspan="5">
+							${record.billaddress}
 						</td>
-						<td class="addressheader" colspan="5">
-							<hr style="padding-top: 0px; padding-bottom: 0px; margin-top: 0px; margin-bottom: 0px; vertical-align: top;" />
+						<td class="address" colspan="5">
+							${record.shipaddress}
 						</td>
-						</tr> -->
-						<tr>
-							<td class="address" colspan="5">
-								${record.billaddress}
-							</td>
-							<td class="address" colspan="5">
-								${record.shipaddress}
-							</td>
-						</tr>
+					</tr>
 				</table>
 				<div style="height: 2mm;"></div>
 				<table class="body" style="width: 100%;">
 					<tr>
 						<th>
-							Document Type
+							<#if record.custbody_xxns_stampaininglese==true>
+								Document Type
+							<#else>
+								Tipo Documento
+							</#if>
 						</th>
 						<th>
-							${record.trandate@label?upper_case}
+							<#if record.custbody_xxns_stampaininglese==true>
+								DATE
+							<#else>
+								DATA
+							</#if>
 						</th>
 						<th>
-							${record.tranid@label?upper_case}
+							<#if record.custbody_xxns_stampaininglese==true>
+								NUMBER
+							<#else>
+								NUMERO
+							</#if>
 						</th>
-						<#-- <th>
-							${record.custbody_xxns_otl_odv_ref@label?upper_case}
-							</th>
-							<th>
-								${record.custbody_xxns_otl_odv_doc_ref@label?upper_case}
-							</th> -->
-							<th>
-								${record.currency@label?upper_case}
-							</th>
-							<#-- <th>
-								${record.duedate@label?upper_case}
-								</th>
-								<th>
-									${record.terms@label?upper_case}
-								</th> -->
+						<th>
+							<#if record.custbody_xxns_stampaininglese==true>
+								CURRENCY
+							<#else>
+								VALUTA
+							</#if>
+						</th>
 					</tr>
 					<tr>
 						<td>
@@ -110,28 +109,20 @@
 						<td>
 							${record.tranid}
 						</td>
-						<#-- <td>
-							${record.custbody_xxns_otl_odv_ref}
-							</td>
-							<td>
-								${record.custbody_xxns_otl_odv_doc_ref}
-							</td> -->
-							<td>
-								${record.currency}
-							</td>
-							<#-- <td>
-								${record.duedate}
-								</td>
-								<td>
-									${record.terms}
-								</td> -->
+						<td>
+							${record.currency}
+						</td>
 					</tr>
 				</table>
 				<div style="height: 1mm;"></div>
 				<table style="width: 100%;">
 					<tr>
 						<th>
-							${record.custbody_xxns_otl_odv_ref@label?upper_case}
+							<#if record.custbody_xxns_stampaininglese==true>
+								ORDER REFERENCE
+							<#else>
+								RIFERIMENTO ORDINE
+							</#if>
 						</th>
 						<td style="font-size: 9pt;
 									padding: 5px;
@@ -145,7 +136,11 @@
 					</tr>
 					<tr>
 						<th>
-							${record.custbody_xxns_otl_odv_doc_ref@label?upper_case}
+							<#if record.custbody_xxns_stampaininglese==true>
+								DOCUMENT REFERENCE
+							<#else>
+								RIFERIMENTO DOCUMENTO
+							</#if>
 						</th>
 						<td style="font-size: 9pt;
 									padding: 5px;
@@ -163,187 +158,135 @@
 				<table class="footer" style="width: 100%;">
 					<tr>
 						<td align="right">
-							<pagenumber /> of
+							<pagenumber /> 
+							<#if record.custbody_xxns_stampaininglese==true>
+								of
+							<#else>
+								di
+							</#if>
 							<totalpages />
 						</td>
 					</tr>
 				</table>
 			</macro>
 		</macrolist>
-		<style type="text/css">
-		* {
-			<#if .locale=="zh_CN">font-family: NotoSans, NotoSansCJKsc, sans-serif;
-			<#elseif .locale=="zh_TW">font-family: NotoSans, NotoSansCJKtc, sans-serif;
-			<#elseif .locale=="ja_JP">font-family: NotoSans, NotoSansCJKjp, sans-serif;
-			<#elseif .locale=="ko_KR">font-family: NotoSans, NotoSansCJKkr, sans-serif;
-			<#elseif .locale=="th_TH">font-family: NotoSans, NotoSansThai, sans-serif;
-			<#else>font-family: Arial, NotoSans, sans-serif;
-			</#if>
+		<style type="text/css">* {
+		<#if .locale == "zh_CN">
+			font-family: NotoSans, NotoSansCJKsc, sans-serif;
+		<#elseif .locale == "zh_TW">
+			font-family: NotoSans, NotoSansCJKtc, sans-serif;
+		<#elseif .locale == "ja_JP">
+			font-family: NotoSans, NotoSansCJKjp, sans-serif;
+		<#elseif .locale == "ko_KR">
+			font-family: NotoSans, NotoSansCJKkr, sans-serif;
+		<#elseif .locale == "th_TH">
+			font-family: NotoSans, NotoSansThai, sans-serif;
+		<#else>
+			font-family: Arial, NotoSans, sans-serif;
+		</#if>
 		}
-
 		table {
 			font-size: 9pt;
 			table-layout: fixed;
 		}
-
-		th {
-			font-weight: bold;
-			font-size: 8pt;
-			vertical-align: middle;
-			padding: 5px 6px 3px;
-			background-color: #657796;
-			color: #ffffff;
-		}
-
-		td {
-			padding: 4px 6px;
-		}
-
-		td p {
-			align: left
-		}
-
-		b {
-			font-weight: bold;
-			color: #333333;
-		}
-
-		table.header td {
-			padding: 4px 6px;
-			font-size: 10pt;
-		}
-
-		table.header td.label {
-			padding: 4px 6px;
-			font-size: 10pt;
-			font-weight: bold;
-		}
-
-		table.header td.value {
-			padding: 4px 6px;
-			font-size: 9pt;
-		}
-
-		table.footer td {
-			padding: 0;
-			font-size: 8pt;
-		}
-
-		table.itemtable th {
-			font-size: 9pt;
-			padding-bottom: 10px;
-			padding-top: 10px;
-		}
-
-		table.itemtable td {
-			font-size: 9pt;
-			padding-bottom: 10px;
-			padding-top: 10px;
-		}
-
-		table.addresstable {
-			border: 0px;
-			padding-top: 0px;
-			padding-bottom: 0px;
-			margin-top: 0px;
-			margin-bottom: 0px;
-		}
-
-		table.body {
-			padding-top: 0px;
-			padding-bottom: 0px;
-			margin-top: 0px;
-			margin-bottom: 0px;
-		}
-
-		table.body tr {
-			border: 0px;
-			border-collapse: collapse;
-		}
-
-		table.body th {
-			font-size: 9pt;
-			padding: 8px;
-			align: center;
-		}
-
-		table.body td {
-			font-size: 9pt;
-			padding: 5px;
-			align: center;
-			vertical-align: middle;
-			border: .5px;
-			border-color: #657796;
-			border-collapse: collapse;
-		}
-
-		table.total {
-			page-break-inside: avoid;
-		}
-
-		tr.totalrow {
-			background-color: #ffffff;
-			line-height: 150%;
-		}
-
-		td.totalboxtop {
-			font-size: 12pt;
-			background-color: #e3e3e3;
-		}
-
-		td.addressheader {
-			font-size: 10pt;
-			padding-top: 0px;
-			padding-bottom: 0px;
-			margin-top: 0px;
-			margin-bottom: 0px;
-			vertical-align: bottom;
-		}
-
-		td.address {
-			font-size: 9pt;
-			padding-top: 0px;
-			padding-bottom: 0px;
-			margin-top: 0px;
-			margin-bottom: 0px;
-			line-height: 150%;
-		}
-
-		td.totalboxmid {
-			font-size: 28pt;
-			padding-top: 20px;
-			background-color: #e3e3e3;
-		}
-
-		td.totalboxbot {
-			background-color: #e3e3e3;
-			font-weight: bold;
-		}
-
-		table.remarks {
-			font-size: 9pt;
-		}
-
-		span.title {
-			font-size: 18pt;
-		}
-
-		span.number {
-			font-size: 16pt;
-		}
-
-		span.itemname {
-			font-weight: bold;
-			line-height: 150%;
-		}
-
-		hr {
-			width: 100%;
-			color: #d3d3d3;
-			background-color: #d3d3d3;
-			height: 1px;
-		}
-		</style>
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+        td {
+            padding: 4px 6px;
+        }
+		td p { align:left }
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+        table.header td {
+            padding: 0;
+            font-size: 10pt;
+        }
+        table.footer td {
+            padding: 0;
+            font-size: 8pt;
+        }
+        table.itemtable th {
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+      	table.addresstable {
+            border: 0px;
+          	padding-top: 0px;
+            padding-bottom: 0px;
+          	margin-top: 0px;
+          	margin-bottom: 0px;
+        }
+        table.total {
+            page-break-inside: avoid;
+            border-collapse: collapse;
+        }
+        tr.totalrow {
+            background-color: #ffffff;
+            line-height: 100%;
+        }
+        table.total td {
+            border: 0.2mm solid #657796;
+            text-align: right;
+            padding: 4px;
+        }
+        td.totalboxtop {
+            font-size: 12pt;
+            background-color: #e3e3e3;
+        }
+        td.addressheader {
+            font-size: 10pt;
+            padding-top: 0px;
+            padding-bottom: 0px;
+          	margin-top: 0px;
+          	margin-bottom: 0px;
+          	vertical-align: bottom;
+        }
+        td.address {
+            font-size: 9pt;
+          	padding-top: 0px;
+          	padding-bottom: 0px;
+          	margin-top: 0px;
+          	margin-bottom: 0px;
+          	line-height: 150%;
+        }
+        td.totalboxmid {
+            font-size: 28pt;
+            padding-top: 20px;
+            background-color: #e3e3e3;
+        }
+        td.totalboxbot {
+            background-color: #e3e3e3;
+            font-weight: bold;
+        }
+        table.remarks {
+            font-size: 9pt;
+            border-collapse: collapse;
+        }
+        span.title {
+            font-size: 24pt;
+        }
+        span.number {
+            font-size: 16pt;
+        }
+        span.itemname {
+            font-weight: bold;
+            line-height: 150%;
+        }
+        hr {
+            width: 100%;
+            color: #d3d3d3;
+            background-color: #d3d3d3;
+            height: 1px;
+        }
+        </style>
 	</head>
 
 	<body header="nlheader" header-height="32%" footer="nlfooter" footer-height="20pt" padding="0.8in" size="Letter">
@@ -369,258 +312,272 @@
 									<#assign tax_rate_st=true>
 								</#if>
 							</#list>
-							<#-- check box: ${record.custbody_xxns_showvendorname} -->
-								<!-- end check -->
-								<#assign arr_taxcode = []>
+							<#assign arr_taxcode = []>
 								<table class="itemtable" style="width: 100%;">
 									<!-- start items -->
 									<#list record.item as item>
 										<#if item_index==0>
 											<thead>
 												<tr>
-													<#-- <th colspan="3">LINE</th> -->
-														<th colspan="5">
-															${item.item@label?upper_case}
-														</th>
-														<th colspan="7">
-															${item.description@label?upper_case}
-														</th>
-														<th colspan="2">
-															${item.units@label?upper_case}
-														</th>
-														<th align="center" colspan="2" line-height="150%">QTY</th>
-														<th colspan="3" align="center">
-															${item.rate@label?upper_case}
-														</th>
-														<th align="center" colspan="5">
-															${item.amount@label?upper_case}
-														</th>
-														<#if record.custbody_xxns_showvat==true>
-															<#--  <#if tax_amt>  -->
-																<th colspan="4">
-																	${item.taxrate1@label?upper_case}
-																</th>
-																<#--  <#elseif tax_amt_st>
-																	<th colspan="4">
-																		${item.tax_amt_st@label?upper_case}
-																	</th>
-															</#if>  -->
-															<#--  <th align="center" colspan="5">
-																${item.taxcode@label?upper_case}
-															</th>  -->
+													<th colspan="5">
+														<#if record.custbody_xxns_stampaininglese==true>
+															ITEM
+														<#else>
+															ARTICOLO
 														</#if>
-														<!-- <th align="center" colspan="3">
-${item.quantity@label?upper_case}
-</th> -->
-														<#-- <th align="center" colspan="5">
-															${item.rate@label?upper_case}
-															</th>
-															<th align="center" colspan="5">
-																${item.amount@label?upper_case}
-															</th> -->
+													</th>
+													<th colspan="7">
+														<#if record.custbody_xxns_stampaininglese==true>
+															DESCRIPTION
+														<#else>
+															DESCRIZIONE
+														</#if>
+													</th>
+													<th colspan="2">
+														<#if record.custbody_xxns_stampaininglese==true>
+															UNITS
+														<#else>
+															UNITÀ
+														</#if>
+													</th>
+													<th align="center" colspan="2" line-height="150%">
+														<#if record.custbody_xxns_stampaininglese==true>
+															QTY
+														<#else>
+															QTITÀ
+														</#if>
+													</th>
+													<th colspan="3" align="center">
+														<#if record.custbody_xxns_stampaininglese==true>
+															RATE
+														<#else>
+															PREZZO
+														</#if>
+													</th>
+													<th align="center" colspan="5">
+														<#if record.custbody_xxns_stampaininglese==true>
+															AMOUNT
+														<#else>
+															IMPORTO
+														</#if>
+													</th>
+													<#if record.custbody_xxns_showvat==true>
+														<th colspan="4">
+															<#if record.custbody_xxns_stampaininglese==true>
+																TAX RATE
+															<#else>
+																ALIQUOTA IVA
+															</#if>
+														</th>
+													</#if>
 												</tr>
 											</thead>
 										</#if>
 										<tr style="background-color: <#if (item_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
-											<#-- <td colspan="3">
-												${item.line}
-												</td> -->
-												<#if record.custbody_xxns_showvendorname==true>
+											<#if record.custbody_xxns_showvendorname==true>
+												<td colspan="5">
+													${item.vendorname}
+												</td>
+												<#else>
 													<td colspan="5">
-														${item.vendorname}
+														${item.item}
 													</td>
+											</#if>
+											<#if record.custbody_xxns_showvendorname==true>
+												<td colspan="7">
+													${item.custcol_xxns_vendordescriptionline}
+												</td>
+												<#else>
+													<td colspan="7">
+													<#if record.custbody_xxns_stampaininglese==true>
+													${item.custcol_xxns_engdescription}
 													<#else>
-														<td colspan="5">
-															${item.item}
-														</td>
-												</#if>
-												<#-- <td colspan="5">
-													${item.item}
-													</td> -->
-													<#if record.custbody_xxns_showvendorname==true>
-														<td colspan="7">
-															${item.custcol_xxns_vendordescriptionline}
-														</td>
-														<#else>
-															<td colspan="7">
-																${item.description}
-															</td>
-													</#if>
-													<#-- <td colspan="7">
 														${item.description}
-														</td> -->
-														<td colspan="2">
-															${item.units}
-														</td>
-														<td align="center" colspan="2" line-height="150%">
-															${item.quantity}
-														</td>
-														<td colspan="3" align="center">
-															${item.rate}
-														</td>
-														<td colspan="5" align="center">
-															${item.amount}
-														</td>
-														<#if record.custbody_xxns_showvat==true>
-															<#--  <#if tax_amt>  -->
-																<td colspan="4">
-																	${item.taxrate1}
-																</td>
-																<#--  <#elseif tax_amt_st>
-																	<td colspan="4">
-																		${item.taxamount}
-																	</td>
-															</#if>  -->
-															<#--  <td colspan="5" align="center">
-																${item.taxcode}
-															</td>  -->
 														</#if>
-														<#-- <#if item.rate?length !=0>
-															<#assign localcurrency=item.rate?string[0] />
-															<#elseif item.amount?length !=0>
-																<#assign localcurrency=item.amount?string[0] />
-																<#else>
-																	<#assign localcurrency="$" />
-						</#if>
-						<#assign rateval=item.rate?string(",##0.00") />
-						<#assign amtval=item.amount?string(",##0.00") />
-						<td align="right" colspan="5">
-							${localcurrency}${rateval}
-						</td>
-						<td align="right" colspan="5">
-							${localcurrency}${amtval}
-						</td> -->
-						</tr>
-							<#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
-								<#if !(arr_taxcode?seq_contains(item.taxcode))>
-									<#assign arr_taxcode = arr_taxcode + [item.taxcode]>
-								</#if>
+													</td>
+											</#if>
+											<td colspan="2">
+												${item.units}
+											</td>
+											<td align="center" colspan="2" line-height="150%">
+												${item.quantity}
+											</td>
+											<td colspan="3" align="center">
+												${item.rate}
+											</td>
+											<td colspan="5" align="center">
+												${item.amount}
+											</td>
+											<#if record.custbody_xxns_showvat==true>
+												<td colspan="4">
+													${item.taxrate1}
+												</td>
+											</#if>
+										</tr>
+										<#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
+											<#if !(arr_taxcode?seq_contains(item.taxcode))>
+												<#assign arr_taxcode = arr_taxcode + [item.taxcode]>
+											</#if>
+										</#if>
+									</#list><!-- end items -->
+								</table>
 							</#if>
-						</#list><!-- end items -->
-						</table>
-						</#if>
-						<#if record.expense?has_content>
-							<!-- start expense -->
-							<#list record.expense as expense>
-								<#if (expense.tax1amt?length !=0)>
-									<#assign tax_amt=true>
-								</#if>
-								<#if (expense.taxamount?length !=0)>
-									<#assign tax_amt_st=true>
-								</#if>
-								<#if (expense.taxrate1?length !=0)>
-									<#assign tax_rate=true>
-								</#if>
-								<#if (expense.taxrate?length !=0)>
-									<#assign tax_rate_st=true>
-								</#if>
-							</#list>
-							
-							<table class="itemtable" style="width: 100%; margin-top: 20px;">
+							<#if record.expense?has_content>
+								<!-- start expense -->
 								<#list record.expense as expense>
-									<#if expense_index==0>
-										<thead>
-											<tr>
-												<th colspan="4" align="left" style="text-transform: uppercase;">
-													${expense.account@label}
-												</th>
-												<th colspan="2" style="text-transform: uppercase;">
-													${expense.amount@label}
-												</th>
-												<#if tax_rate>
-													<th colspan="2" align="right" style="text-transform: uppercase;">
-														${expense.taxrate1@label}
-													</th>
-													<#elseif tax_rate_st>
-														<th colspan="2" align="right" style="text-transform: uppercase;">
-															${expense.taxrate@label}
-														</th>
-												</#if>
-												<#if tax_amt>
-													<th colspan="2" align="right" style="text-transform: uppercase;">
-														${expense.tax1amt@label}
-													</th>
-													<#elseif tax_amt_st>
-														<th colspan="2" align="right" style="text-transform: uppercase;">
-															${expense.taxamount@label}
-														</th>
-												</#if>
-												<th colspan="2" align="right" style="text-transform: uppercase;">
-													${expense.grossamt@label}
-												</th>
-											</tr>
-										</thead>
+									<#if (expense.tax1amt?length !=0)>
+										<#assign tax_amt=true>
 									</#if>
-									<tr style="background-color: <#if (expense_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
-										<td colspan="4" align="left">
-											${expense.account}
-										</td>
-										<td colspan="2">
-											${expense.amount}
-										</td>
-										<#if tax_rate>
-											<td colspan="2" align="right">
-												${expense.taxrate1}
-											</td>
-											<#elseif tax_rate_st>
-												<td colspan="2" align="right">
-													${expense.taxrate}
-												</td>
-										</#if>
-										<#if tax_amt>
-											<td colspan="2" align="right">
-												${expense.tax1amt}
-											</td>
-											<#elseif tax_amt_st>
-												<td colspan="2" align="right">
-													${expense.taxamount}
-												</td>
-										</#if>
-										<td colspan="2" align="right">
-											${expense.grossamt}
-										</td>
-									</tr>
+									<#if (expense.taxamount?length !=0)>
+										<#assign tax_amt_st=true>
+									</#if>
+									<#if (expense.taxrate1?length !=0)>
+										<#assign tax_rate=true>
+									</#if>
+									<#if (expense.taxrate?length !=0)>
+										<#assign tax_rate_st=true>
+									</#if>
 								</#list>
-							</table>
-							<!-- end expense -->
-						</#if>
-						
-						<#if arr_taxcode?has_content>
-							<span style="font-size: 8px;">${arr_taxcode?join(", ")}</span>
-						</#if>
-							<hr style="border: 2px solid; color: #657796;" />
-							<!-- Variabili globali in base alla lingua -->
-							<#if .locale=="it_IT">
-								<#assign l_piva="P.IVA">
-									<#assign l_fis="C.F.">
-										<#assign l_tot="Totale">
-											<#else>
-												<#assign l_piva="VAT REG">
-													<#assign l_fis="F.C.">
-														<#assign l_tot="Total">
+								
+								<table class="itemtable" style="width: 100%; margin-top: 20px;">
+									<#list record.expense as expense>
+										<#if expense_index==0>
+											<thead>
+												<tr>
+													<th colspan="4" align="left" style="text-transform: uppercase;">
+														<#if record.custbody_xxns_stampaininglese==true>
+															ACCOUNT
+														<#else>
+															CONTO
+														</#if>
+													</th>
+													<th colspan="2" style="text-transform: uppercase;">
+														<#if record.custbody_xxns_stampaininglese==true>
+															AMOUNT
+														<#else>
+															IMPORTO
+														</#if>
+													</th>
+													<#if tax_rate>
+														<th colspan="2" align="right" style="text-transform: uppercase;">
+															<#if record.custbody_xxns_stampaininglese==true>
+																TAX RATE
+															<#else>
+																ALIQUOTA IVA
+															</#if>
+														</th>
+														<#elseif tax_rate_st>
+															<th colspan="2" align="right" style="text-transform: uppercase;">
+																<#if record.custbody_xxns_stampaininglese==true>
+																	TAX RATE
+																<#else>
+																	ALIQUOTA IVA
+																</#if>
+															</th>
+													</#if>
+													<#if tax_amt>
+														<th colspan="2" align="right" style="text-transform: uppercase;">
+															<#if record.custbody_xxns_stampaininglese==true>
+																TAX AMOUNT
+															<#else>
+																IMPORTO IVA
+															</#if>
+														</th>
+														<#elseif tax_amt_st>
+															<th colspan="2" align="right" style="text-transform: uppercase;">
+																<#if record.custbody_xxns_stampaininglese==true>
+																	TAX AMOUNT
+																<#else>
+																	IMPORTO IVA
+																</#if>
+															</th>
+													</#if>
+													<th colspan="2" align="right" style="text-transform: uppercase;">
+														<#if record.custbody_xxns_stampaininglese==true>
+															GROSS AMOUNT
+														<#else>
+															IMPORTO LORDO
+														</#if>
+													</th>
+												</tr>
+											</thead>
+										</#if>
+										<tr style="background-color: <#if (expense_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
+											<td colspan="4" align="left">
+												${expense.account}
+											</td>
+											<td colspan="2">
+												${expense.amount}
+											</td>
+											<#if tax_rate>
+												<td colspan="2" align="right">
+													${expense.taxrate1}
+												</td>
+												<#elseif tax_rate_st>
+													<td colspan="2" align="right">
+														${expense.taxrate}
+													</td>
+											</#if>
+											<#if tax_amt>
+												<td colspan="2" align="right">
+													${expense.tax1amt}
+												</td>
+												<#elseif tax_amt_st>
+													<td colspan="2" align="right">
+														${expense.taxamount}
+													</td>
+											</#if>
+											<td colspan="2" align="right">
+												${expense.grossamt}
+											</td>
+										</tr>
+									</#list>
+								</table>
+								<!-- end expense -->
 							</#if>
-							<#macro m_somma_per_tax_code items groupField>
-								<#local sum=0>
-									<#local amount_sum=0>
-										<#local q_sum=0>
-											<#local tax_sum=0>
-												<table class="body" align="right" style="width: 100%; text-align: right;">
-													<thead>
-														<tr style="line-height: 100%; font-size: 9px;">
-															<th style="text-align: right;">Tax Code</th>
-															<th style="text-align: right;">%</th>
-															<th style="text-align: right;">Amount</th>
-															<th style="text-align: right;">Tax Amount</th>
-														</tr>
-													</thead>
-													<tbody>
-														<#local sortedItems=items?sort_by(groupField)>
-															<#local groupStart=0>
-																<#list sortedItems as item>
-																	<#-- Get the field value dynamically using groupField -->
+							
+							<#if arr_taxcode?has_content>
+								<span style="font-size: 8px;">${arr_taxcode?join(", ")}</span>
+							</#if>
+								<hr style="border: 2px solid; color: #657796;" />
+								
+								<!-- Dynamic language variables -->
+								<#if record.custbody_xxns_stampaininglese==true>
+									<#assign l_piva="VAT REG">
+									<#assign l_fis="TAX CODE">
+									<#assign l_tot="Total">
+									<#assign l_taxcode="Tax Code">
+									<#assign l_amount="Amount">
+									<#assign l_taxamount="Tax Amount">
+								<#else>
+									<#assign l_piva="P.IVA">
+									<#assign l_fis="C.F.">
+									<#assign l_tot="Totale">
+									<#assign l_taxcode="Codice IVA">
+									<#assign l_amount="Importo">
+									<#assign l_taxamount="Importo IVA">
+								</#if>
+								
+								<#macro m_somma_per_tax_code items groupField>
+									<#local sum=0>
+										<#local amount_sum=0>
+											<#local q_sum=0>
+												<#local tax_sum=0>
+													<table class="body" align="right" style="width: 100%; text-align: right;">
+														<thead>
+															<tr style="line-height: 100%; font-size: 9px;">
+																<th style="text-align: right;">${l_taxcode}</th>
+																<th style="text-align: right;">%</th>
+																<th style="text-align: right;">${l_amount}</th>
+																<th style="text-align: right;">${l_taxamount}</th>
+															</tr>
+														</thead>
+														<tbody>
+															<#local sortedItems=items?sort_by(groupField)>
+																<#local groupStart=0>
+																	<#list sortedItems as item>
 																		<#local fieldValue=item[groupField]>
 																			<#if fieldValue!=''>
-																				<!-- Se ha un solo elemento -->
 																				<#if item?is_first && item?is_last>
 																					<#local sum +=item.amount>
 																						<#local q_sum +=item.quantity>
@@ -644,10 +601,7 @@ ${item.quantity@label?upper_case}
 																												${tax_sum}
 																									</td>
 																								</tr>
-																								<!-- Se cambio gruppo e non è l'ultimo -->
-																								<#elseif !item?is_last && sortedItems[item_index+1]
-																									[groupField]
-																									!=fieldValue>
+																								<#elseif !item?is_last && sortedItems[item_index+1][groupField]!=fieldValue>
 																									<#local sum +=item.amount>
 																										<#local q_sum +=item.quantity>
 																											<#local amount_sum=q_sum*item.rate>
@@ -674,18 +628,14 @@ ${item.quantity@label?upper_case}
 																													<#local q_sum=0>
 																														<#local amount_sum=0>
 																															<#local tax_sum=0>
-																															<!-- Se non cambio gruppo e non è l'ultimo -->
-																															<#elseif !item?is_last && sortedItems[item_index+1]
-																																[groupField]==fieldValue>
+																															<#elseif !item?is_last && sortedItems[item_index+1][groupField]==fieldValue>
 																																<#local sum +=item.amount>
 																																	<#local tax_sum+=item.tax1amt>
 																																		<#if q_sum??>
 																																			<#local q_sum +=item.quantity>
 																																		</#if>
 																																		<#local amount_sum=q_sum*item.rate>
-																																			<!-- Se non cambio gruppo ed è l'ultimo -->
-																																			<#elseif item?is_last && sortedItems[item_index-1]
-																																				[groupField]==fieldValue>
+																																			<#elseif item?is_last && sortedItems[item_index-1][groupField]==fieldValue>
 																																				<#local sum +=item.amount>
 																																					<#local q_sum +=item.quantity>
 																																						<#local amount_sum=q_sum*item.rate>
@@ -708,10 +658,7 @@ ${item.quantity@label?upper_case}
 																																											${tax_sum}
 																																								</td>
 																																							</tr>
-																																							<!-- Se cambio gruppo ed è l'ultimo -->
-																																							<#elseif item?is_last && sortedItems[item_index-1]
-																																								[groupField]
-																																								!=fieldValue>
+																																							<#elseif item?is_last && sortedItems[item_index-1][groupField]!=fieldValue>
 																																								<#local sum=item.amount>
 																																									<#local q_sum=item.quantity>
 																																										<#local amount_sum=q_sum*item.rate>
@@ -736,55 +683,68 @@ ${item.quantity@label?upper_case}
 																																											</tr>
 																			</#if>
 																		</#if>
-															</#list>
-													</tbody>
-												</table>
-							</#macro>
-							<table class="remarks" style="width: 100%;">
-								<tr>
-									<td align="left" colspan="2">
-										<#if record.custbody_xxns_showvat==true>
-											<@m_somma_per_tax_code record.item 'taxcode' ; />
-										</#if>
-									</td>
-									<td align="right" colspan="2">
-										<table class="total" style="width: 100%;">
-											<#if record.shippingcost?length !=0>
-												<tr class="totalrow">
-													<!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
-													<td align="right"><b>
-															${record.shippingcost@label?upper_case}
-														</b></td>
-													<td align="right">
-														${record.shippingcost}
-													</td>
-												</tr>
-											</#if>
-											<tr class="totalrow">
-												<!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
-												<td align="right"><b>
-														${record.subtotal@label?upper_case}
-													</b></td>
-												<td align="right">
-													${record.subtotal}
-												</td>
-											</tr>
+																</#list>
+														</tbody>
+													</table>
+								</#macro>
+								
+								<table class="remarks" style="width: 100%;">
+									<tr>
+										<td align="left" colspan="2">
 											<#if record.custbody_xxns_showvat==true>
-												<tr>
-													<!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
+												<@m_somma_per_tax_code record.item 'taxcode' ; />
+											</#if>
+										</td>
+										<td align="right" colspan="2">
+											<table class="total" style="width: 100%;">
+												<#if record.shippingcost?length !=0>
+													<tr class="totalrow">
+														<td align="right"><b>
+																<#if record.custbody_xxns_stampaininglese==true>
+																	SHIPPING COST
+																<#else>
+																	COSTO SPEDIZIONE
+																</#if>
+															</b></td>
+														<td align="right">
+															${record.shippingcost}
+														</td>
+													</tr>
+												</#if>
+												<tr class="totalrow">
 													<td align="right"><b>
-															${record.taxtotal@label?upper_case}
+															<#if record.custbody_xxns_stampaininglese==true>
+																SUBTOTAL
+															<#else>
+																SUBTOTALE
+															</#if>
 														</b></td>
 													<td align="right">
-														${record.taxtotal}
+														${record.subtotal}
 													</td>
 												</tr>
-												</#if>
+												<#if record.custbody_xxns_showvat==true>
 													<tr>
-														<!-- <td background-color="#ffffff" colspan="4">&nbsp;</td> -->
 														<td align="right"><b>
-																${record.total@label?upper_case}
+																<#if record.custbody_xxns_stampaininglese==true>
+																	TAX TOTAL
+																<#else>
+																	TOTALE IVA
+																</#if>
 															</b></td>
+														<td align="right">
+															${record.taxtotal}
+														</td>
+													</tr>
+												</#if>
+												<tr>
+													<td align="right"><b>
+															<#if record.custbody_xxns_stampaininglese==true>
+																TOTAL
+															<#else>
+																TOTALE
+															</#if>
+														</b></td>
 														<td align="right">
 															${record.total}
 														</td>
@@ -797,19 +757,31 @@ ${item.quantity@label?upper_case}
 							<table class="body" style="width: 100%;">
 								<tr>
 									<th>
-										VENDOR BANK
+									<#if record.custbody_xxns_stampaininglese==true>
+																VENDOR BANK
+															<#else>
+																BANCA FORNITORE
+															</#if>
 									</th>
 									<th>
 										SWIFT
 									</th>
 									<th>
-										IBAN NUMBER
+										IBAN
 									</th>
 									<th>
-										TERMS
+									<#if record.custbody_xxns_stampaininglese==true>
+																TERMS
+															<#else>
+																TERMINI PAGAMENTO
+															</#if>
 									</th>
 									<th>
-										PAYMENT METHOD
+									<#if record.custbody_xxns_stampaininglese==true>
+																PAYMENT METHOD
+															<#else>
+																METODI PAGAMENTO
+															</#if>
 									</th>
 								</tr>
 								<tr>
@@ -834,7 +806,11 @@ ${item.quantity@label?upper_case}
 							<table class="remarks" style="width: 100%;">
 								<tr>
 									<td align="left" colspan="2">
-										${record.custbody_xxns_otl_odv_note@label?upper_case}
+									<#if record.custbody_xxns_stampaininglese==true>
+																NOTES
+															<#else>
+																NOTE
+															</#if>
 									</td>
 								</tr>
 								<tr>
@@ -843,8 +819,12 @@ ${item.quantity@label?upper_case}
 									</td>
 								</tr>
 								<tr>
-									<td align="left" colspan="2">
-										${record.custbody_xxns_riferimentoconsegna@label?upper_case}
+								<td align="left" colspan="2">
+									<#if record.custbody_xxns_stampaininglese==true>
+																DELIVERY REFERENCE
+															<#else>
+																RIFERIMENTO CONSEGNA
+															</#if>
 									</td>
 								</tr>
 								<tr>
