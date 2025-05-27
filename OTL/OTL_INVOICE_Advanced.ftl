@@ -408,6 +408,9 @@
         <tr>
             <td colspan="3" style="vertical-align: middle;"></td>
             <td colspan="1" align="right" style="padding: 0.5px; margin: 1px; text-align: right; vertical-align: middle;">Reference Currency: ${record.currency}</td>
+        <#if record.custbody_xxns_finifiscaliinvoice==true>
+        ${record.custbody_xxns_finifiscaliinvoice}
+        </#if>
         </tr>
     </table>
 <div style="height: 1mm;"></div>
@@ -452,12 +455,19 @@
 	<th align="right" colspan="5">${item.rate@label?upper_case}</th>
 	<th align="right" colspan="5">${item.amount@label?upper_case}</th>
     <th align="right" colspan="5">${item.tax1amt@label?upper_case}</th>
+    <th align="right" colspan="5">${item.custcol_xxns_serialnumbers@label?upper_case}</th>
 	</tr>
 </thead>
 </#if>
 <tr style="background-color: <#if (item_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
 	<td colspan="4">${item.item}</td>
-	<td colspan="7">${item.description}</td>
+  <td colspan="7">
+  <#if record.custbody_xxns_otl_odv_no_hs_code==true>
+	${item.description}
+	<#else>
+	${item.description} HS Code: ${item.custcol_xxns_hscodeline}
+	</#if>
+	</td>
     <td colspan="2">${item.units}</td>
 	<#--  <#if tax_amt>
     <td colspan="4">${item.tax1amt}</td>
@@ -482,9 +492,8 @@
 	<td align="right" colspan="5">${localcurrency}${rateval}</td>
 	<td align="right" colspan="5">${localcurrency}${amtval}</td>
     <td align="right" colspan="5">${item.tax1amt}</td>
+    <td align="right" colspan="5">${item.custcol_xxns_serialnumbers}</td>
 	</tr>
-
-    
     <#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
         <#if !(arr_taxcode?seq_contains(item.taxcode))>
             <#assign arr_taxcode = arr_taxcode + [item.taxcode]>
@@ -689,41 +698,45 @@
                                       ${record.custbody_xxns_portolist@label}
 									</th>
                                    <th>
+                                     ${record.custbody_xxns_packaging@label}
 									</th>
                                    <th>
                                       ${record.custbody_xxns_packages@label}
 									</th>
                                    <th>
+                                     ${record.custbody_xxns_pesokg@label}
 									</th>
 								</tr>
 								<tr>
-									<th>
-									</th>
-									<th>
+									<td>
+									</td>
+									<td>
                                     ${record.custbody_xxns_transportreasoninvoice}
-									</th>
-									<th>
+									</td>
+									<td>
                                       ${record.custbody_xxns_otlshippingcarrier}
-									</th>
-									<th>
+									</td>
+									<td>
                                       ${record.custbody_xxns_otlshippingcarriernation}
-									</th>
-									<th>
+									</td>
+									<td>
                                       ${record.trackingnumbers}
-									</th>
-                                  <th>
+									</td>
+                                  <td>
                                       ${record.shipmethod}
-									</th>
-                                  <th>
+									</td>
+                                  <td>
                                       ${record.custbody_xxns_portolist}
-									</th>
-                                   <th>
-									</th>
-                                   <th>
+									</td>
+                                   <td>
+                                     ${record.custbody_xxns_packaging}
+									</td>
+                                   <td>
                                       ${record.custbody_xxns_packages}
-									</th>
-                                   <th>
-									</th>
+									</td>
+                                   <td>
+                                     ${record.custbody_xxns_pesokg}
+									</td>
 								</tr>
 							</table>
                             <br /><br /><br />
