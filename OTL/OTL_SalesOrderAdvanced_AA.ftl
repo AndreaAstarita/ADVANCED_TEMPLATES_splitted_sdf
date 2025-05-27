@@ -557,7 +557,7 @@
                     <b>Made in ${paese?substring(11)}</b><br />
                     <ul>
                     <#list groupedItems[paese] as item>
-                        <li>${item.item}  ${paese?substring(0, 1)}  ${item.custcol_xxns_engdescription}</li>
+                        <li>${item.item}<#if item.custcol_otl_country_origin?? && (item.custcol_otl_country_origin?length >= 2)>/${item.custcol_otl_country_origin?substring(0, 2)}</#if> ${item.custcol_xxns_engdescription!""}</li>
                     </#list>
                     </ul>
                 </#list>
