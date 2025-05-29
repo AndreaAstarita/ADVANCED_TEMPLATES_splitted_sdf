@@ -377,7 +377,7 @@
 <body header="nlheader" header-height="27%" footer="nlfooter" footer-height="20pt" padding="0.8in" size="Letter">
   <table style="width: 100%; margin-top: 10px; text-align: center;">
         <tr>
-            <td class="addressheader" style="vertical-align: middle;"><b>TIPO DOCUMENTO</b></td>
+            <td class="addressheader" style="vertical-align: middle;"><b>DOCUMENT TYPE</b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.trandate@label}</b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.tranid@label}</b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.salesrep@label}</b></td>
@@ -455,7 +455,6 @@
 	<th align="right" colspan="5">${item.rate@label?upper_case}</th>
 	<th align="right" colspan="5">${item.amount@label?upper_case}</th>
     <th align="right" colspan="5">${item.tax1amt@label?upper_case}</th>
-    <th align="right" colspan="5">${item.custcol_xxns_serialnumbers@label?upper_case}</th>
 	</tr>
 </thead>
 </#if>
@@ -465,7 +464,7 @@
   <#if record.custbody_xxns_otl_odv_no_hs_code==true>
 	${item.description}
 	<#else>
-	${item.description} HS Code: ${item.custcol_xxns_hscodeline}
+	${item.description} HS Code: ${item.custcol_xxns_hscodeline} Serial Number: ${item.custcol_xxns_serialnumbers}
 	</#if>
 	</td>
     <td colspan="2">${item.units}</td>
@@ -492,7 +491,6 @@
 	<td align="right" colspan="5">${localcurrency}${rateval}</td>
 	<td align="right" colspan="5">${localcurrency}${amtval}</td>
     <td align="right" colspan="5">${item.tax1amt}</td>
-    <td align="right" colspan="5">${item.custcol_xxns_serialnumbers}</td>
 	</tr>
     <#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
         <#if !(arr_taxcode?seq_contains(item.taxcode))>
@@ -566,7 +564,7 @@
                     <b>Made in ${paese?substring(11)}</b><br />
                     <ul>
                     <#list groupedItems[paese] as item>
-                        <li>${item.item}<#if item.custcol_otl_country_origin?? && (item.custcol_otl_country_origin?length >= 2)>/${item.custcol_otl_country_origin?substring(0, 2)}</#if> ${item.custcol_xxns_engdescription!""}</li>
+                        <li>${item.item}<#if item.custcol_otl_country_origin?? && (item.custcol_otl_country_origin?length >= 2)>/${item.custcol_otl_country_origin?substring(0, 2)}</#if> ${item.description!""}</li>
                     </#list>
                     </ul>
                 </#list>
@@ -624,15 +622,12 @@
         </td>
     </tr>
 </table>
+  <br /><br /><br /><br /><br /><br />
 <div style="height: 5mm;"></div>
 							<table class="body" style="width: 100%;">
 								<tr>
 									<th>
-									<#if record.custbody_xxns_stampaininglese==true>
-																VENDOR BANK
-															<#else>
-																BANCA FORNITORE
-															</#if>
+									VENDOR BANK
 									</th>
 									<th>
 										SWIFT
@@ -641,18 +636,10 @@
 										IBAN
 									</th>
 									<th>
-									<#if record.custbody_xxns_stampaininglese==true>
-																TERMS
-															<#else>
-																TERMINI PAGAMENTO
-															</#if>
+									TERMS
 									</th>
 									<th>
-									<#if record.custbody_xxns_stampaininglese==true>
-																PAYMENT METHOD
-															<#else>
-																METODI PAGAMENTO
-															</#if>
+									PAYMENT METHOD
 									</th>
 								</tr>
 								<tr>
@@ -674,7 +661,7 @@
 								</tr>
 							</table>
 							<br />
-                                                              <div style="height: 5mm;"></div>
+                            <div style="height: 5mm;"></div>
 							<table class="body" style="width: 100%;">
 								<tr>
 									<th>
