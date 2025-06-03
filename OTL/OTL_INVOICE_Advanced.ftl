@@ -459,7 +459,7 @@
 </thead>
 </#if>
 <tr style="background-color: <#if (item_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
-	<td colspan="4">${item.item}</td>
+	<td colspan="4">${item.item}<#if item.custcol_otl_country_origin?? && (item.custcol_otl_country_origin?length >= 2)> - ${item.custcol_otl_country_origin?substring(0, 2)}</#if></td>
   <td colspan="7">
   <#if record.custbody_xxns_otl_odv_no_hs_code==true>
 	${item.description}
