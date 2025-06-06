@@ -577,11 +577,6 @@
     <#assign l_fis="F.C.">
     <#assign l_tot="Total">
 </#if>
-
-<#if arr_taxcode?has_content>
-    <span style="font-size: 8px;">${arr_taxcode?join(", ")}</span> |
-    <span style="font-size: 8px;">${record.custbody_xxns_diciturastandardpo}</span>
-</#if>
 <table class="remarks" style="width: 100%;">
     <tr>
         <td align="left" colspan="5">
@@ -612,16 +607,6 @@
                     <td align="right" colspan="2">${record.total}</td>
                 </tr>
             </table>
-        </td>
-    </tr>
-</table>
-
-<div style="height: 5mm;"></div>
-
-<table class="total" style="width: 100%;">
-    <tr>
-        <td style="width: 50%;">
-           <b>${record.custbody_xxns_otl_odv_note@label}:</b> ${record.custbody_xxns_otl_odv_note}
         </td>
     </tr>
 </table>
