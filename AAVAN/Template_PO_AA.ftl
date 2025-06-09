@@ -245,7 +245,7 @@
             <td colspan="2" align="left">
                 ${record.subsidiary}<br />
                 
-                <#--  <#if record.custbody_xxns_approvatore1 == "Nicola Tuckwell">
+                <#--  <#if record.custbody_xxns_approvatore1 == 496>
                     <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10837&c=9274250_SB1&h=qYJskoDfoKelljemtKncjwjrgR_MAkaHEh_rLJRwYdsJdz6Q&fcts=20250514081144&whence=" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == "Sarah Cook">
                     <img src="https://9274250-sb1.app.netsuite.com/core/media/media.nl?id=10839&c=9274250_SB1&h=nWjMWpAK1bBrqAEQq0rNn_1TUsVFYqEgiuIPuUE1Kmf7ZzNK&fcts=20250514081144&whence=" ></img>
