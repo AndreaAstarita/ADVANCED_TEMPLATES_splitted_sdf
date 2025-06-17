@@ -19,13 +19,15 @@
             <#--  <table class="header" style="width: 100%; font-size: 10pt;">
                 <tr>
                     <td rowspan="3">
-                    <#if companyInformation.logoUrl?length != 0>
-                        <@filecabinet nstype="image" style="float: left; margin: 7px" src="${companyInformation.logoUrl}" />
+                    <#if companyInformation.logoUrl?length != 0 && record.custbody_xxns_flagvaluesubsidiaries == true>
+                    <@filecabinet nstype="image" style="float: left; margin: 7px" src="http://9109216-sb1.shop.netsuite.com/core/media/media.nl?id=9121&c=9109216_SB1&h=1nTkstF-VnT6vHicbLb152sNIaa8eVpcg06epvh3W28xP2f3" />
+                    <#elseif companyInformation.logoUrl?length != 0>
+                    <@filecabinet nstype="image" style="float: left; margin: 7px" src="${companyInformation.logoUrl}" />
                     </#if>
                         <span class="nameandaddress">${companyInformation.companyName}</span><br />
                         <span class="nameandaddress">${companyInformation.addressText}</span>
                     </td>
-                    <td align="right"><span class="title">${record@title}</span></td>
+                    <td align="right"><span class="title">DDT</span></td>
                 </tr>
                 <tr>
                     <td align="right"><span class="number">#${record.tranid}</span></td>
@@ -37,8 +39,10 @@
             <table class="header" style="width: 100%;">
                 <tr>
                     <td rowspan="10" colspan="2">
-                    <#if companyInformation.logoUrl?length != 0>
-                        <@filecabinet nstype="image" style="float: left; margin: 3px" src="${companyInformation.logoUrl}" />
+                    <#if companyInformation.logoUrl?length != 0 && record.custbody_xxns_flagvaluesubsidiaries == true>
+                    <@filecabinet nstype="image" style="float: left; margin: 7px" src="http://9109216-sb1.shop.netsuite.com/core/media/media.nl?id=9121&c=9109216_SB1&h=1nTkstF-VnT6vHicbLb152sNIaa8eVpcg06epvh3W28xP2f3" />
+                    <#elseif companyInformation.logoUrl?length != 0>
+                    <@filecabinet nstype="image" style="float: left; margin: 7px" src="${companyInformation.logoUrl}" />
                     </#if><br /><br /><br /><br /><br />
                         <#--  <span class="nameandaddress" style = "font-size:8px;">${record.custbody_xxns_magazzinomeditalia}</span>  -->
                     </td>
@@ -46,7 +50,7 @@
                         <span class="nameandaddress"><b>${companyInformation.companyName}</b></span><br />
                         <span class="nameandaddress" style = "font-size:10px;">${record.custbody_xxns_indirzzzosedelegale}</span>
                     </td>
-                    <td align="right"><span class="title" align="right">${record@title}</span>
+                    <td align="right"><span class="title" align="right">DDT</span>
                     <br /><span class="number">#${record.tranid}</span>
                     <br />${record.trandate}</td>
                 </tr>
@@ -290,7 +294,7 @@
             <td colspan="3"><b>Trasporto a cura di</b><br />
                 ${record.custbody_xxns_3plcarrier}
             </td>
-            <td colspan="3"><b>Vettori</b></td>
+            <td colspan="3"><b>Vettori</b> <br /> ${record.custbody_xxns_3plcarrier}</td>
             <td colspan="3"><b>Firma del vettore</b></td>
         </tr>
         <tr>
@@ -307,8 +311,8 @@
         </tr>
         <tr>
             <td colspan="3"><b>Data e ora inizio trasporto</b></td>
-            <td><b>Acconto</b></td>
-            <td><b>Abbuoni</b></td>
+            <td><b>Acconto</b> <br />${record.custbody_xxns_acconto}</td>
+            <td><b>Abbuoni</b> <br />${record.custbody_xxns_abbuono}</td>
             <#setting number_format=",##0">
             <td><b>${record.custbody_xxns_numerocolli@label}</b><br />
                 ${record.custbody_xxns_numerocolli}</td>

@@ -236,9 +236,9 @@
                     <td colspan="3">${item.units}</td>
                     <#--  <td colspan="3">${item.custcol_xxns_cigname}</td>  -->
                     <td colspan="4" line-height="150%" align="center">${item.quantity}</td>  
-                    <td colspan="4" align="right">${item.rate?replace("€", "")}</td>
+                    <td colspan="4" align="right">${item.rate?string?replace("€", "")?replace("$", "")?replace("£", "")?trim}</td>
                     <td colspan="4" align="left">${item.taxcode}</td>
-                    <td colspan="4" align="right">${item.amount?replace("€", "")}</td>
+                    <td colspan="4" align="right">${item.amount?string?replace("€", "")?replace("$", "")?replace("£", "")?trim}</td>
                 </#if>
                 <#assign totQuantity+=item.quantity>
             </tr>
@@ -262,14 +262,14 @@
             <tr>
                 <td colspan="12">${expense.category}</td>
                 <td colspan="10"><span class="itemname">${expense.account}</span></td>
-                <td align="right" colspan="4">${expense.amount}</td>
+                <td align="right" colspan="4">${expense.amount?string?replace("€", "")?replace("$", "")?replace("£", "")?trim}</td>
             </tr>
         </#list>
         <!-- end expenses -->
     </table>
     </#if>
     <hr />
-    <#setting number_format=",##0.00 €">
+    <#setting number_format=",##0.00">
     <table class="total" style="width: 100%;">
         <tr>
             <td background-color="#ffffff" colspan="4"></td>
@@ -305,7 +305,6 @@
             <td colspan="3">Firma del vettore</td>
         </tr>
         <tr>
-        <#setting number_format=",##0.00 €">
            <td colspan="3">${record.custbody_xxns_portovalue_@label}<br />
                 ${record.custbody_xxns_portovalue_}</td>
             <td>${record.custbody_xxns_speseditrasporto@label}<br />
