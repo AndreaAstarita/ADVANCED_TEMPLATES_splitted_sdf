@@ -246,63 +246,63 @@
                 ${record.subsidiary}<br />
                 
                 <#if record.custbody_xxns_approvatore1 == 496>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10837&amp;c=9274250_SB1&amp;h=qYJskoDfoKelljemtKncjwjrgR_MAkaHEh_rLJRwYdsJdz6Q&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8872&c=9274250&h=z4ucIEL-xju8eLP_e6PVnNNkM02nN62aA4eOBRDVefv6vpnx" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 497>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10839&amp;c=9274250_SB1&amp;h=nWjMWpAK1bBrqAEQq0rNn_1TUsVFYqEgiuIPuUE1Kmf7ZzNK&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8874&c=9274250&h=JMxQbO7VUTUQBh2ow3tovP4V3R1Yf1k3l7tXIYu44BnsAepY" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 492>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10836&amp;c=9274250_SB1&amp;h=1ZuPWkJ_sHy_zK_yKd_OxIQLt8Y6ZmY7iHs1BT7Akc6K7Vfz&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8871&c=9274250&h=v84deo9ggqVPzrHutVGRwZ-oPLVhPPf4yZK9lboCybAhwMrX" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 498 || record.custbody_xxns_approvatore1 == 507>
-                              <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk&fcts=20250523005149&whence=" ></img>
+                              <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 499>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10840&amp;c=9274250_SB1&amp;h=JE8N-TAIb99Iu7kfj89RrVd9yBoEU8Iprsvp01icrkk7OJKB&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8875&c=9274250&h=eCO-AkuwHogojx9VWXtQxbfBC1DWjZ6hI0o_oQrkJPKRHOuR" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 500>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10843&amp;c=9274250_SB1&amp;h=GWd4iE6y0e99eL_319JyjBCgAOU-Dhmc5H-ugNtrHu8LnG6Q&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8878&c=9274250&h=u9nD1V_iW9swu9AX3ncsJLbw_aTO-EB_phjrXg2vGPWY4usi" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 501>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10841&amp;c=9274250_SB1&amp;h=tGZb8rzRI_dVVKcFvJDHvjc7x7LtGihwjxqS81v0uMF5w6BJ&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8876&c=9274250&h=NNl7x8nJ9ZcELs9YnqQZK-96rf-A8Hz2J9cGUeFAXJkGJBA7" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == -5>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10838&amp;c=9274250_SB1&amp;h=cbkOX7Ybrnbxr6lgM5Aov7U1oaao_QIcmqCvlbYm_As2000E&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8873&c=9274250&h=_rcBbUIoysedOGkd7LKDCcG-N0PHvBWk556Ibwj0UsOW5VHU" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 505>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8879&c=9274250&h=JR8NxaP74ovkSs05lP9Xc31DpoOMys8TT9Joj9jK1xsIAlld&fcts=20250523005149&whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8879&c=9274250&h=JR8NxaP74ovkSs05lP9Xc31DpoOMys8TT9Joj9jK1xsIAlld" ></img>
                 </#if>
                 <br />
                 <#if record.custbody_xxns_approvatore2 == 496>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10837&amp;c=9274250_SB1&amp;h=qYJskoDfoKelljemtKncjwjrgR_MAkaHEh_rLJRwYdsJdz6Q&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8872&c=9274250&h=z4ucIEL-xju8eLP_e6PVnNNkM02nN62aA4eOBRDVefv6vpnx" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == 497>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10839&amp;c=9274250_SB1&amp;h=nWjMWpAK1bBrqAEQq0rNn_1TUsVFYqEgiuIPuUE1Kmf7ZzNK&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8874&c=9274250&h=JMxQbO7VUTUQBh2ow3tovP4V3R1Yf1k3l7tXIYu44BnsAepY" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == 492>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10836&amp;c=9274250_SB1&amp;h=1ZuPWkJ_sHy_zK_yKd_OxIQLt8Y6ZmY7iHs1BT7Akc6K7Vfz&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8871&c=9274250&h=v84deo9ggqVPzrHutVGRwZ-oPLVhPPf4yZK9lboCybAhwMrX" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == 498 || record.custbody_xxns_approvatore2 == 507>
-                      <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk&fcts=20250523005149&whence=" ></img>
+                      <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == 499>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10840&amp;c=9274250_SB1&amp;h=JE8N-TAIb99Iu7kfj89RrVd9yBoEU8Iprsvp01icrkk7OJKB&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8875&c=9274250&h=eCO-AkuwHogojx9VWXtQxbfBC1DWjZ6hI0o_oQrkJPKRHOuR" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == 500>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10843&amp;c=9274250_SB1&amp;h=GWd4iE6y0e99eL_319JyjBCgAOU-Dhmc5H-ugNtrHu8LnG6Q&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8878&c=9274250&h=u9nD1V_iW9swu9AX3ncsJLbw_aTO-EB_phjrXg2vGPWY4usi" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == 501>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10841&amp;c=9274250_SB1&amp;h=tGZb8rzRI_dVVKcFvJDHvjc7x7LtGihwjxqS81v0uMF5w6BJ&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8876&c=9274250&h=NNl7x8nJ9ZcELs9YnqQZK-96rf-A8Hz2J9cGUeFAXJkGJBA7" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == -5>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10838&amp;c=9274250_SB1&amp;h=cbkOX7Ybrnbxr6lgM5Aov7U1oaao_QIcmqCvlbYm_As2000E&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8873&c=9274250&h=_rcBbUIoysedOGkd7LKDCcG-N0PHvBWk556Ibwj0UsOW5VHU" ></img>
                 <#elseif record.custbody_xxns_approvatore2 == 505>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8879&c=9274250&h=JR8NxaP74ovkSs05lP9Xc31DpoOMys8TT9Joj9jK1xsIAlld&fcts=20250523005149&whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8879&c=9274250&h=JR8NxaP74ovkSs05lP9Xc31DpoOMys8TT9Joj9jK1xsIAlld" ></img>
                 </#if>
                 <br />
                 <#if record.custbody_xxns_approvatore3 == 496>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10837&amp;c=9274250_SB1&amp;h=qYJskoDfoKelljemtKncjwjrgR_MAkaHEh_rLJRwYdsJdz6Q&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8872&c=9274250&h=z4ucIEL-xju8eLP_e6PVnNNkM02nN62aA4eOBRDVefv6vpnx" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == 498 || record.custbody_xxns_approvatore3 == 507>
-                     <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk&fcts=20250523005149&whence=" ></img>
+                     <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == 497>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10839&amp;c=9274250_SB1&amp;h=nWjMWpAK1bBrqAEQq0rNn_1TUsVFYqEgiuIPuUE1Kmf7ZzNK&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8874&c=9274250&h=JMxQbO7VUTUQBh2ow3tovP4V3R1Yf1k3l7tXIYu44BnsAepY" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == 492>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10836&amp;c=9274250_SB1&amp;h=1ZuPWkJ_sHy_zK_yKd_OxIQLt8Y6ZmY7iHs1BT7Akc6K7Vfz&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8871&c=9274250&h=v84deo9ggqVPzrHutVGRwZ-oPLVhPPf4yZK9lboCybAhwMrX" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == 505>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8879&c=9274250&h=JR8NxaP74ovkSs05lP9Xc31DpoOMys8TT9Joj9jK1xsIAlld&fcts=20250523005149&whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8879&c=9274250&h=JR8NxaP74ovkSs05lP9Xc31DpoOMys8TT9Joj9jK1xsIAlld" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == 499>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10840&amp;c=9274250_SB1&amp;h=JE8N-TAIb99Iu7kfj89RrVd9yBoEU8Iprsvp01icrkk7OJKB&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8875&c=9274250&h=eCO-AkuwHogojx9VWXtQxbfBC1DWjZ6hI0o_oQrkJPKRHOuR" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == 500>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10843&amp;c=9274250_SB1&amp;h=GWd4iE6y0e99eL_319JyjBCgAOU-Dhmc5H-ugNtrHu8LnG6Q&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8878&c=9274250&h=u9nD1V_iW9swu9AX3ncsJLbw_aTO-EB_phjrXg2vGPWY4usi" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == 501>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10841&amp;c=9274250_SB1&amp;h=tGZb8rzRI_dVVKcFvJDHvjc7x7LtGihwjxqS81v0uMF5w6BJ&amp;fcts=20250514081145&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8876&c=9274250&h=NNl7x8nJ9ZcELs9YnqQZK-96rf-A8Hz2J9cGUeFAXJkGJBA7" ></img>
                 <#elseif record.custbody_xxns_approvatore3 == -5>
-                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=10838&amp;c=9274250_SB1&amp;h=cbkOX7Ybrnbxr6lgM5Aov7U1oaao_QIcmqCvlbYm_As2000E&amp;fcts=20250514081144&amp;whence=" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8873&c=9274250&h=_rcBbUIoysedOGkd7LKDCcG-N0PHvBWk556Ibwj0UsOW5VHU" ></img>
                 </#if>
             </td>
         </tr>
