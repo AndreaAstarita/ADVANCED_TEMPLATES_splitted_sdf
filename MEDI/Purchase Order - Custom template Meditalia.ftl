@@ -288,44 +288,6 @@
         </tr>
     </table>
     <br />
-    <#--  Tabella con campi aggiuntivi  -->
-    <table style="width: 100%;" class="campiextra" columns = "9">
-        <tr>
-            <td colspan="3">${record.custbody_xxns_aspettoesterioredeibeni@label}<br />
-                ${record.custbody_xxns_aspettoesterioredeibeni}
-            </td>
-            <td colspan="3">${record.custbody_xxns_causaleditrasporto@label}<br />
-                ${record.custbody_xxns_causaleditrasporto}</td>
-            <td colspan="3">Pezzi Totali<br />
-                <#setting number_format=",##0">${totQuantity}</td>
-        </tr>
-        <tr>
-            <td colspan="3">Trasporto a cura di</td>
-            <td colspan="3">Vettori</td>
-            <td colspan="3">Firma del vettore</td>
-        </tr>
-        <tr>
-           <td colspan="3">${record.custbody_xxns_portovalue_@label}<br />
-                ${record.custbody_xxns_portovalue_}</td>
-            <td>${record.custbody_xxns_speseditrasporto@label}<br />
-                ${record.custbody_xxns_speseditrasporto}</td>
-            <td>${record.custbody_xxns_spesediincasso@label}<br />
-                ${record.custbody_xxns_spesediincasso}</td>
-            <td>${record.custbody_xxns_spesevariex__@label}<br />
-                ${record.custbody_xxns_spesevariex__}</td>
-            <td colspan="3">Firma del conducente</td>
-        </tr>
-        <tr>
-            <td colspan="3">Data e ora inizio trasporto</td>
-            <td>Acconto</td>
-            <td>Abbuoni</td>
-            <#setting number_format=",##0">
-            <td>${record.custbody_xxns_numerocolli@label}<br />
-                ${record.custbody_xxns_numerocolli}</td>
-            <td colspan="3">Firma del destinatario</td>
-        </tr>
-    </table>
-    <br />
     <table class="body" style="width: 100%; border: 1px solid black;">
         <tr>
             <th>${record.memo@label}</th>

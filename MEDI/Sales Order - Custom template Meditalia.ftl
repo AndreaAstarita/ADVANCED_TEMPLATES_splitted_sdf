@@ -113,6 +113,20 @@
             font-weight: bold;
             line-height: 150%;
         }
+<#--  Aggiungo classe tabella extra  -->
+        table.campiextra td {
+            border-left: 1px solid black;
+        }
+        table.campiextra td:last-child {
+            border-right: 1px solid black;
+        }
+        table.campiextra tr {
+            border-top: 1px solid black;
+        }
+        table.campiextra tr:last-child {
+            border-bottom: 1px solid black;
+        }
+    <#--  Fine aggiunta classe tabella extra  -->
     </style>
 </head>
 <body header="nlheader" header-height="20%" footer="nlfooter" footer-height="20pt" padding="0.3in 0.3in 0.3in 0.3in" size="A4-LANDSCAPE">
@@ -132,27 +146,28 @@
     </table>
     <table style="width: 100%; margin-top: 10px;">
         <tr>
-            <th>${record.terms@label}</th>
-            <th>${record.paymentmethod@label}</th>
+            <th>PAYMENT TERMS</th>
             <th>${record.currency@label}</th>
             <#--  <th>${record.otherrefnum@label}</th>
             <th>${record.shipmethod@label}</th>
             <th>${record.shipdate@label}</th>  
             <th>Intercom</th>-->
+            <th>${record.custbody_nexil_yourref@label}</th>  
         </tr>
         <tr>
             <td style="padding-top: 2px;">${record.terms}</td>
-            <td style="padding-top: 2px;">${record.paymentmethod}</td>
             <td style="padding-top: 2px;">${record.currency}</td>
 
             <#--  <td style="padding-top: 2px;">${record.shipmethod}</td>
             <td style="padding-top: 2px;">${record.shipdate}</td>
             <td style="padding-top: 2px;">${record.custpage_delivery_terms}</td>  -->
+            <td style="padding-top: 2px;">${record.custbody_nexil_yourref}</td>  -->
         </tr>
     </table>
     <#if record.item?has_content>
     <table style="width: 100%; margin-top: 10px;">
         <!-- start items -->
+      <#assign totQuantity=0>
         <#list record.item as item>
             <#if item_index==0>
                 <thead>
@@ -161,11 +176,11 @@
                     <th colspan="4" style="padding: 10px 6px;">${item.item@label}</th>
                     <th colspan="12" style="padding: 10px 6px;">${item.description@label}</th>
                     <th colspan="3" align="center" style="padding: 10px 6px;">${item.quantity@label}</th>
-                    <th colspan="3" align="center" style="padding: 10px 6px;">${item.units@label}</th>
-                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.rate@label}</th>
-                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.amount@label}</th>
-                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.price@label}</th>
-                    <th colspan="4" align="right" style="padding: 10px 6px;">${item.custcol_xxns_cigname@label}</th>
+                    <th colspan="3" align="center" style="padding: 10px 6px;">BOX</th>
+                    <th colspan="3" align="center" style="padding: 10px 6px;">U/M</th>
+                    <th colspan="4" align="right" style="padding: 10px 6px;">PPU</th>
+                    <th colspan="4" align="right" style="padding: 10px 6px;">Total</th>
+                    <th colspan="4" align="right" style="padding: 10px 6px;">CIG</th>
                     <th colspan="4" align="left" style="padding: 10px 6px;">${item.taxcode@label}</th>
                     <th colspan="4" align="right" style="padding: 10px 6px;">${item.grossamt@label}</th>
                 </tr>
@@ -178,14 +193,15 @@
                 <#else>
                     <td colspan="12">${item.description}</td>
                     <td colspan="3" line-height="150%" align="center">${item.quantity}</td>
+                    <td colspan="3" line-height="150%" align="center">${item.custcol_xxns_collinumerol}</td>
                     <td colspan="3" line-height="150%" align="center">${item.units}</td>
                     <td colspan="4" align="right">${item.rate?replace("€", "")}</td>
                     <td colspan="4" align="right">${item.amount?replace("€", "")}</td>
-                    <td colspan="4" align="right">${item.price}</td>
                     <td colspan="4" align="right">${item.custcol_xxns_cigname}</td>
                     <td colspan="4" align="left">${item.taxcode}</td>
                     <td colspan="4" align="right">${item.grossamt?replace("€", "")}</td>
                 </#if>
+               <#assign totQuantity+=item.quantity>
             </tr>
         </#list>
         <!-- end items -->
@@ -208,6 +224,44 @@
             <td background-color="#ffffff" colspan="4"></td>
             <td align="right" style="font-weight: bold; color: #333333; font-size: 20px;">${record.total@label}</td>
             <td align="right" style = "font-size: 20px;">${record.total}</td>
+        </tr>
+    </table>
+ <br />
+    <#--  Tabella con campi aggiuntivi  -->
+    <table style="width: 100%;" class="campiextra" columns = "9">
+        <tr>
+            <td colspan="3">${record.custbody_xxns_aspettoesterioredeibeni@label}<br />
+                ${record.custbody_xxns_aspettoesterioredeibeni}
+            </td>
+            <td colspan="3">${record.custbody_xxns_causaleditrasporto@label}<br />
+                ${record.custbody_xxns_causaleditrasporto}</td>
+            <td colspan="3">Pezzi Totali<br />
+                <#setting number_format=",##0">${totQuantity}</td>
+        </tr>
+        <tr>
+            <td colspan="3">Trasporto a cura di</td>
+            <td colspan="3">Vettori <br /> ${record.custbody_xxnstrackingnumber}</td>
+            <td colspan="3">Firma del vettore</td>
+        </tr>
+        <tr>
+           <td colspan="3">${record.custbody_xxns_portovalue_@label}<br />
+                ${record.custbody_xxns_portovalue_}</td>
+            <td>${record.custbody_xxns_speseditrasporto@label}<br />
+                ${record.custbody_xxns_speseditrasporto}</td>
+            <td>${record.custbody_xxns_spesediincasso@label}<br />
+                ${record.custbody_xxns_spesediincasso}</td>
+            <td>${record.custbody_xxns_spesevariex__@label}<br />
+                ${record.custbody_xxns_spesevariex__}</td>
+            <td colspan="3">Firma del conducente</td>
+        </tr>
+        <tr>
+            <td colspan="3">Data e ora inizio trasporto</td>
+            <td>Acconto</td>
+            <td>Abbuoni</td>
+            <#setting number_format=",##0">
+            <td>${record.custbody_xxns_numerocolli@label}<br />
+                ${record.custbody_xxns_numerocolli}</td>
+            <td colspan="3">Firma del destinatario</td>
         </tr>
     </table>
     <br />
