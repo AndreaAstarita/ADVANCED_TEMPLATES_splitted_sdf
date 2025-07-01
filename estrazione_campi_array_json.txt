@@ -1,0 +1,10 @@
+<!--
+					codice per trovare le key del json -->
+<#list primaMappa?keys as k>
+<tr>						  
+<th>${k}</th>
+</tr>
+</#list>
+				
+ 
+<!-- questo è il codice per trovare le keys in un array di json -->
