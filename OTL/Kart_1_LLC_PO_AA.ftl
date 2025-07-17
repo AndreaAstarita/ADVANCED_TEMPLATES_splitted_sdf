@@ -45,9 +45,9 @@
 					<tr>
 						<td class="addressheader" colspan="5"><b>
 								<#if record.custbody_xxns_stampaininglese==true>
-									BILL TO
+									NAME
 								<#else>
-									FATTURARE A
+									INTESTATARIO
 								</#if>
 							</b></td>
 						<td class="addressheader" colspan="5"><b>
@@ -126,7 +126,7 @@
 						</th>
 						<td style="font-size: 9pt;
 									padding: 5px;
-									align: center;
+									align: left;
 									vertical-align: middle;
 									border: .5px;
 									border-color: #657796;
@@ -144,7 +144,7 @@
 						</th>
 						<td style="font-size: 9pt;
 									padding: 5px;
-									align: center;
+									align: left;
 									vertical-align: middle;
 									border: .5px;
 									border-color: #657796;
@@ -347,6 +347,7 @@
 															QTITÀ
 														</#if>
 													</th>
+                                                    <#if record.custbody_xxns_nascondiimporti==false>
 													<th colspan="3" align="center">
 														<#if record.custbody_xxns_stampaininglese==true>
 															RATE
@@ -361,6 +362,7 @@
 															IMPORTO
 														</#if>
 													</th>
+                                                    </#if>      
 													<#if record.custbody_xxns_showvat==true>
 														<th colspan="4">
 															<#if record.custbody_xxns_stampaininglese==true>
@@ -402,12 +404,14 @@
 											<td align="center" colspan="2" line-height="150%">
 												${item.quantity}
 											</td>
+                                            <#if record.custbody_xxns_nascondiimporti==false>          
 											<td colspan="3" align="center">
 												${item.rate}
 											</td>
 											<td colspan="5" align="center">
 												${item.amount}
 											</td>
+                                            </#if>
 											<#if record.custbody_xxns_showvat==true>
 												<td colspan="4">
 													${item.taxrate1}
@@ -451,6 +455,7 @@
 															CONTO
 														</#if>
 													</th>
+                                                    <#if record.custbody_xxns_nascondiimporti==false> 
 													<th colspan="2" style="text-transform: uppercase;">
 														<#if record.custbody_xxns_stampaininglese==true>
 															AMOUNT
@@ -458,6 +463,7 @@
 															IMPORTO
 														</#if>
 													</th>
+                                                    </#if>
 													<#if tax_rate>
 														<th colspan="2" align="right" style="text-transform: uppercase;">
 															<#if record.custbody_xxns_stampaininglese==true>
@@ -506,9 +512,11 @@
 											<td colspan="4" align="left">
 												${expense.account}
 											</td>
+                                            <#if record.custbody_xxns_nascondiimporti==false> 
 											<td colspan="2">
 												${expense.amount}
 											</td>
+                                            </#if>
 											<#if tax_rate>
 												<td colspan="2" align="right">
 													${expense.taxrate1}
@@ -711,6 +719,7 @@
 														</td>
 													</tr>
 												</#if>
+                                                <#if record.custbody_xxns_nascondiimporti==false>
 												<tr class="totalrow">
 													<td align="right"><b>
 															<#if record.custbody_xxns_stampaininglese==true>
@@ -723,6 +732,7 @@
 														${record.subtotal}
 													</td>
 												</tr>
+                                                </#if>
 												<#if record.custbody_xxns_showvat==true>
 													<tr>
 														<td align="right"><b>
@@ -737,6 +747,7 @@
 														</td>
 													</tr>
 												</#if>
+                                                <#if record.custbody_xxns_nascondiimporti==false>
 												<tr>
 													<td align="right"><b>
 															<#if record.custbody_xxns_stampaininglese==true>
@@ -749,6 +760,7 @@
 															${record.total}
 														</td>
 													</tr>
+                                                  </#if>
 										</table>
 									</td>
 								</tr>
@@ -756,19 +768,6 @@
 							<div style="height: 5mm;"></div>
 							<table class="body" style="width: 100%;">
 								<tr>
-									<th>
-									<#if record.custbody_xxns_stampaininglese==true>
-																VENDOR BANK
-															<#else>
-																BANCA FORNITORE
-															</#if>
-									</th>
-									<th>
-										SWIFT
-									</th>
-									<th>
-										IBAN
-									</th>
 									<th>
 									<#if record.custbody_xxns_stampaininglese==true>
 																TERMS
@@ -785,15 +784,6 @@
 									</th>
 								</tr>
 								<tr>
-									<td>
-										${record.custbody_nexil_ep_vendor_bank}
-									</td>
-									<td>
-										${record.custbody_otl_company_swift_code}
-									</td>
-									<td>
-										${record.custbodyotl_iban_number}
-									</td>
 									<td>
 										${record.terms}
 									</td>
