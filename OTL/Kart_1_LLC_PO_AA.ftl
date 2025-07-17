@@ -31,11 +31,11 @@
 								<#if subsidiary.mainaddress_text?length !=0>
 									${subsidiary.mainaddress_text}
 									<br />
-									${subsidiary.email}
+									${record.custbody_xxns_emailpo}
 									<#elseif companyInformation.addressText?length !=0>
 										${companyInformation.addressText}
 										<br />
-										${companyInformation.adminemail}
+										${record.custbody_xxns_emailpo}
 								</#if>
 							</span>
 						</td>
