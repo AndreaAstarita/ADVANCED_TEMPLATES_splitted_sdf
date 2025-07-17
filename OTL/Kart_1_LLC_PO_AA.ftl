@@ -101,7 +101,11 @@
 					</tr>
 					<tr>
 						<td>
-							${record@title?upper_case}
+                          <#if record.custbody_xxns_stampaininglese==true>
+								${record@title?upper_case}
+							<#else>
+								ORDINE D'ACQUISTO
+							</#if>
 						</td>
 						<td>
 							${record.trandate}
@@ -418,11 +422,13 @@
 												</td>
 											</#if>
 										</tr>
+                                        <#if record.custbody_xxns_showvat==true>      
 										<#if item.taxcode == 'VAT:312 - Non imp. art.8, co. 1 lett. c. (ITA) DPR 633/72' || item.taxcode == 'VAT:320 - Non imp. art.8,co.2 DPR 633/72'>
-											<#if !(arr_taxcode?seq_contains(item.taxcode))>
+                                          <#if !(arr_taxcode?seq_contains(item.taxcode))>
 												<#assign arr_taxcode = arr_taxcode + [item.taxcode]>
 											</#if>
 										</#if>
+                                        </#if>
 									</#list><!-- end items -->
 								</table>
 							</#if>
@@ -797,9 +803,9 @@
 								<tr>
 									<td align="left" colspan="2">
 									<#if record.custbody_xxns_stampaininglese==true>
-																NOTES
+														    <b>NOTES</b>
 															<#else>
-																NOTE
+															<b>NOTE</b>
 															</#if>
 									</td>
 								</tr>
@@ -811,9 +817,9 @@
 								<tr>
 								<td align="left" colspan="2">
 									<#if record.custbody_xxns_stampaininglese==true>
-																DELIVERY REFERENCE
+																<b>DELIVERY REFERENCE</b>
 															<#else>
-																RIFERIMENTO CONSEGNA
+																<b>RIFERIMENTO CONSEGNA</b>
 															</#if>
 									</td>
 								</tr>
