@@ -14,47 +14,6 @@
 		<link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
 	</#if>
     <macrolist>
-        <#--  <macro id="nlheader">
-            <table class="header" style="width: 100%;"><tr>
-				<td align="left" style="width: 60%;"><span class="title">${record@title?upper_case}</span></td>
-				<td align="center">
-					<#if subsidiary.logo?length != 0 >
-						<img src="${subsidiary.logo@url}" style="margin: 0; width:210px; height:90px;" />
-					<#elseif companyInformation.logoUrl?length != 0 >
-						<img src="${companyInformation.logoUrl}" style="margin: 7px; height: 20%; width: 20%; float: left;" />
-					</#if>
-				</td>
-			</tr>
-            </table>
-
-            <table class="header" style="width: 100%;"><tr>
-                <td align="left" style="width: 60%; line-height: 125%;"><span class="nameandaddress"><strong>ATTN:</strong><br />
-                <#if subsidiary.mainaddress_text?length != 0 >
-                    ${subsidiary.mainaddress_text}<br />${subsidiary.email}
-                <#elseif companyInformation.addressText?length != 0 >
-                    ${companyInformation.addressText}<br />${companyInformation.adminemail}
-                </#if>
-                </span></td>
-                <td align="center">
-                <table><tr>
-                <td><b>${record.accountnumber@label?upper_case}:</b> &nbsp;${record.accountnumber}</td>
-                    </tr>
-                    <tr>
-                    <td class="label">${record.trandate@label?upper_case}:</td>
-                    </tr>
-                    <tr>
-                    <td class="value">${record.trandate}</td>
-                    </tr>
-                    <tr>
-                    <td class="label">${record.tranid@label?upper_case}:</td>
-                    </tr>
-                    <tr>
-                    <td class="value">${record.tranid}</td>
-                    </tr></table>
-                </td>
-                </tr>
-                </table>
-        </macro>  -->
         <macro id="nlheader">
             <table class="header" style="width: 100%; font-size: 10pt;">
                 <tr>
@@ -80,11 +39,6 @@
                             </#if>
                         </span>
                     </td>
-                    <#-- <td align="right">
-                        <span class="title">
-                            ${record@title?upper_case}
-                        </span>
-                        </td> -->
                 </tr>
                 
             </table>
@@ -95,13 +49,17 @@
                         <table class="addresstable" style="width: 100%; border: 2px solid #d3d3d3; padding: 5px;">
                                 <tr>
                                     <td class="addressheader" colspan="5"><b>
-                                            ${record.shipaddress@label?upper_case}
+                                            <#if .locale=="it_IT">
+                                                CLIENTE
+                                            <#else>
+                                                CUSTOMER
+                                            </#if>
                                         </b>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="address" colspan="5">
-                                        ${record.shipaddress}
+                                        ${record.billaddress}
                                     </td>
                                 </tr>
                         </table>
@@ -110,13 +68,17 @@
                         <table class="addresstable" style="width: 100%; border: 2px solid #d3d3d3; padding: 5px;">
                                 <tr>
                                     <td class="addressheader" colspan="5"><b>
-                                            ${record.billaddress@label?upper_case}
+                                            <#if .locale=="it_IT">
+                                                DESTINAZIONE
+                                            <#else>
+                                                DESTINATION
+                                            </#if>
                                         </b>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="address" colspan="5">
-                                        ${record.billaddress}
+                                        ${record.shipaddress}
                                     </td>
                                 </tr>
                         </table>
@@ -353,9 +315,6 @@
             font-size: 9pt;
             border-collapse: collapse;
         }
-        <#--  table.remarks th, table.remarks td {
-            border: 0.5mm solid black;
-        }  -->
         span.title {
             font-size: 24pt;
         }
@@ -374,26 +333,25 @@
         }
 </style>
 </head>
-<body header="nlheader" header-height="27%" footer="nlfooter" footer-height="20pt" padding="0.8in" size="Letter">
+<body header="nlheader" header-height="27%" footer="nlfooter" footer-height="20pt" padding="0.3in" size="Letter">
   <table style="width: 100%; margin-top: 10px; text-align: center;">
         <tr>
-            <td class="addressheader" style="vertical-align: middle;"><b>TIPO DOCUMENTO</b></td>
+            <td class="addressheader" style="vertical-align: middle;"><b>
+                <#if .locale=="it_IT">
+                    TIPO DOCUMENTO
+                <#else>
+                    DOCUMENT TYPE
+                </#if>
+            </b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.trandate@label}</b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.tranid@label}</b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.salesrep@label}</b></td>
-            
-            <#--  <td class="addressheader" style="vertical-align: middle;"><b>${record.custbody_xxns_otl_odv_ref@label}</b></td>  -->
-            <#--  <td class="addressheader" style="vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref@label}</td>  -->
-            <#--  <td class="addressheader" style="vertical-align: middle;"></td>  -->
         </tr>
         <tr>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">SALES ORDER</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.trandate}</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.tranid}</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.salesrep}</td>
-            <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>  -->
-            <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref}</td>  -->
-            <#--  <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;"><pagenumber/> of <totalpages/></td>  -->
         </tr>
     </table>
     <table style="width: 100%; margin-top: 10px; text-align: center;">
@@ -434,41 +392,20 @@
 <#if item_index==0>
 <thead>
 	<tr>
-	<th colspan="4">${item.item@label?upper_case}</th>
-	<th colspan="7">${item.description@label?upper_case}</th>
+	<th colspan="3">${item.item@label?upper_case}</th>
+	<th colspan="9">${item.description@label?upper_case}</th>
     <th colspan="2">U.M.</th>
-	<#--  <#if tax_amt>
-	<th colspan="4">${item.tax1amt@label?upper_case}</th>
-	<#elseif tax_amt_st>
-	<th colspan="4">${item.taxamount@label?upper_case}</th>
-	</#if>  -->
-	<#--  <#if tax_rate>
-	<th colspan="3" align="center">&nbsp;TAX<br/>RATE</th>
-	<#elseif tax_rate_st>
-	<th colspan="3" align="center">&nbsp;TAX<br/>RATE</th>
-	</#if>  -->
-	<!-- <th align="center" colspan="3">${item.quantity@label?upper_case}</th> -->
 	<th align="center" colspan="2">QTY</th>
-	<th align="right" colspan="5">${item.rate@label?upper_case}</th>
-	<th align="right" colspan="5">${item.amount@label?upper_case}</th>
-    <th align="right" colspan="5">${item.tax1amt@label?upper_case}</th>
+	<th align="right" colspan="4">${item.rate@label?upper_case}</th>
+	<th align="right" colspan="4">${item.amount@label?upper_case}</th>
+    <th align="right" colspan="4">${item.tax1amt@label?upper_case}</th>
 	</tr>
 </thead>
 </#if>
 <tr style="background-color: <#if (item_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
-	<td colspan="4">${item.item}<#if item.custcol_otl_country_origin?? && (item.custcol_otl_country_origin?length >= 2)> - ${item.custcol_otl_country_origin?substring(0, 2)}</#if></td>
-	<td colspan="7">${item.description}</td>
+	<td colspan="3">${item.item}<#if item.custcol_otl_country_origin?? && (item.custcol_otl_country_origin?length >= 2)> - ${item.custcol_otl_country_origin?substring(0, 2)}</#if></td>
+	<td colspan="9">${item.description}</td>
     <td colspan="2">${item.units}</td>
-	<#--  <#if tax_amt>
-    <td colspan="4">${item.tax1amt}</td>
-	<#elseif tax_amt_st>
-	<td colspan="4">${item.taxamount}</td>
-	</#if>  -->
-	<#--  <#if tax_rate>
-    <td colspan="3" align="center">${item.taxrate1}</td>
-	<#elseif tax_rate_st>
-	<td colspan="3" align="center">${item.taxrate}</td>
-	</#if>  -->
 	<td align="center" colspan="2" line-height="150%">${item.quantity}</td>
 	<#if item.rate?length != 0 >
 		<#assign localcurrency = item.rate?string[0] />
@@ -479,9 +416,9 @@
 	</#if>
 	<#assign rateval = item.rate?string(",##0.00") />
 	<#assign amtval = item.amount?string(",##0.00") />
-	<td align="right" colspan="5">${localcurrency}${rateval}</td>
-	<td align="right" colspan="5">${localcurrency}${amtval}</td>
-    <td align="right" colspan="5">${item.tax1amt}</td>
+	<td align="right" colspan="4">${localcurrency}${rateval}</td>
+	<td align="right" colspan="4">${localcurrency}${amtval}</td>
+    <td align="right" colspan="4">${item.tax1amt}</td>
 	</tr>
 
     
@@ -496,6 +433,7 @@
 <#-- Crea una mappa vuota per raggruppare gli elementi -->
 <#assign groupedItems = {}>
 <#assign groupedItemsPrefix = {}>
+<#assign hasOriginItems = false>
 
 <#-- Itera sugli elementi e raggruppali -->
 <#list record.item as item>
@@ -505,7 +443,7 @@
             Questo perché il valore atteso ha un prefisso di 11 caratteri che va rimosso.
         -->
         <#if (item.custcol_otl_country_origin?length > 11)>
-            
+            <#assign hasOriginItems = true>
             <#assign country = item.custcol_otl_country_origin>
             
             <#-- 
@@ -521,12 +459,12 @@
                 In pratica, raggruppa tutti gli item per paese di origine.
             -->
             <#assign groupedItems = groupedItems + { (country): groupedItems[country] + [item] }>
-
-            <#--  <#assign groupedItemsPrefix = groupedItemsPrefix + { (country_prefix): groupedItemsPrefix[country_prefix] + [item] }>  -->
         </#if>
     </#if>
 </#list>
 
+<#-- Visualizza la certificazione doganale solo se ci sono origini indicate -->
+<#if hasOriginItems>
 <#-- Estrai i paesi unici -->
 <#assign paesi = groupedItems?keys>
 <#assign paesiSigle = groupedItemsPrefix?keys>
@@ -543,7 +481,13 @@
 <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
     <thead>
         <tr>
-            <th style="text-align: center; border: 1px solid black;">CERTIFICAZIONE DOGANALE</th>
+            <th style="text-align: center; border: 1px solid black;">
+                <#if .locale=="it_IT">
+                    CERTIFICAZIONE DOGANALE
+                <#else>
+                    CUSTOMS CERTIFICATION
+                </#if>
+            </th>
         </tr>
     </thead>
     <tbody>
@@ -565,6 +509,7 @@
         </tr>
     </tbody>
 </table>
+</#if>
 
 <hr style="border: 2px solid; color: #657796;" />
 <!-- Variabili globali in base alla lingua -->
@@ -595,7 +540,6 @@
                     <td align="right" colspan="2">${record.subtotal}</td>
                 </tr>
                 <tr class="totalrow">
-                    
                     <td align="right" colspan="2"><b>${record.taxtotal@label?upper_case}</b></td>
                     <td align="right" colspan="2">${record.taxtotal}</td>
                 </tr>
