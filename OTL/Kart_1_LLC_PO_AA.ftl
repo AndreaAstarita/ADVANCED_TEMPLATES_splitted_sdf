@@ -293,7 +293,7 @@
         </style>
 	</head>
 
-	<body header="nlheader" header-height="32%" footer="nlfooter" footer-height="20pt" padding="0.8in" size="Letter">
+	<body header="nlheader" header-height="32%" footer="nlfooter" footer-height="20pt" padding="0.1in" size="Letter">
 		<br />
 		<!-- check if record has tax amount/rate first -->
 		<#assign tax_amt=false>
@@ -330,7 +330,7 @@
 															ARTICOLO
 														</#if>
 													</th>
-													<th colspan="7">
+													<th colspan="15">
 														<#if record.custbody_xxns_stampaininglese==true>
 															DESCRIPTION
 														<#else>
@@ -390,11 +390,11 @@
 													</td>
 											</#if>
 											<#if record.custbody_xxns_showvendorname==true>
-												<td colspan="7">
+												<td colspan="15">
 													${item.custcol_xxns_vendordescriptionline}
 												</td>
 												<#else>
-													<td colspan="7">
+													<td colspan="15">
 													<#if record.custbody_xxns_stampaininglese==true>
 													${item.custcol_xxns_engdescription}
 													<#else>

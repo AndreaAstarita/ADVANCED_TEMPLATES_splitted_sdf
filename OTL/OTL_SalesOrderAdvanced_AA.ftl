@@ -102,9 +102,15 @@
                         <table class="total" style="width: 100%;">
                             <thead>
                                 <tr align="middle" class = "totalrow" style="line-height: 100%; font-size: 9px; font-weight: bold;">
+                                    <#if .locale=="it_IT">
+                                    <td style="text-align: middle;">Codice Iva</td>
+                                    <td style="text-align: middle;">Importo Tassa</td>
+                                    <td style="text-align: middle;">Totale tassa</td>
+                                    <#else>
                                     <td style="text-align: middle;">VAT</td>
                                     <td style="text-align: middle;">TAX</td>
                                     <td style="text-align: middle;">To. VAT</td>
+                                    </#if>
                                 </tr>
                             </thead>
                             <tbody>
@@ -347,8 +353,12 @@
             <td class="addressheader" style="vertical-align: middle;"><b>${record.tranid@label}</b></td>
             <td class="addressheader" style="vertical-align: middle;"><b>${record.salesrep@label}</b></td>
         </tr>
-        <tr>
-            <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">SALES ORDER</td>
+        <tr> 
+                <#if .locale=="it_IT">
+                    <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">Ordine di Vendita</td>
+                <#else>
+                    <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">SALES ORDER</td>
+                </#if>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.trandate}</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.tranid}</td>
             <td class="address" style="border: 1px solid black; border-spacing: 1px; margin: 1px; text-align: center; vertical-align: middle;">${record.salesrep}</td>
@@ -365,7 +375,11 @@
         </tr>
         <tr>
             <td colspan="3" style="vertical-align: middle;"></td>
-            <td colspan="1" align="right" style="padding: 0.5px; margin: 1px; text-align: right; vertical-align: middle;">Reference Currency: ${record.currency}</td>
+          <#if .locale=="it_IT">
+            <td colspan="1" align="right" style="padding: 0.5px; margin: 1px; text-align: right; vertical-align: middle;">Valuta Riferimento: ${record.currency}</td>
+         <#else>
+         <td colspan="1" align="right" style="padding: 0.5px; margin: 1px; text-align: right; vertical-align: middle;">Reference Currency: ${record.currency}</td>
+         </#if>
         </tr>
     </table>
 <div style="height: 1mm;"></div>
@@ -395,7 +409,11 @@
 	<th colspan="3">${item.item@label?upper_case}</th>
 	<th colspan="9">${item.description@label?upper_case}</th>
     <th colspan="2">U.M.</th>
-	<th align="center" colspan="2">QTY</th>
+    <#if .locale=="it_IT">
+	<th align="center" colspan="2">QTA'</th>
+    <#else>
+    <th align="center" colspan="2">QTY</th>
+    </#if>
 	<th align="right" colspan="4">${item.rate@label?upper_case}</th>
 	<th align="right" colspan="4">${item.amount@label?upper_case}</th>
     <th align="right" colspan="4">${item.tax1amt@label?upper_case}</th>
@@ -540,6 +558,7 @@
                     <td align="right" colspan="2">${record.subtotal}</td>
                 </tr>
                 <tr class="totalrow">
+                    
                     <td align="right" colspan="2"><b>${record.taxtotal@label?upper_case}</b></td>
                     <td align="right" colspan="2">${record.taxtotal}</td>
                 </tr>

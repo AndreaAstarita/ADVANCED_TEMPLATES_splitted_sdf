@@ -19,29 +19,18 @@
             <table class="header" style="width: 100%; font-size: 10pt;">
                 <tr>
                     <td rowspan="3">
-                    <img src="https://7992172-sb1.app.netsuite.com/core/media/media.nl?id=14856&c=7992172_SB1&h=UYbeokdcQ0m4nqybjdPdzUyHummHFW24-LY39wZWUVVNXiTw" style="height: 15%; width: 15%;"></img>
-                    
-                    </td>
-                    <td align="right">
-                        <span class="nameandaddress"><b>OTL Italia, SRL</b></span><br />
-                        <span class="nameandaddress">VIA DELLE INDUSTRIE, 8 Vacil TV 31030 Italy<br />
-                                            P.iva: 04238210266 - Codice Fiscale: 4238210266
-                                            E-mail: AMM@CERT.OTL.IT<br />
-                                            Sito: <br />
-                                            Capitale Sociale: <br />
-                        </span>
+                    <img src="https://7992172-sb1.app.netsuite.com/core/media/media.nl?id=14856&amp;c=7992172_SB1&amp;h=UYbeokdcQ0m4nqybjdPdzUyHummHFW24-LY39wZWUVVNXiTw" style="height: 15%; width: 15%;"></img>
                     </td>
                 </tr>
-                
             </table>
-
+            <br />
             <table style="width: 100%;">
                 <tr>
                     <td>
                         <table class="addresstable" style="width: 100%; border: 2px solid #d3d3d3; padding: 5px;">
                                 <tr>
                                     <td class="addressheader" colspan="5"><b>
-                                            ${record.shipaddress@label?upper_case}
+                                            Customer Name
                                         </b>
                                     </td>
                                 </tr>
@@ -73,7 +62,7 @@
                                 </tr>
                                 <tr>
                                     <td class="address" colspan="5">
-                                        ${record.custbody_xxns_tolocation}
+                                        ${record.shipaddress}
                                     </td>
                                 </tr>
                         </table>
@@ -179,6 +168,7 @@
     </style>
 </head>
 <body header="nlheader" header-height="20%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+    <br /><br /><br /><br />
     <table style="width: 100%; margin-top: 10px; text-align: center;">
         <tr>
             <td class="addressheader" style="vertical-align: middle;">TIPO DOCUMENTO</td>
@@ -198,10 +188,10 @@
         </tr>
     </table>
     <div style="height: 1mm;"></div>
-    <table>
+    <table style="width: 100%; margin-top: 10px; text-align: center;">
         <tr>
-            <td class="addressheader" style="vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref@label}</td>
-            <td class="address" style="border: 1px solid black; padding: 0.5px; margin: 1px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_doc_ref}</td>
+            <td colspan="1" class="addressheader" style="border-spacing: 1px; margin: 0.5px; text-align: center; vertical-align: middle;"><b>Document Reference</b></td>
+            <td colspan="3" class="address" style="border: 1px solid black; border-spacing: 1px; margin: 0.5px; text-align: center; vertical-align: middle;">${record.custbody_xxns_otl_odv_ref}</td>
         </tr>
     </table>
     <#--  <table class="body" style="width: 100%; margin-top: 10px;">
