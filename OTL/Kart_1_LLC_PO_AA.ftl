@@ -293,7 +293,7 @@
         </style>
 	</head>
 
-	<body header="nlheader" header-height="32%" footer="nlfooter" footer-height="20pt" padding="0.1in" size="Letter">
+	<body header="nlheader" header-height="32%" footer="nlfooter" footer-height="20pt" padding="0.3in" size="Letter">
 		<br />
 		<!-- check if record has tax amount/rate first -->
 		<#assign tax_amt=false>
@@ -713,6 +713,20 @@
 											<table class="total" style="width: 100%;">
 												<#if record.shippingcost?length !=0>
 													<tr class="totalrow">
+														<td align="right"><b>
+																<#if record.custbody_xxns_stampaininglese==true>
+																	SHIPPING COST
+																<#else>
+																	COSTO SPEDIZIONE
+																</#if>
+															</b></td>
+														<td align="right">
+															${record.shippingcost}
+														</td>
+													</tr>
+												</#if>
+                                                <#if record.custbody_xxns_nascondiimporti==false>
+												<tr class="totalrow">
 														<td align="right"><b>
 																<#if record.custbody_xxns_stampaininglese==true>
 																	SHIPPING COST
