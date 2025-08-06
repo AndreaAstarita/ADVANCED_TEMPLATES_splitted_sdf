@@ -220,7 +220,7 @@
         </tr>
         </thead>
         <#list salesorder.item as tranline>
-            <tr>
+            <tr style="background-color: <#if (tranline_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
                 <td colspan="12"><span class="itemname">${tranline.item}</span><br />${tranline.description}</td>
                 <td colspan="3">${tranline.options}</td>
                 <td align="right" colspan="4">${tranline.quantityordered}</td>
@@ -243,8 +243,7 @@
                 </tr>
             </thead>
         </#if>
-        
-            <tr>
+            <tr style="background-color: <#if (item_index % 2) == 0>#ffffff<#else>#e1e6ee</#if>">
                 <td colspan="4"><span class="itemname">${item.itemname}</span><br /></td>
                 <td colspan="12">${item.description}</td>
                 <td align="right" colspan="4">${item.unitsdisplay}</td>
