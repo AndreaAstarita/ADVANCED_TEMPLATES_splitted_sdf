@@ -244,7 +244,6 @@
             </td>
             <td colspan="2" align="left">
                 ${record.subsidiary}<br />
-                
                 <#if record.custbody_xxns_approvatore1 == 496>
                     <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8872&c=9274250&h=z4ucIEL-xju8eLP_e6PVnNNkM02nN62aA4eOBRDVefv6vpnx" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 497>
@@ -252,7 +251,7 @@
                 <#elseif record.custbody_xxns_approvatore1 == 492>
                     <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8871&c=9274250&h=v84deo9ggqVPzrHutVGRwZ-oPLVhPPf4yZK9lboCybAhwMrX" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 498 || record.custbody_xxns_approvatore1 == 507>
-                              <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk" ></img>
+                    <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8877&c=9274250&h=pYdIshUQ8UPQrem9uFNubVXu_NsOylRufONlGV2ID6Zi-8sk" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 499>
                     <img src="https://9274250.app.netsuite.com/core/media/media.nl?id=8875&c=9274250&h=eCO-AkuwHogojx9VWXtQxbfBC1DWjZ6hI0o_oQrkJPKRHOuR" ></img>
                 <#elseif record.custbody_xxns_approvatore1 == 500>
