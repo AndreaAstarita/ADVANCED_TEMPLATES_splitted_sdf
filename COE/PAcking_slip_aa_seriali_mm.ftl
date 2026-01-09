@@ -159,33 +159,33 @@
             <td><pagenumber/> of <totalpages/></td>
         </tr>
     </table>
-    <#if salesorder.item?has_content>
+    <#if record.item?has_content>
     <table class="itemtable" style="width: 100%; margin-top: 10px;">
         <thead>
         <tr>
-            <th colspan="5">Codice Coenergia</th>
-            <th colspan="16">Descrizione</th>
+            <th colspan="12">Codice Coenergia - Descrizione Articolo</th>
+            <#-- <th colspan="16">Descrizione</th> -->
             <th colspan="5">Codice Produttore</th>
-            <!-- <th colspan="3">${salesorder.item[0].options@label}</th> -->
+            <#-- <th colspan="3">${salesorder.item[0].options@label}</th> -->
             <th align="right" colspan="4">Quantity</th>
-            <!-- <th align="right" colspan="4">${salesorder.item[0].quantityremaining@label}</th>
+            <#-- <th align="right" colspan="4">${salesorder.item[0].quantityremaining@label}</th>
             <th align="right" colspan="4">${salesorder.item[0].quantity@label}</th> -->
         </tr>
         </thead>
-        <#list salesorder.item as tranline>
+        <#list record.item as tranline>
             <tr>
-                <td colspan="5"><span class="itemname">${tranline.displayname}</span></td>
-                <td colspan="16"><span class="itemname">${tranline.item.salesdescription}</span></td>
+                <td colspan="12"><span class="itemname">${tranline.item}</span></td>
+                <#-- <td colspan="16"><span class="itemname">${tranline.item.salesdescription}</span></td>-->
                 <td colspan="5"><span class="itemname">${tranline.item.vendorname}</span></td>
-                <!-- <td colspan="3">${tranline.options}</td> -->
+                <#-- <td colspan="3">${tranline.options}</td> -->
                 <td align="right" colspan="4">${tranline.quantity}</td>
-                <!-- <td align="right" colspan="4">${tranline.quantityremaining}</td>
+                <#-- <td align="right" colspan="4">${tranline.quantityremaining}</td>
                 <td align="right" colspan="4">${tranline.quantity}</td> -->
             </tr>
         </#list>
     </table>
     </#if>
-    <!-- <#if preferences.RETURNFORM && returnForm??>
+    <#-- <#if preferences.RETURNFORM && returnForm??>
     <hr />
     <div class="returnform">
         <table style="width: 100%; margin-top: 10px;">
@@ -243,13 +243,13 @@
     <table border="2" cellpadding="1" cellspacing="1" style="width:100%;">
         <thead>
         <tr colspan="2" style="background-color: #e3e3e3; color: #333333;">
-            <td colspan="2">
+            <td colspan="2" align="center" style="font-weight: bold; font-size: 12pt;">
                 Dettagli Spedizione
             </td>
         </tr>
         </thead>
         <tbody>
-        <!-- Tabella 3x3 -->
+        <#-- Tabella 3x3 -->
         <tr>
             <td>
                <b>Metodo di Spedizione</b> <br/>
@@ -286,6 +286,26 @@
             <td>
                 <b>Informazioni per la consegna</b><br/>
                 ${record.custbodyxxns_coe_bf_info_cons}
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <br/>
+    <table border="2" cellpadding="1" cellspacing="1" style="width:100%;">
+        <tbody>
+        <#-- Tabella 3x3 -->
+        <tr>
+            <td>
+               <b>Data Ora Inizio Trasporto</b><br/><br/><br/>
+            </td>
+            <td>
+                <b>Firma Destinatario</b><br/><br/><br/>
+            </td>
+            <td>
+               <b>Firma Vettore</b><br/><br/><br/>
+            </td>
+            <td>
+                <b>Firma Conducente</b><br/><br/><br/>
             </td>
         </tr>
         </tbody>
