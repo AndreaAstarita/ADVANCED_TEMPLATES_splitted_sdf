@@ -22,3 +22,8 @@ Output
 $4,200,000.00
 420,000,000%
 4200000
+
+
+Luca di Altea
+
+${x?string["0.00;; decimalSeparator='.'"]}
