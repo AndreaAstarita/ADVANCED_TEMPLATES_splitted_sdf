@@ -1,1 +1,24 @@
+Sito Oracle:
 https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2864199.html#subsect_156624108232
+
+
+
+Dal sito free-marker:
+
+Template
+<#assign x=4200000>
+${x}
+${x?string}  <#-- the same as ${x} -->
+${x?string.number}
+${x?string.currency}
+${x?string.percent}
+${x?string.c} <#-- But you should write ${x?c} -->
+If your locale is US English, this will print:
+
+Output
+4,200,000
+4,200,000  
+4,200,000
+$4,200,000.00
+420,000,000%
+4200000

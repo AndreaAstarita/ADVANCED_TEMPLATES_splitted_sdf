@@ -85,7 +85,8 @@
             <#local tax_sum=item.tax1amt>
             <tr style="line-height: 100%; font-size: 9px;">
             <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
-                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+                <p style="text-align: right; align: right;">${item.amount@label}:</p>
+                <p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
             </td>
             <td align="right" colspan="4" style="text-align: right;">
                 <#setting number_format=",##0.00 €"><#setting locale="it_IT">
