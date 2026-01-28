@@ -1,0 +1,110 @@
+<!-- Variabili globali in base alla lingua -->
+<#if .locale=="it_IT">
+	<#assign l_piva="P.IVA">
+	<#assign l_fis="C.F.">
+	<#assign l_tot = "Totale">
+<#else>
+	<#assign l_piva="VAT REG">
+	<#assign l_fis="F.C.">
+	<#assign l_tot = "Total">
+</#if>
+
+<!-------------------------------------------- STRUTTURA MACRO --------------------------------------------->
+<#macro m_somma_per_tax_code items groupField>
+    <#local sum=0>
+    <#local amount_sum=0>
+    <#local q_sum=0>
+    <#local tax_sum=0>
+    <table align="right" style="width: 100%; text-align: right;">
+    <#local sortedItems=items?sort_by(groupField)>
+    <#local groupStart=0>
+    <#list sortedItems as item>
+        <#-- Get the field value dynamically using groupField -->
+        <#local fieldValue = item[groupField]>
+        <#if fieldValue!=''>
+        <!-- Se ha un solo elemento -->
+        <#if item?is_first && item?is_last>
+            <#local sum +=item.amount>
+            <#local q_sum +=item.quantity>
+            <#local amount_sum=q_sum*item.rate>
+            <#local tax_sum+=item.tax1amt>
+            <tr style="line-height: 100%; font-size: 9px;">
+            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+            </td>
+            <td align="right" colspan="4" style="text-align: right;">
+                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+            </td>
+            </tr>
+        <!-- Se cambio gruppo e non è l'ultimo -->
+        <#elseif !item?is_last && sortedItems[item_index+1][groupField] !=fieldValue>
+            <#local sum +=item.amount>
+            <#local q_sum +=item.quantity>
+            <#local amount_sum=q_sum*item.rate>
+            <#local tax_sum+=item.tax1amt>
+            <tr style="line-height: 100%; font-size: 9px;">
+            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+            </td>
+            <td align="right" colspan="4" style="text-align: right;">
+                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+            </td>
+            </tr>
+            <#local sum=0>
+            <#local q_sum=0>
+            <#local amount_sum=0>
+            <#local tax_sum=0>
+        <!-- Se non cambio gruppo e non è l'ultimo -->
+        <#elseif !item?is_last && sortedItems[item_index+1][groupField]==fieldValue>
+            <#local sum +=item.amount>
+            <#local tax_sum+=item.tax1amt>
+            <#if q_sum??><#local q_sum +=item.quantity></#if>
+            <#local amount_sum=q_sum*item.rate>
+        <!-- Se non cambio gruppo ed è l'ultimo -->
+        <#elseif item?is_last && sortedItems[item_index-1][groupField]==fieldValue>
+            <#local sum +=item.amount>
+            <#local q_sum +=item.quantity>
+            <#local amount_sum=q_sum*item.rate>
+            <#local tax_sum+=item.tax1amt>
+            <tr style="line-height: 100%; font-size: 9px;">
+            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                <p style="text-align: right; align: right;">${item.amount@label}:</p><p style="text-align: right; align: right;"> ${fieldValue} <#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+            </td>
+            <td align="right" colspan="4" style="text-align: right;">
+                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+            </td>
+            </tr>
+        <!-- Se cambio gruppo ed è l'ultimo -->
+        <#elseif item?is_last && sortedItems[item_index-1][groupField] !=fieldValue>
+            <#local sum=item.amount>
+            <#local q_sum=item.quantity>
+            <#local amount_sum=q_sum*item.rate>
+            <#local tax_sum=item.tax1amt>
+            <tr style="line-height: 100%; font-size: 9px;">
+            <td  colspan="12" style="align: right;  font-weight: bold; color: #333333; text-align: right;">
+                <p style="text-align: right; align: right;">${item.amount@label}:</p>
+                <p style="text-align: right; align: right;"> ${fieldValue}<#if sum != 0> <#setting number_format="0"> (${(tax_sum*100/sum)?round} %)</#if></p>
+            </td>
+            <td align="right" colspan="4" style="text-align: right;">
+                <#setting number_format=",##0.00 €"><#setting locale="it_IT">
+                <p style="text-align: right; align: right;">${sum}</p><p style="text-align: right; align: right;">${tax_sum}</p>
+            </td>
+            </tr>
+        </#if>
+        </#if>
+    </#list>
+    </table>
+</#macro>
+
+
+
+<!-- Come lanciarla -->
+<!-- Group by taxcode -->
+<@m_somma_per_tax_code record.item 'taxcode';/>
+
+<!-- Group by any other field -->
+<@m_somma_per_tax_code record.item 'department';/>
+<@m_somma_per_tax_code record.item 'class';/>
